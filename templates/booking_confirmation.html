@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Booking Confirmation</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/booking_confirm.css') }}">
+</head>
+
+
+<body>
+
+<div class="confirmation-page">
+
+
+    <div class="card">
+
+        <h1 class="success-title">
+            Confirm Your Booking
+        </h1>
+
+        <div class="route">
+
+            {{ schedule.source }}
+
+            →
+
+            {{ schedule.destination }}
+
+        </div>
+
+
+        <div class="info-grid">
+
+            <div class="info">
+
+                <strong>Bus</strong><br>
+
+                {{ schedule.bus_name }}
+
+            </div>
+
+
+            <div class="info">
+
+                <strong>Bus Number</strong><br>
+
+                {{ schedule.bus_number }}
+
+            </div>
+
+
+            <div class="info">
+
+                <strong>Travel Date</strong><br>
+
+                {{ schedule.travel_date }}
+
+            </div>
+
+
+            <div class="info">
+
+                <strong>Time</strong><br>
+
+                {{ schedule.departure_time }}
+                -
+                {{ schedule.arrival_time }}
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>Passenger Details</h2>
+
+        <table class="passenger-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>Seat</th>
+
+                    <th>Name</th>
+
+                    <th>Age</th>
+
+                    <th>Gender</th>
+
+                    <th>Phone</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for passenger in passengers %}
+
+                <tr>
+
+                    <td>
+                        <strong>
+                            {{ passenger.seat }}
+                        </strong>
+                    </td>
+
+                    <td>
+                        {{ passenger.name }}
+                    </td>
+
+                    <td>
+                        {{ passenger.age }}
+                    </td>
+
+                    <td>
+                        {{ passenger.gender }}
+                    </td>
+
+                    <td>
+                        {{ passenger.phone }}
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>Payment</h2>
+
+        <div class="payment-box">
+
+            <p>
+                <strong>Total Amount:</strong>
+                ₹{{ "%.2f"|format(total_amount) }}
+            </p>
+
+
+            <form
+                method="POST"
+                action="{{ url_for('booking.payment_page') }}">
+
+
+                <input
+                    type="hidden"
+                    name="schedule_id"
+                    value="{{ schedule.schedule_id }}">
+
+
+                <input
+                    type="hidden"
+                    name="selected_seats"
+                    value="{{ selected_seats|join(',') }}">
+
+
+                {% for passenger in passengers %}
+
+                <input
+                    type="hidden"
+                    name="passenger_name"
+                    value="{{ passenger.name }}">
+
+                <input
+                    type="hidden"
+                    name="passenger_age"
+                    value="{{ passenger.age }}">
+
+                <input
+                    type="hidden"
+                    name="passenger_gender"
+                    value="{{ passenger.gender }}">
+
+                <input
+                    type="hidden"
+                    name="passenger_phone"
+                    value="{{ passenger.phone }}">
+
+                {% endfor %}
+
+
+                <label class="payment-option">
+
+                    <input
+                        type="radio"
+                        name="payment_method"
+                        value="CARD"
+                        required>
+
+                    💳 Card
+
+                </label>
+
+
+                <label class="payment-option">
+
+                    <input
+                        type="radio"
+                        name="payment_method"
+                        value="UPI">
+
+                    📱 UPI
+
+                </label>
+
+
+                <label class="payment-option">
+
+                    <input
+                        type="radio"
+                        name="payment_method"
+                        value="NET_BANKING">
+
+                    🏦 Net Banking
+
+                </label>
+
+
+                <button
+                    type="submit"
+                    class="pay-btn">
+
+                    Confirm & Pay ₹{{ "%.2f"|format(total_amount) }}
+
+                </button>
+
+
+                <p class="demo-note">
+
+                    ⚠️ DEMO PAYMENT — ACADEMIC PROJECT ONLY
+
+                </p>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

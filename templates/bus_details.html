@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bus Details - BusReserve</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/Bus_details.css') }}">
+</head>
+
+<body>
+
+
+<!-- ================= TOPBAR ================= -->
+
+<header class="topbar">
+
+    <div class="logo">
+        🚌 BusReserve
+    </div>
+
+    <a href="{{ url_for('index') }}" class="back-link">
+        ← Home
+    </a>
+
+</header>
+
+
+
+<!-- ================= PAGE HEADER ================= -->
+
+<section class="page-header">
+
+    <h1>🚌 Available Buses</h1>
+
+    <p>
+        Explore all available buses, routes, timings and fares
+    </p>
+
+</section>
+
+
+
+<!-- ================= MAIN ================= -->
+
+<main class="container">
+
+
+    {% if buses %}
+
+        <div class="bus-count">
+
+            Showing
+            <strong>{{ buses|length }}</strong>
+            available bus schedules
+
+        </div>
+
+
+        <div class="bus-grid">
+
+
+            {% for bus in buses %}
+
+            <div class="bus-card">
+
+
+                <!-- BUS HEADER -->
+
+                <div class="bus-header">
+
+                    <div class="bus-header-top">
+
+                        <div>
+
+                            <h2>
+                                {{ bus.bus_name }}
+                            </h2>
+
+                            <div class="bus-number">
+
+                                🚌
+                                {{ bus.bus_number }}
+
+                            </div>
+
+                        </div>
+
+
+                        {% if bus.bus_type %}
+
+                            <span class="bus-type">
+                                {{ bus.bus_type }}
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- BUS BODY -->
+
+                <div class="bus-body">
+
+
+                    <!-- ROUTE -->
+
+                    <div class="route-box">
+
+                        <div class="location">
+
+                            <small>
+                                FROM
+                            </small>
+
+                            <strong>
+                                {{ bus.source }}
+                            </strong>
+
+                        </div>
+
+
+                        <div class="arrow">
+                            →
+                        </div>
+
+
+                        <div class="location">
+
+                            <small>
+                                TO
+                            </small>
+
+                            <strong>
+                                {{ bus.destination }}
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- INFORMATION -->
+
+                    <div class="info-grid">
+
+
+                        <div class="info">
+
+                            <span>
+                                📅 Travel Date
+                            </span>
+
+                            <strong>
+                                {{ bus.travel_date }}
+                            </strong>
+
+                        </div>
+
+
+                        <div class="info">
+
+                            <span>
+                                🕐 Departure
+                            </span>
+
+                            <strong>
+                                {{ bus.departure_time }}
+                            </strong>
+
+                        </div>
+
+
+                        <div class="info">
+
+                            <span>
+                                🕐 Arrival
+                            </span>
+
+                            <strong>
+                                {{ bus.arrival_time }}
+                            </strong>
+
+                        </div>
+
+
+                        <div class="info">
+
+                            <span>
+                                🛣️ Distance
+                            </span>
+
+                            <strong>
+                                {{ bus.distance_km }} km
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- FARE -->
+
+                    <div class="fare-box">
+
+                        <div class="fare-label">
+                            Ticket Price
+                        </div>
+
+                        <div class="fare">
+
+                            ₹{{ "%.2f"|format(bus.fare) }}
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- ACTION -->
+
+                    <div class="actions">
+
+                        <a
+                            href="{{ url_for(
+                                'booking.seat_selection',
+                                schedule_id=bus.schedule_id
+                            ) }}"
+                            class="btn primary"
+                        >
+                            🪑 Select Seats
+                        </a>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+
+        </div>
+
+
+    {% else %}
+
+
+        <div class="empty">
+
+            <div class="empty-icon">
+                🚌
+            </div>
+
+            <h2>
+                No Buses Available
+            </h2>
+
+            <p>
+                There are currently no active bus schedules.
+            </p>
+
+        </div>
+
+
+    {% endif %}
+
+
+
+    <!-- ================= FEATURES ================= -->
+
+    <section class="features">
+
+        <h2>
+            Why Travel With BusReserve?
+        </h2>
+
+
+        <div class="feature-grid">
+
+
+            <div class="feature">
+
+                <div class="feature-icon">
+                    🪑
+                </div>
+
+                <p>
+                    Easy Seat Selection
+                </p>
+
+            </div>
+
+
+            <div class="feature">
+
+                <div class="feature-icon">
+                    🎫
+                </div>
+
+                <p>
+                    Instant E-Ticket
+                </p>
+
+            </div>
+
+
+            <div class="feature">
+
+                <div class="feature-icon">
+                    🔒
+                </div>
+
+                <p>
+                    Secure Booking
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+</main>
+
+</body>
+</html>

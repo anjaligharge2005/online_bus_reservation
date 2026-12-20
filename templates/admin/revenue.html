@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Revenue & Profit | Online Bus Reservation</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/admin/revenue.css') }}">
+
+    <script src="{{ url_for('static', filename='js/admin/revenue.js') }}"
+            defer></script>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     SIDEBAR
+===================================================== -->
+
+<aside class="sidebar">
+
+    <div class="logo">
+
+        <div class="logo-icon">
+            🚌
+        </div>
+
+        <h2>
+            Bus Reservation
+        </h2>
+
+        <p>
+            ADMIN PANEL
+        </p>
+
+    </div>
+
+
+    <div class="nav-title">
+        Main
+    </div>
+
+    <ul class="nav-menu">
+
+        <li>
+            <a href="{{ url_for('admin.dashboard') }}">
+                <span class="nav-icon">🏠</span>
+                Dashboard
+            </a>
+        </li>
+
+        <li>
+            <a href="{{ url_for('admin.users') }}">
+                <span class="nav-icon">👥</span>
+                Users
+            </a>
+        </li>
+
+    </ul>
+
+
+    <div class="nav-title">
+        Management
+    </div>
+
+    <ul class="nav-menu">
+
+        <li>
+            <a href="{{ url_for('admin.buses') }}">
+                <span class="nav-icon">🚌</span>
+                Buses
+            </a>
+        </li>
+
+        <li>
+            <a href="{{ url_for('admin.routes') }}">
+                <span class="nav-icon">🛣️</span>
+                Routes
+            </a>
+        </li>
+
+        <li>
+            <a href="{{ url_for('admin.schedules') }}">
+                <span class="nav-icon">📅</span>
+                Schedules
+            </a>
+        </li>
+
+        <li>
+            <a href="{{ url_for('admin.bookings') }}">
+                <span class="nav-icon">🎫</span>
+                Bookings
+            </a>
+        </li>
+
+        <li>
+            <a href="{{ url_for('admin.payments') }}">
+                <span class="nav-icon">💰</span>
+                Payments
+            </a>
+        </li>
+
+        <li>
+            <a href="{{ url_for('admin.refunds') }}">
+                <span class="nav-icon">↩️</span>
+                Refunds
+            </a>
+        </li>
+
+        <li>
+            <a
+                href="{{ url_for('admin.revenue') }}"
+                class="active"
+            >
+                <span class="nav-icon">💵</span>
+                Revenue & Profit
+            </a>
+        </li>
+
+        <li>
+            <a href="{{ url_for('admin.analytics') }}">
+                <span class="nav-icon">📈</span>
+                Analytics
+            </a>
+        </li>
+
+    </ul>
+
+
+    <div class="logout">
+
+        <ul class="nav-menu">
+
+            <li>
+                <a href="{{ url_for('admin.logout') }}">
+                    <span class="nav-icon">🚪</span>
+                    Logout
+                </a>
+            </li>
+
+        </ul>
+
+    </div>
+
+</aside>
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main class="main">
+
+
+    <header class="topbar">
+
+        <div class="page-title">
+
+            <h1>
+                Revenue & Profit
+            </h1>
+
+            <p>
+                Monitor booking revenue, refunds and admin profit
+            </p>
+
+        </div>
+
+
+        <div class="admin-badge">
+            🔐 Administrator
+        </div>
+
+    </header>
+
+
+    <section class="content">
+
+
+        <!-- =================================================
+             SUMMARY
+        ================================================= -->
+
+        <div class="summary-grid">
+
+
+            <!-- GROSS REVENUE -->
+
+            <div class="summary-card revenue-card">
+
+                <div class="summary-icon">
+                    💰
+                </div>
+
+                <h4>
+                    Gross Revenue
+                </h4>
+
+                <h2>
+                    ₹{{ "%.2f"|format(data.gross_revenue or 0) }}
+                </h2>
+
+                <small>
+                    Revenue from confirmed bookings
+                </small>
+
+            </div>
+
+
+            <!-- ADMIN PROFIT -->
+
+            <div class="summary-card profit-card">
+
+                <div class="summary-icon">
+                    📈
+                </div>
+
+                <h4>
+                    Admin Profit
+                </h4>
+
+                <h2>
+                    ₹{{ "%.2f"|format(data.admin_profit or 0) }}
+                </h2>
+
+                <small>
+                    Profit earned by administration
+                </small>
+
+            </div>
+
+
+            <!-- REFUNDS -->
+
+            <div class="summary-card refund-card">
+
+                <div class="summary-icon">
+                    ↩️
+                </div>
+
+                <h4>
+                    Total Refunds
+                </h4>
+
+                <h2>
+                    ₹{{ "%.2f"|format(data.total_refunds or 0) }}
+                </h2>
+
+                <small>
+                    Refunds issued to customers
+                </small>
+
+            </div>
+
+
+            <!-- NET REVENUE -->
+
+            <div class="summary-card net-card">
+
+                <div class="summary-icon">
+                    💎
+                </div>
+
+                <h4>
+                    Net Revenue
+                </h4>
+
+                <h2>
+                    ₹{{ "%.2f"|format(
+                        (data.gross_revenue or 0)
+                        - (data.total_refunds or 0)
+                    ) }}
+                </h2>
+
+                <small>
+                    Gross revenue after refunds
+                </small>
+
+            </div>
+
+
+        </div>
+
+
+        <!-- =================================================
+             BREAKDOWN
+        ================================================= -->
+
+        <div class="section-grid">
+
+
+            <!-- REVENUE BREAKDOWN -->
+
+            <div class="panel">
+
+                <div class="panel-header">
+
+                    <h3>
+                        Revenue Breakdown
+                    </h3>
+
+                    <span>
+                        Financial Overview
+                    </span>
+
+                </div>
+
+
+                <div class="breakdown">
+
+
+                    <div class="breakdown-row">
+
+                        <div class="breakdown-label">
+
+                            <span class="dot"></span>
+
+                            Gross Booking Revenue
+
+                        </div>
+
+                        <div class="breakdown-value">
+
+                            ₹{{ "%.2f"|format(
+                                data.gross_revenue or 0
+                            ) }}
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="breakdown-row">
+
+                        <div class="breakdown-label">
+
+                            <span class="dot green"></span>
+
+                            Admin Profit
+
+                        </div>
+
+                        <div class="breakdown-value">
+
+                            ₹{{ "%.2f"|format(
+                                data.admin_profit or 0
+                            ) }}
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="breakdown-row">
+
+                        <div class="breakdown-label">
+
+                            <span class="dot orange"></span>
+
+                            Customer Refunds
+
+                        </div>
+
+                        <div class="breakdown-value">
+
+                            ₹{{ "%.2f"|format(
+                                data.total_refunds or 0
+                            ) }}
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="breakdown-row">
+
+                        <div class="breakdown-label">
+
+                            <span class="dot purple"></span>
+
+                            Net Revenue
+
+                        </div>
+
+                        <div class="breakdown-value">
+
+                            ₹{{ "%.2f"|format(
+                                (data.gross_revenue or 0)
+                                - (data.total_refunds or 0)
+                            ) }}
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+            <!-- PROFIT OVERVIEW -->
+
+            <div class="panel">
+
+                <div class="panel-header">
+
+                    <h3>
+                        Profit Overview
+                    </h3>
+
+                    <span>
+                        Booking Statistics
+                    </span>
+
+                </div>
+
+
+                <div class="profit-box">
+
+
+                    <div class="profit-circle">
+
+                        <strong>
+                            5%
+                        </strong>
+
+                        <span>
+                            ADMIN PROFIT
+                        </span>
+
+                    </div>
+
+
+                    <p>
+
+                        Admin profit is calculated
+                        according to the booking
+                        profit stored in the system.
+
+                    </p>
+
+
+                    <div
+                        style="
+                            margin-top:20px;
+                            padding-top:15px;
+                            border-top:1px solid #edf0f5;
+                        "
+                    >
+
+                        <div
+                            style="
+                                font-size:11px;
+                                color:#8290a5;
+                            "
+                        >
+                            Successful Bookings
+                        </div>
+
+                        <div
+                            style="
+                                margin-top:5px;
+                                font-size:22px;
+                                font-weight:bold;
+                                color:#123d78;
+                            "
+                        >
+                            {{ data.successful_bookings or 0 }}
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+        <!-- =================================================
+             INFORMATION
+        ================================================= -->
+
+        <div class="info-card">
+
+            <div class="info-icon">
+                ℹ️
+            </div>
+
+            <div>
+
+                <h4>
+                    Revenue Calculation
+                </h4>
+
+                <p>
+                    Gross Revenue represents the total amount
+                    from confirmed bookings. Net Revenue is
+                    calculated after deducting recorded refunds.
+                    Admin Profit is taken from the profit amount
+                    stored for each confirmed booking.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             TOOLBAR
+        ================================================= -->
+
+        <div
+            class="toolbar"
+            style="margin-top:20px;"
+        >
+
+            <input
+                type="text"
+                id="revenueSearch"
+                class="search-box"
+                placeholder="🔍 Search revenue information..."
+            >
+
+
+            <div class="toolbar-right">
+
+                <button
+                    type="button"
+                    class="btn btn-refresh"
+                    onclick="window.location.reload()"
+                >
+                    🔄 Refresh
+                </button>
+
+
+                <button
+                    type="button"
+                    class="btn btn-export"
+                    onclick="exportRevenueCSV()"
+                >
+                    📥 Export CSV
+                </button>
+
+
+                <button
+                    type="button"
+                    class="btn btn-print"
+                    onclick="window.print()"
+                >
+                    🖨️ Print
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             FINANCIAL SUMMARY TABLE
+        ================================================= -->
+
+        <div class="panel">
+
+            <div class="panel-header">
+
+                <h3>
+                    Financial Summary
+                </h3>
+
+                <span>
+                    Current System Data
+                </span>
+
+            </div>
+
+
+            <div
+                style="
+                    padding:20px;
+                    overflow-x:auto;
+                "
+            >
+
+                <table
+                    id="revenueTable"
+                    style="
+                        width:100%;
+                        border-collapse:collapse;
+                        min-width:650px;
+                    "
+                >
+
+                    <thead>
+
+                        <tr
+                            style="
+                                background:#f7f9fc;
+                            "
+                        >
+
+                            <th
+                                style="
+                                    text-align:left;
+                                    padding:13px;
+                                    font-size:10px;
+                                    color:#748197;
+                                    text-transform:uppercase;
+                                "
+                            >
+                                Metric
+                            </th>
+
+                            <th
+                                style="
+                                    text-align:right;
+                                    padding:13px;
+                                    font-size:10px;
+                                    color:#748197;
+                                    text-transform:uppercase;
+                                "
+                            >
+                                Amount / Count
+                            </th>
+
+                            <th
+                                style="
+                                    text-align:left;
+                                    padding:13px;
+                                    font-size:10px;
+                                    color:#748197;
+                                    text-transform:uppercase;
+                                "
+                            >
+                                Description
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+
+                        <tr>
+
+                            <td
+                                style="
+                                    padding:14px;
+                                    border-bottom:1px solid #edf0f5;
+                                    font-size:12px;
+                                "
+                            >
+                                Gross Revenue
+                            </td>
+
+                            <td
+                                style="
+                                    padding:14px;
+                                    border-bottom:1px solid #edf0f5;
+                                    text-align:right;
+                                    font-weight:bold;
+                                    color:#123d78;
+                                "
+                            >
+                                ₹{{ "%.2f"|format(
+                                    data.gross_revenue or 0
+                                ) }}
+                            </td>
+
+                            <td
+                                style="
+                                    padding:14px;
+                                    border-bottom:1px solid #edf0f5;
+                                    font-size:12px;
+                                    color:#7b879c;
+                                "
+                            >
+                                Total confirmed booking revenue
+                            </td>
+
+                        </tr>
+
+
+                        <tr>
+
+                            <td
+                                style="
+                                    padding:14px;
+                                    border-bottom:1px solid #edf0f5;
+                                    font-size:12px;
+                                "
+                            >
+                                Admin Profit
+                            </td>
+
+                            <td
+                                style="
+                                    padding:14px;
+                                    border-bottom:1px solid #edf0f5;
+                                    text-align:right;
+                                    font-weight:bold;
+                                    color:#16834a;
+                                "
+                            >
+                                ₹{{ "%.2f"|format(
+                                    data.admin_profit or 0
+                                ) }}
+                            </td>
+
+                            <td
+                                style="
+                                    padding:14px;
+                                    border-bottom:1px solid #edf0f5;
+                                    font-size:12px;
+                                    color:#7b879c;
+                                "
+                            >
+                                Profit earned by the administration
+                            </td>
+
+                        </tr>
+
+
+                        <tr>
+
+                            <td
+                                style="
+                                    padding:14px;
+                                    border-bottom:1px solid #edf0f5;
+                                    font-size:12px;
+                                "
+                            >
+                                Total Refunds
+                            </td>
+
+                            <td
+                                style="
+                                    padding:14px;
+                                    border-bottom:1px solid #edf0f5;
+                                    text-align:right;
+                                    font-weight:bold;
+                                    color:#c46d00;
+                                "
+                            >
+                                ₹{{ "%.2f"|format(
+                                    data.total_refunds or 0
+                                ) }}
+                            </td>
+
+                            <td
+                                style="
+                                    padding:14px;
+                                    border-bottom:1px solid #edf0f5;
+                                    font-size:12px;
+                                    color:#7b879c;
+                                "
+                            >
+                                Total refund amount recorded
+                            </td>
+
+                        </tr>
+
+
+                        <tr>
+
+                            <td
+                                style="
+                                    padding:14px;
+                                    border-bottom:1px solid #edf0f5;
+                                    font-size:12px;
+                                    font-weight:bold;
+                                "
+                            >
+                                Net Revenue
+                            </td>
+
+                            <td
+                                style="
+                                    padding:14px;
+                                    border-bottom:1px solid #edf0f5;
+                                    text-align:right;
+                                    font-weight:bold;
+                                    color:#7a45d8;
+                                "
+                            >
+                                ₹{{ "%.2f"|format(
+                                    (data.gross_revenue or 0)
+                                    -
+                                    (data.total_refunds or 0)
+                                ) }}
+                            </td>
+
+                            <td
+                                style="
+                                    padding:14px;
+                                    border-bottom:1px solid #edf0f5;
+                                    font-size:12px;
+                                    color:#7b879c;
+                                "
+                            >
+                                Gross revenue minus refunds
+                            </td>
+
+                        </tr>
+
+
+                        <tr>
+
+                            <td
+                                style="
+                                    padding:14px;
+                                    font-size:12px;
+                                "
+                            >
+                                Successful Bookings
+                            </td>
+
+                            <td
+                                style="
+                                    padding:14px;
+                                    text-align:right;
+                                    font-weight:bold;
+                                    color:#1456a0;
+                                "
+                            >
+                                {{ data.successful_bookings or 0 }}
+                            </td>
+
+                            <td
+                                style="
+                                    padding:14px;
+                                    font-size:12px;
+                                    color:#7b879c;
+                                "
+                            >
+                                Confirmed bookings in the system
+                            </td>
+
+                        </tr>
+
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer">
+
+            Online Bus Reservation System
+            © 2026 | Revenue & Profit Management
+
+        </div>
+
+
+    </section>
+
+</main>
+</body>
+
+</html>

@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environment
+venv/
+.venv/
+
+# Environment secrets
+.env
+.env.*
+
+# Allow example environment file
+!.env.example
+
+# Instance and temporary files
+instance/
+*.log
+
+# Editor
+.vscode/

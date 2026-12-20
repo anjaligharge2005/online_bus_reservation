@@ -1,0 +1,1039 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | BusReserve</title>
+
+    <!-- Main global styles -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- Dashboard-specific styles -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+
+<body>
+
+
+<!-- ========================================================
+     NAVBAR
+========================================================= -->
+
+<nav class="navbar">
+
+    <div class="nav-container">
+
+        <a href="{{ url_for('index') }}"
+           class="logo">
+
+            🚌 BusReserve
+
+        </a>
+
+
+        <div class="nav-links">
+
+            <a href="{{ url_for('user.dashboard') }}">
+                Dashboard
+            </a>
+
+            <a href="{{ url_for('booking.search') }}">
+                Search Bus
+            </a>
+
+            <a href="{{ url_for('booking.my_bookings') }}">
+                My Bookings
+            </a>
+
+            <a href="{{ url_for('user.profile') }}">
+                Profile
+            </a>
+
+            <a href="{{ url_for('auth.logout') }}"
+               class="logout-btn">
+
+                Logout
+
+            </a>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<!-- ========================================================
+     DASHBOARD
+========================================================= -->
+
+<main class="dashboard-page">
+
+    <div class="dashboard-container">
+
+
+        <!-- WELCOME -->
+
+        <section class="welcome-section">
+
+            <h1>
+                Welcome, {{ user.full_name }} 👋
+            </h1>
+
+            <p>
+                Manage your bus bookings and travel easily.
+            </p>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+
+        <section class="dashboard-cards">
+
+
+            <div class="dashboard-card">
+
+                <h3>
+                    Total Bookings
+                </h3>
+
+                <span class="dashboard-number">
+                    {{ total_bookings }}
+                </span>
+
+            </div>
+
+
+            <div class="dashboard-card">
+
+                <h3>
+                    Active Bookings
+                </h3>
+
+                <span class="dashboard-number">
+                    {{ active_bookings }}
+                </span>
+
+            </div>
+
+
+            <div class="dashboard-card">
+
+                <h3>
+                    Cancelled Bookings
+                </h3>
+
+                <span class="dashboard-number">
+                    {{ cancelled_bookings }}
+                </span>
+
+            </div>
+
+
+        </section>
+
+
+        <!-- QUICK ACTIONS -->
+
+        <section class="dashboard-actions">
+
+
+            <a href="{{ url_for('booking.search') }}"
+               class="action-card">
+
+                <div class="action-icon">
+                    🔎
+                </div>
+
+                <h3>
+                    Search Bus
+                </h3>
+
+                <p>
+                    Find buses according to your route and travel date.
+                </p>
+
+            </a>
+
+
+            <a href="{{ url_for('booking.my_bookings') }}"
+               class="action-card">
+
+                <div class="action-icon">
+                    🎫
+                </div>
+
+                <h3>
+                    My Bookings
+                </h3>
+
+                <p>
+                    View your tickets, bookings and cancellations.
+                </p>
+
+            </a>
+
+
+            <a href="{{ url_for('user.profile') }}"
+               class="action-card">
+
+                <div class="action-icon">
+                    👤
+                </div>
+
+                <h3>
+                    My Profile
+                </h3>
+
+                <p>
+                    View your registered account information.
+                </p>
+
+            </a>
+
+
+        </section>
+
+
+        <!-- =================================================
+             RECENT BOOKINGS
+        ================================================== -->
+
+        <section class="recent-section">
+
+            <h2>
+                Recent Bookings
+            </h2>
+
+
+            {% if recent_bookings %}
+
+                <div class="table-wrapper">
+
+                    <table class="booking-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>PNR</th>
+
+                                <th>Bus</th>
+
+                                <th>Route</th>
+
+                                <th>Travel Date</th>
+
+                                <th>Departure</th>
+
+                                <th>Amount</th>
+
+                                <th>Status</th>
+
+                                <th>Journey Status</th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            {% for booking in recent_bookings %}
+
+                                <tr>
+
+                                    <td>
+                                        <strong>
+                                            {{ booking.pnr }}
+                                        </strong>
+                                    </td>
+
+
+                                    <td>
+                                        {{ booking.bus_name }}
+                                        <br>
+
+                                        <small>
+                                            {{ booking.bus_number }}
+                                        </small>
+                                    </td>
+
+
+                                    <td>
+                                        {{ booking.source }}
+                                        →
+                                        {{ booking.destination }}
+                                    </td>
+
+
+                                    <td>
+                                        {{ booking.travel_date }}
+                                    </td>
+
+
+                                    <td>
+                                        {{ booking.departure_time }}
+                                    </td>
+
+
+                                    <td>
+                                        ₹{{ "%.2f"|format(booking.total_amount) }}
+                                    </td>
+
+
+                                    <!-- BOOKING STATUS -->
+
+                                    <td>
+
+                                        {% if booking.status == "CONFIRMED" %}
+
+                                            <span class="status status-confirmed">
+                                                Confirmed
+                                            </span>
+
+                                        {% elif booking.status == "CANCELLED" %}
+
+                                            <span class="status status-cancelled">
+                                                Cancelled
+                                            </span>
+
+                                        {% else %}
+
+                                            <span class="status status-completed">
+                                                {{ booking.status }}
+                                            </span>
+
+                                        {% endif %}
+
+                                    </td>
+
+
+                                    <!-- JOURNEY STATUS -->
+
+                                    <td>
+
+                                        {% if booking.status == "CANCELLED" %}
+
+                                            <span class="status status-cancelled">
+                                                Cancelled
+                                            </span>
+
+                                        {% elif booking.schedule_status|upper == "COMPLETE" %}
+
+                                            <span class="status status-completed">
+                                                Complete
+                                            </span>
+
+                                        {% elif booking.schedule_status|upper == "ACTIVE" %}
+
+                                            <span class="status status-confirmed">
+                                                Upcoming
+                                            </span>
+
+                                        {% elif booking.schedule_status|upper == "CANCELLED" %}
+
+                                            <span class="status status-cancelled">
+                                                Cancelled
+                                            </span>
+
+                                        {% else %}
+
+                                            <span class="status">
+                                                {{ booking.schedule_status }}
+                                            </span>
+
+                                        {% endif %}
+
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+            {% else %}
+
+                <div class="empty-bookings">
+
+                    <div style="font-size:40px;">
+                        🎫
+                    </div>
+
+                    <h3>
+                        No bookings yet
+                    </h3>
+
+                    <p>
+                        Search for a bus and make your first booking.
+                    </p>
+
+                    <a href="{{ url_for('booking.search') }}"
+                       class="btn btn-primary">
+
+                        Search Bus
+
+                    </a>
+
+                </div>
+
+            {% endif %}
+
+
+        </section>
+
+
+        <!-- =================================================
+             BOOKING ANALYTICS
+        ================================================== -->
+
+        <section class="analytics-section">
+
+            <div class="analytics-heading">
+
+                <div>
+
+                    <span class="analytics-label">
+                        PERFORMANCE OVERVIEW
+                    </span>
+
+                    <h2>
+                        Booking Analytics
+                    </h2>
+
+                    <p>
+                        Understand your travel activity and spending.
+                    </p>
+
+                </div>
+
+
+                <div class="analytics-badge">
+                    ✦ Travel Insights
+                </div>
+
+            </div>
+
+
+            <div class="analytics-grid">
+
+
+                <!-- BOOKING STATUS DOUGHNUT CHART -->
+
+                <div class="chart-card status-chart-card">
+
+                    <div class="chart-heading">
+
+                        <div>
+
+                            <h3>
+                                Booking Status
+                            </h3>
+
+                            <p>
+                                Distribution of your bookings
+                            </p>
+
+                        </div>
+
+                        <span class="chart-icon">
+                            ◉
+                        </span>
+
+                    </div>
+
+
+                    <div class="chart-container">
+
+                        <canvas id="bookingStatusChart"></canvas>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- TRAVEL SPENDING BAR CHART -->
+
+                <div class="chart-card spending-chart-card">
+
+                    <div class="chart-heading">
+
+                        <div>
+
+                            <h3>
+                                Travel Spending
+                            </h3>
+
+                            <p>
+                                Confirmed booking amount by route
+                            </p>
+
+                        </div>
+
+                        <span class="chart-icon">
+                            ₹
+                        </span>
+
+                    </div>
+
+
+                    <div class="chart-container">
+
+                        <canvas id="spendingChart"></canvas>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- BOOKING TRENDS LINE CHART -->
+
+                <div class="chart-card trend-chart-card">
+
+                    <div class="chart-heading">
+
+                        <div>
+
+                            <h3>
+                                Booking Trends
+                            </h3>
+
+                            <p>
+                                Weekly booking activity across travel dates
+                            </p>
+
+                        </div>
+
+                        <span class="chart-icon">
+                            ↗
+                        </span>
+
+                    </div>
+
+
+                    <div class="chart-container">
+
+                        <canvas id="bookingTrendChart"></canvas>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+    </div>
+
+</main>
+
+
+
+<!-- ========================================================
+     BOOKING ANALYTICS JAVASCRIPT
+========================================================= -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+
+    /* =====================================================
+       COLORS
+    ===================================================== */
+
+    const gold = "#D6B65F";
+    const goldLight = "#F4DB8A";
+    const red = "#D87568";
+    const teal = "#5DADB0";
+
+    const gridColor = "rgba(255,255,255,0.09)";
+    const textColor = "#C6C1B5";
+
+
+    /* =====================================================
+       READ RECENT BOOKINGS TABLE
+    ===================================================== */
+
+    const table = document.querySelector(".booking-table");
+
+    const rows = table
+        ? Array.from(table.querySelectorAll("tbody tr"))
+        : [];
+
+
+    const bookings = rows.map(row => {
+
+        const cells = row.querySelectorAll("td");
+
+        if (cells.length < 8) {
+            return null;
+        }
+
+
+        // Route
+
+        const route = cells[2].innerText
+            .replace(/\s+/g, " ")
+            .trim();
+
+
+        // Travel date
+
+        const travelDate = cells[3].innerText.trim();
+
+
+        // Amount
+
+        const amountText = cells[5].innerText
+            .replace(/[₹,\s]/g, "");
+
+        const amount = parseFloat(amountText) || 0;
+
+
+        // Booking status
+
+        const status = cells[6].innerText
+            .trim()
+            .toUpperCase();
+
+
+        // Journey status
+
+        const journeyStatus = cells[7].innerText
+            .trim()
+            .toUpperCase();
+
+
+        return {
+
+            route,
+            travelDate,
+            amount,
+            status,
+            journeyStatus
+
+        };
+
+    }).filter(Boolean);
+
+
+
+    /* =====================================================
+       SHARED CHART CONFIGURATION
+    ===================================================== */
+
+    Chart.defaults.color = textColor;
+
+    Chart.defaults.font.family = "DM Sans, sans-serif";
+
+
+    const commonOptions = {
+
+        responsive: true,
+
+        maintainAspectRatio: false,
+
+        plugins: {
+
+            legend: {
+
+                labels: {
+
+                    color: textColor,
+
+                    usePointStyle: true,
+
+                    padding: 18,
+
+                    font: {
+                        size: 11
+                    }
+
+                }
+
+            }
+
+        }
+
+    };
+
+
+
+    /* =====================================================
+       1. BOOKING STATUS — DOUGHNUT CHART
+       
+       Only CONFIRMED and CANCELLED are booking statuses.
+       COMPLETE is a journey status, not a booking status.
+    ===================================================== */
+
+    const confirmed = bookings.filter(
+        booking => booking.status === "CONFIRMED"
+    ).length;
+
+
+    const cancelled = bookings.filter(
+        booking => booking.status === "CANCELLED"
+    ).length;
+
+
+    new Chart(
+
+        document.getElementById("bookingStatusChart"),
+
+        {
+
+            type: "doughnut",
+
+            data: {
+
+                labels: [
+                    "Confirmed",
+                    "Cancelled"
+                ],
+
+                datasets: [{
+
+                    data: [
+                        confirmed,
+                        cancelled
+                    ],
+
+                    backgroundColor: [
+                        gold,
+                        red
+                    ],
+
+                    borderColor: "#222222",
+
+                    borderWidth: 4,
+
+                    hoverOffset: 12
+
+                }]
+
+            },
+
+
+            options: {
+
+                ...commonOptions,
+
+                cutout: "68%",
+
+                plugins: {
+
+                    ...commonOptions.plugins,
+
+                    legend: {
+
+                        position: "bottom",
+
+                        labels: commonOptions.plugins.legend.labels
+
+                    }
+
+                }
+
+            }
+
+        }
+
+    );
+
+
+
+    /* =====================================================
+       2. TRAVEL SPENDING — BAR CHART
+
+       IMPORTANT:
+       Cancelled bookings are excluded from spending.
+       Only CONFIRMED bookings contribute to the total.
+    ===================================================== */
+
+    const spending = {};
+
+
+    bookings.forEach(booking => {
+
+
+        // Ignore cancelled bookings
+
+        if (booking.status !== "CONFIRMED") {
+            return;
+        }
+
+
+        const route = booking.route || "Unknown route";
+
+
+        spending[route] =
+            (spending[route] || 0) + booking.amount;
+
+
+    });
+
+
+    const routeLabels = Object.keys(spending);
+
+    const routeAmounts = Object.values(spending);
+
+
+
+    new Chart(
+
+        document.getElementById("spendingChart"),
+
+        {
+
+            type: "bar",
+
+            data: {
+
+                labels: routeLabels,
+
+                datasets: [{
+
+                    label: "Travel Spending (₹)",
+
+                    data: routeAmounts,
+
+                    backgroundColor: [
+
+                        gold,
+                        "#B48C37",
+                        goldLight,
+                        "#A98543",
+                        "#C6A653"
+
+                    ],
+
+                    borderRadius: 7,
+
+                    borderSkipped: false,
+
+                    maxBarThickness: 48
+
+                }]
+
+            },
+
+
+            options: {
+
+                ...commonOptions,
+
+                indexAxis: "y",
+
+                scales: {
+
+                    x: {
+
+                        beginAtZero: true,
+
+                        grid: {
+                            color: gridColor
+                        },
+
+                        ticks: {
+
+                            color: textColor,
+
+                            callback: value => "₹" + value
+
+                        }
+
+                    },
+
+
+                    y: {
+
+                        grid: {
+                            display: false
+                        },
+
+                        ticks: {
+                            color: goldLight
+                        }
+
+                    }
+
+                },
+
+
+                plugins: {
+
+                    ...commonOptions.plugins,
+
+                    legend: {
+                        display: false
+                    }
+
+                }
+
+            }
+
+        }
+
+    );
+
+
+
+
+/* =====================================================
+   3. BOOKING TRENDS — WEEKLY LINE CHART
+===================================================== */
+
+const weeklyCounts = {};
+
+bookings.forEach(booking => {
+
+    const date = booking.travelDate;
+
+    if (!date || date === "Unknown") {
+        return;
+    }
+
+    const parsedDate = new Date(date + "T00:00:00");
+
+    if (isNaN(parsedDate.getTime())) {
+        return;
+    }
+
+    // Calculate Monday of the week
+    const weekStart = new Date(parsedDate);
+
+    const day = weekStart.getDay();
+
+    weekStart.setDate(
+        weekStart.getDate() - (day === 0 ? 6 : day - 1)
+    );
+
+    const year = weekStart.getFullYear();
+    const month = String(weekStart.getMonth() + 1).padStart(2, "0");
+    const dateOfMonth = String(weekStart.getDate()).padStart(2, "0");
+
+    const key = `${year}-${month}-${dateOfMonth}`;
+
+    weeklyCounts[key] = (weeklyCounts[key] || 0) + 1;
+
+});
+
+// Sort weeks
+const weeks = Object.keys(weeklyCounts).sort();
+
+// X-axis labels
+const weekLabels = weeks.map(date => {
+
+    return new Date(date + "T00:00:00").toLocaleDateString(
+        "en-IN",
+        {
+            day: "2-digit",
+            month: "short"
+        }
+    );
+
+});
+
+// Y-axis values
+const weekValues = weeks.map(date => weeklyCounts[date]);
+
+// Create weekly line chart
+new Chart(
+    document.getElementById("bookingTrendChart"),
+    {
+        type: "line",
+
+        data: {
+            labels: weekLabels,
+
+            datasets: [{
+                label: "Number of Bookings",
+
+                data: weekValues,
+
+                borderColor: gold,
+
+                backgroundColor: "rgba(214,182,95,0.15)",
+
+                fill: true,
+
+                tension: 0.4,
+
+                pointRadius: 6,
+
+                pointHoverRadius: 9,
+
+                pointBackgroundColor: goldLight,
+
+                pointBorderColor: "#222222",
+
+                pointBorderWidth: 2
+            }]
+        },
+
+        options: {
+            ...commonOptions,
+
+            scales: {
+
+                x: {
+                    grid: {
+                        display: false
+                    },
+
+                    ticks: {
+                        color: textColor
+                    }
+                },
+
+                y: {
+                    beginAtZero: true,
+
+                    ticks: {
+                        precision: 0,
+                        stepSize: 1,
+                        color: textColor
+                    },
+
+                    grid: {
+                        color: gridColor
+                    }
+                }
+
+            }
+        }
+    }
+);
+
+
+});
+
+</script>
+
+
+</body>
+
+</html>

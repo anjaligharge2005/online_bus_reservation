@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Analytics | GoJourney</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/admin/analytics.css') }}">
+
+    <script src="{{ url_for('static', filename='js/admin/analytics.js') }}"
+            defer></script>
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">🚌</div>
+            <h2>GoJourney</h2>
+            <p>Administration Panel</p>
+        </div>
+
+        <div class="nav-title">Main</div>
+
+        <ul class="nav-menu">
+            <li><a href="{{ url_for('admin.dashboard') }}">
+                <span class="nav-icon">📊</span> Dashboard
+            </a></li>
+
+            <li><a href="{{ url_for('admin.users') }}">
+                <span class="nav-icon">👥</span> Users
+            </a></li>
+        </ul>
+
+        <div class="nav-title">Management</div>
+
+        <ul class="nav-menu">
+            <li><a href="{{ url_for('admin.buses') }}">
+                <span class="nav-icon">🚌</span> Buses
+            </a></li>
+
+            <li><a href="{{ url_for('admin.routes') }}">
+                <span class="nav-icon">🛣️</span> Routes
+            </a></li>
+
+            <li><a href="{{ url_for('admin.schedules') }}">
+                <span class="nav-icon">📅</span> Schedules
+            </a></li>
+
+            <li><a href="{{ url_for('admin.bookings') }}">
+                <span class="nav-icon">🎫</span> Bookings
+            </a></li>
+
+            <li><a href="{{ url_for('admin.payments') }}">
+                <span class="nav-icon">💰</span> Payments
+            </a></li>
+
+            <li><a href="{{ url_for('admin.refunds') }}">
+                <span class="nav-icon">↩️</span> Refunds
+            </a></li>
+
+            <li><a href="{{ url_for('admin.revenue') }}">
+                <span class="nav-icon">💵</span> Revenue & Profit
+            </a></li>
+
+            <li><a href="{{ url_for('admin.analytics') }}" class="active">
+                <span class="nav-icon">📈</span> Analytics
+            </a></li>
+        </ul>
+
+        <div class="logout">
+            <ul class="nav-menu">
+                <li><a href="{{ url_for('admin.logout') }}">
+                    <span class="nav-icon">🚪</span> Logout
+                </a></li>
+            </ul>
+        </div>
+
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle"
+                        type="button" aria-label="Open menu">☰</button>
+
+                <div class="page-title">
+                    <h1>Analytics</h1>
+                    <p>Business intelligence and system performance</p>
+                </div>
+            </div>
+
+            <div class="admin-badge">🔐 Administrator</div>
+
+        </header>
+
+        <section class="content">
+
+            <!-- ANALYTICS HEADER -->
+            <div class="analytics-header">
+
+                <div>
+                    <span class="eyebrow">GOJOURNEY INSIGHTS</span>
+                    <h2>📊 System Analytics Dashboard</h2>
+                    <p>
+                        Analyze bookings, revenue, routes, and overall
+                        platform performance.
+                    </p>
+                </div>
+
+                <div class="header-actions">
+                    <button class="header-btn refresh"
+                            id="refreshBtn" type="button">
+                        🔄 Refresh
+                    </button>
+
+                    <button class="header-btn print"
+                            id="printBtn" type="button">
+                        🖨️ Print Report
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- STATISTICS -->
+            <div class="stats-grid">
+
+                <div class="stat-card blue">
+                    <div class="stat-icon">👥</div>
+                    <h4>TOTAL USERS</h4>
+                    <h2 id="totalUsers">0</h2>
+                    <small>Registered users</small>
+                </div>
+
+                <div class="stat-card green">
+                    <div class="stat-icon">🎫</div>
+                    <h4>TOTAL BOOKINGS</h4>
+                    <h2 id="totalBookings">0</h2>
+                    <small>All booking records</small>
+                </div>
+
+                <div class="stat-card orange">
+                    <div class="stat-icon">💰</div>
+                    <h4>TOTAL REVENUE</h4>
+                    <h2 id="totalRevenue">₹0.00</h2>
+                    <small>Booking revenue</small>
+                </div>
+
+                <div class="stat-card purple">
+                    <div class="stat-icon">📈</div>
+                    <h4>ADMIN PROFIT</h4>
+                    <h2 id="adminProfit">₹0.00</h2>
+                    <small>Platform profit</small>
+                </div>
+
+            </div>
+
+            <!-- CHARTS -->
+            <div class="dashboard-grid">
+
+                <!-- BAR CHART -->
+                <div class="panel">
+
+                    <div class="panel-header">
+                        <div>
+                            <h3>Booking Performance</h3>
+                            <p>Daily booking activity</p>
+                        </div>
+                        <span class="panel-tag">Last 7 Days</span>
+                    </div>
+
+                    <div class="panel-body">
+                        <div class="chart" id="bookingChart">
+
+                            {% for day in ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] %}
+                            <div class="bar-item">
+                                <span class="bar-value"
+                                      id="barValue{{ loop.index }}">0</span>
+
+                                <div class="bar-track">
+                                    <div class="bar"
+                                         id="bar{{ loop.index }}"
+                                         style="height: 0%;">
+                                    </div>
+                                </div>
+
+                                <span class="bar-label"
+                                      id="barLabel{{ loop.index }}">
+                                    {{ day }}
+                                </span>
+                            </div>
+                            {% endfor %}
+
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- DONUT CHART -->
+                <div class="panel">
+
+                    <div class="panel-header">
+                        <div>
+                            <h3>Booking Distribution</h3>
+                            <p>Booking status overview</p>
+                        </div>
+                        <span class="panel-tag">All Time</span>
+                    </div>
+
+                    <div class="panel-body">
+                        <div class="donut-area">
+
+                            <div class="donut" id="bookingDonut">
+                                <div class="donut-center">
+                                    <strong id="donutTotal">0</strong>
+                                    <span>BOOKINGS</span>
+                                </div>
+                            </div>
+
+                            <div class="legend">
+
+                                <div class="legend-item">
+                                    <span class="legend-dot legend-blue"></span>
+                                    <div>
+                                        <span>Confirmed</span>
+                                        <strong id="confirmedCount">0</strong>
+                                    </div>
+                                </div>
+
+                                <div class="legend-item">
+                                    <span class="legend-dot legend-green"></span>
+                                    <div>
+                                        <span>Completed</span>
+                                        <strong id="completedCount">0</strong>
+                                    </div>
+                                </div>
+
+                                <div class="legend-item">
+                                    <span class="legend-dot legend-orange"></span>
+                                    <div>
+                                        <span>Cancelled</span>
+                                        <strong id="cancelledCount">0</strong>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- PERFORMANCE CARDS -->
+            <div class="performance-grid">
+
+                <div class="performance-card">
+                    <h3>🎫 Booking Performance</h3>
+
+                    <div class="metric">
+                        <div class="metric-top">
+                            <span>Confirmed Bookings</span>
+                            <strong id="confirmedPercent">0%</strong>
+                        </div>
+                        <div class="progress">
+                            <div class="progress-bar"
+                                 id="confirmedProgress"></div>
+                        </div>
+                    </div>
+
+                    <div class="metric">
+                        <div class="metric-top">
+                            <span>Completed</span>
+                            <strong id="completedPercent">0%</strong>
+                        </div>
+                        <div class="progress">
+                            <div class="progress-bar progress-green"
+                                 id="completedProgress"></div>
+                        </div>
+                    </div>
+
+                    <div class="metric">
+                        <div class="metric-top">
+                            <span>Cancelled</span>
+                            <strong id="cancelledPercent">0%</strong>
+                        </div>
+                        <div class="progress">
+                            <div class="progress-bar progress-orange"
+                                 id="cancelledProgress"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="performance-card">
+                    <h3>💰 Revenue Performance</h3>
+
+                    <div class="metric">
+                        <div class="metric-top">
+                            <span>Gross Revenue</span>
+                            <strong id="revenueMetric">₹0.00</strong>
+                        </div>
+                        <div class="progress">
+                            <div class="progress-bar"
+                                 id="revenueProgress"></div>
+                        </div>
+                    </div>
+
+                    <div class="metric">
+                        <div class="metric-top">
+                            <span>Admin Profit</span>
+                            <strong id="profitMetric">₹0.00</strong>
+                        </div>
+                        <div class="progress">
+                            <div class="progress-bar progress-green"
+                                 id="profitProgress"></div>
+                        </div>
+                    </div>
+
+                    <div class="metric">
+                        <div class="metric-top">
+                            <span>Refunds</span>
+                            <strong id="refundMetric">₹0.00</strong>
+                        </div>
+                        <div class="progress">
+                            <div class="progress-bar progress-orange"
+                                 id="refundProgress"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="performance-card">
+                    <h3>⚡ System Performance</h3>
+
+                    <div class="metric">
+                        <div class="metric-top">
+                            <span>Booking System</span>
+                            <strong class="status-active">Active</strong>
+                        </div>
+                        <div class="progress">
+                            <div class="progress-bar progress-green"
+                                 style="width:100%"></div>
+                        </div>
+                    </div>
+
+                    <div class="metric">
+                        <div class="metric-top">
+                            <span>Database</span>
+                            <strong class="status-active">Connected*</strong>
+                        </div>
+                        <div class="progress">
+                            <div class="progress-bar progress-green"
+                                 style="width:100%"></div>
+                        </div>
+                    </div>
+
+                    <div class="metric">
+                        <div class="metric-top">
+                            <span>Admin Panel</span>
+                            <strong class="status-active">Online</strong>
+                        </div>
+                        <div class="progress">
+                            <div class="progress-bar"
+                                 style="width:100%"></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ROUTE PERFORMANCE -->
+            <div class="panel route-panel">
+
+                <div class="panel-header">
+                    <div>
+                        <h3>🛣️ Route Performance</h3>
+                        <p>Most popular travel routes</p>
+                    </div>
+                    <span class="panel-tag">Top Routes</span>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Route</th>
+                                <th>Bookings</th>
+                                <th>Revenue</th>
+                                <th>Performance</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="routeTableBody">
+                            <tr>
+                                <td colspan="4" class="empty-row">
+                                    No route data available
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+
+            <!-- INSIGHTS -->
+            <div class="insights">
+
+                <div class="insight">
+                    <div class="insight-icon">📊</div>
+                    <div>
+                        <h4>Booking Insight</h4>
+                        <p id="bookingInsight">
+                            Monitor confirmed, completed and cancelled
+                            bookings to understand customer behaviour.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="insight">
+                    <div class="insight-icon">💰</div>
+                    <div>
+                        <h4>Revenue Insight</h4>
+                        <p id="revenueInsight">
+                            Compare gross revenue, admin profit and
+                            refunds to understand financial performance.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="insight">
+                    <div class="insight-icon">🚌</div>
+                    <div>
+                        <h4>Route Insight</h4>
+                        <p id="routeInsight">
+                            Popular routes can help administrators
+                            improve schedules and bus availability.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+            <footer class="footer">
+                GoJourney Online Bus Reservation System
+                © 2026 | Analytics & Business Intelligence
+            </footer>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- Flask data passed to JavaScript -->
+<script type="application/json" id="analytics-data">
+    {{ data | default({}, true) | tojson }}
+</script>
+
+</body>
+</html>

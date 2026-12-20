@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Buses Management | BusReserve Admin</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/admin/buses.css') }}">
+    
+</head>
+
+<body>
+
+<!-- ================= SIDEBAR ================= -->
+
+<aside class="sidebar">
+
+    <div class="brand">
+
+        <div class="brand-icon">🚌</div>
+
+        <h2>Bus Reservation</h2>
+
+        <p>Administration Panel</p>
+
+    </div>
+
+
+    <div class="nav-title">
+        Main
+    </div>
+
+    <ul class="nav-menu">
+
+        <li>
+            <a href="{{ url_for('admin.dashboard') }}">
+                <span class="nav-icon">📊</span>
+                Dashboard
+            </a>
+        </li>
+
+        <li>
+            <a href="{{ url_for('admin.users') }}">
+                <span class="nav-icon">👥</span>
+                Users
+            </a>
+        </li>
+
+    </ul>
+
+
+    <div class="nav-title">
+        Management
+    </div>
+
+    <ul class="nav-menu">
+
+        <li>
+            <a href="{{ url_for('admin.buses') }}" class="active">
+                <span class="nav-icon">🚌</span>
+                Buses
+            </a>
+        </li>
+
+        <li>
+            <a href="{{ url_for('admin.routes') }}">
+                <span class="nav-icon">🛣️</span>
+                Routes
+            </a>
+        </li>
+
+        <li>
+            <a href="{{ url_for('admin.schedules') }}">
+                <span class="nav-icon">📅</span>
+                Schedules
+            </a>
+        </li>
+
+        <li>
+            <a href="{{ url_for('admin.bookings') }}">
+                <span class="nav-icon">🎫</span>
+                Bookings
+            </a>
+        </li>
+
+        <li>
+            <a href="{{ url_for('admin.payments') }}">
+                <span class="nav-icon">💰</span>
+                Payments
+            </a>
+        </li>
+
+        <li>
+            <a href="{{ url_for('admin.refunds') }}">
+                <span class="nav-icon">↩️</span>
+                Refunds
+            </a>
+        </li>
+
+        <li>
+            <a href="{{ url_for('admin.revenue') }}">
+                <span class="nav-icon">💵</span>
+                Revenue & Profit
+            </a>
+        </li>
+
+        <li>
+            <a href="{{ url_for('admin.analytics') }}">
+                <span class="nav-icon">📈</span>
+                Analytics
+            </a>
+        </li>
+
+    </ul>
+
+
+    <div class="logout">
+
+        <ul class="nav-menu">
+
+            <li>
+
+                <a href="{{ url_for('admin.logout') }}">
+
+                    <span class="nav-icon">🚪</span>
+
+                    Logout
+
+                </a>
+
+            </li>
+
+        </ul>
+
+    </div>
+
+</aside>
+
+<!-- ================= MAIN ================= -->
+
+<main class="main">
+
+    <header class="topbar">
+
+        <h1>Buses Management</h1>
+
+        <div class="admin-info">
+
+            <div>
+                <strong>Administrator</strong><br>
+                <small>Admin Panel</small>
+            </div>
+
+            <div class="admin-avatar">
+                A
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <section class="content">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+
+    {% if messages %}
+
+        {% for category, message in messages %}
+
+            <div class="flash-message {{ category }}">
+                {{ message }}
+            </div>
+
+        {% endfor %}
+
+    {% endif %}
+
+{% endwith %}
+
+        <div class="breadcrumb">
+            <a href="{{ url_for('admin.dashboard') }}">Dashboard</a>
+            &nbsp; / &nbsp; Buses
+        </div>
+
+
+        <!-- PAGE TITLE -->
+
+        <div class="page-title">
+
+            <div>
+                <h2>🚌 Buses Management</h2>
+                <p>Manage all buses registered in the reservation system.</p>
+            </div>
+
+            <a href="{{ url_for('admin.add_bus') }}" class="add-btn">
+                + Add New Bus
+            </a>
+
+        </div>
+
+
+        <!-- ================= STATS ================= -->
+
+        <div class="stats">
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <div>
+                        <div class="stat-label">Total Buses</div>
+                        <div class="stat-value">{{ total_buses }}</div>
+                    </div>
+
+                    <div class="stat-icon">🚌</div>
+                </div>
+            </div>
+
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <div>
+                        <div class="stat-label">Active Buses</div>
+                        <div class="stat-value">{{ active_buses }}</div>
+                    </div>
+
+                    <div class="stat-icon">✅</div>
+                </div>
+            </div>
+
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <div>
+                        <div class="stat-label">Inactive Buses</div>
+                        <div class="stat-value">{{ inactive_buses }}</div>
+                    </div>
+
+                    <div class="stat-icon">⛔</div>
+                </div>
+            </div>
+
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <div>
+                        <div class="stat-label">Bus Types</div>
+                        <div class="stat-value">{{ bus_types }}</div>
+                    </div>
+
+                    <div class="stat-icon">🚍</div>
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- ================= BUS TABLE ================= -->
+
+        <div class="table-card">
+
+            <div class="table-header">
+
+                <div>
+                    <h3>All Registered Buses</h3>
+                </div>
+
+                <form method="GET"
+                      action="{{ url_for('admin.buses') }}"
+                      class="search-box">
+
+                    <input
+                        type="text"
+                        name="search"
+                        value="{{ search }}"
+                        placeholder="Search bus name or number..."
+                    >
+
+                    <button type="submit" class="search-btn">
+                        🔍 Search
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <div class="table-wrapper">
+
+                {% if buses %}
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Bus Name</th>
+                            <th>Bus Number</th>
+                            <th>Bus Type</th>
+                            <th>Total Seats</th>
+                            <th>Status</th>
+                            <th>Created</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                    {% for bus in buses %}
+
+                        <tr>
+
+                            <td>
+                                #{{ bus.bus_id }}
+                            </td>
+
+                            <td>
+                                <div class="bus-name">
+                                    {{ bus.bus_name }}
+                                </div>
+                            </td>
+
+                            <td>
+                                <span class="bus-number">
+                                    {{ bus.bus_number }}
+                                </span>
+                            </td>
+
+                            <td>
+                                <span class="bus-type">
+                                    {{ bus.bus_type }}
+                                </span>
+                            </td>
+
+                            <td>
+                                {{ bus.total_seats }}
+                            </td>
+
+                            <td>
+
+                                {% if bus.status == 'ACTIVE' %}
+
+                                    <span class="status active">
+                                        ● Active
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="status inactive">
+                                        ● Inactive
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+                                {{ bus.created_at.strftime('%d-%m-%Y') if bus.created_at else '-' }}
+                            </td>
+
+                            <td>
+
+                                <div class="actions">
+
+                                    <a
+                                        href="{{ url_for('admin.edit_bus', bus_id=bus.bus_id) }}"
+                                        class="action-btn edit-btn">
+                                        ✏️ Edit
+                                    </a>
+
+                                    <form
+    method="POST"
+    action="{{ url_for('admin.delete_bus', bus_id=bus.bus_id) }}"
+    style="display:inline;"
+    onsubmit="return confirm('Are you sure you want to delete this bus?');">
+
+    <button
+        type="submit"
+        class="action-btn delete-btn"
+        style="border:none; cursor:pointer;">
+
+        🗑️ Delete
+
+    </button>
+
+</form>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+                {% else %}
+
+                <div class="empty-state">
+
+                    <div class="icon">🚌</div>
+
+                    <h3>No Buses Found</h3>
+
+                    <p>
+                        No buses are currently available in the admin system.
+                    </p>
+
+                </div>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+</body>
+</html>

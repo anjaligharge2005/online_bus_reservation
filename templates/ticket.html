@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>E-Ticket - Online Bus Reservation</title>
+
+    <style>
+/* =========================================================
+   ONLINE BUS RESERVATION — PREMIUM LIGHT E-TICKET
+   Ivory | Champagne Gold | Warm White | Charcoal
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+    --bg: #F8F6F0;
+    --white: #FFFFFF;
+    --ivory: #FBFAF7;
+    --beige: #F5F0E5;
+    --gold: #B18B43;
+    --gold-light: #D7B66A;
+    --gold-dark: #8E6C2F;
+    --text: #292929;
+    --muted: #77736B;
+    --border: #E8E0D1;
+    --green: #27834B;
+    --green-bg: #EAF6ED;
+    --shadow: 0 18px 50px rgba(67, 53, 29, 0.09);
+}
+
+/* RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    padding: 45px 20px;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    line-height: 1.6;
+    background:
+        radial-gradient(circle at 10% 5%, rgba(215,182,106,0.14), transparent 30%),
+        radial-gradient(circle at 90% 70%, rgba(177,139,67,0.08), transparent 32%),
+        var(--bg);
+}
+
+/* MAIN PAGE */
+
+.page {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* ================= SUCCESS SECTION ================= */
+
+.success-box {
+    text-align: center;
+    margin-bottom: 32px;
+    animation: fadeIn 0.7s ease both;
+}
+
+.success-icon {
+    width: 82px;
+    height: 82px;
+    margin: 0 auto 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #4CA96E, #247747);
+    color: #FFFFFF;
+    font-size: 42px;
+    font-weight: 800;
+    border: 6px solid #FFFFFF;
+    box-shadow: 0 10px 28px rgba(39,131,75,0.20);
+}
+
+.success-box h1 {
+    color: var(--text);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 39px);
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.success-box p {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* ================= TICKET CONTAINER ================= */
+
+.ticket {
+    position: relative;
+    overflow: hidden;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+    animation: fadeIn 0.8s ease both;
+}
+
+/* ================= TICKET HEADER ================= */
+
+.ticket-header {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 32px 38px;
+    color: #FFFFFF;
+    background: linear-gradient(
+        120deg,
+        #29251D 0%,
+        #554323 50%,
+        #98743A 100%
+    );
+}
+
+.ticket-header::before {
+    content: "";
+    position: absolute;
+    width: 270px;
+    height: 270px;
+    right: -90px;
+    top: -145px;
+    border: 35px solid rgba(255,255,255,0.07);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.ticket-header::after {
+    content: "";
+    position: absolute;
+    width: 155px;
+    height: 155px;
+    right: 125px;
+    bottom: -115px;
+    border: 22px solid rgba(244,219,138,0.12);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.brand,
+.ticket-label {
+    position: relative;
+    z-index: 1;
+}
+
+.brand h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(20px, 3vw, 28px);
+    font-weight: 700;
+    letter-spacing: 0.1px;
+}
+
+.brand p {
+    margin-top: 6px;
+    color: #F1E4C7;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.ticket-label {
+    padding: 10px 17px;
+    border: 1px solid rgba(255,255,255,0.32);
+    border-left: 4px solid var(--gold-light);
+    border-radius: 8px;
+    background: rgba(255,255,255,0.12);
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    white-space: nowrap;
+}
+
+/* ================= PNR SECTION ================= */
+
+.pnr-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 27px 38px;
+    border-bottom: 1px dashed #DCCFAF;
+    background: linear-gradient(to right, #FFFFFF, #FCFAF5);
+}
+
+.pnr-label {
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.pnr {
+    margin-top: 5px;
+    color: var(--gold-dark);
+    font-size: clamp(24px, 4vw, 32px);
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    overflow-wrap: anywhere;
+}
+
+.status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 10px 16px;
+    border: 1px solid #CBE7D1;
+    border-radius: 30px;
+    background: var(--green-bg);
+    color: var(--green);
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+/* ================= SECTION SPACING ================= */
+
+.journey {
+    padding: 30px 38px;
+}
+
+.details {
+    padding: 0 38px 32px;
+}
+
+.passenger-section {
+    padding: 0 38px 32px;
+}
+
+.payment-section {
+    padding: 0 38px 32px;
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    color: var(--text);
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.section-title::after {
+    content: "";
+    height: 2px;
+    width: 42px;
+    margin-left: auto;
+    border-radius: 5px;
+    background: var(--gold);
+}
+
+/* ================= JOURNEY ROUTE ================= */
+
+.route {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 90px minmax(0, 1fr);
+    align-items: center;
+    gap: 18px;
+    padding: 30px;
+    border: 1px solid #EAE2D2;
+    border-radius: 17px;
+    background: linear-gradient(135deg, #FBF9F3, #F6F1E7);
+    position: relative;
+}
+
+.location {
+    min-width: 0;
+}
+
+.location h2 {
+    color: var(--text);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(21px, 3vw, 28px);
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.location p {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.route-line {
+    text-align: center;
+    color: var(--gold-dark);
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.route-line span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    margin: 8px 0;
+    border-radius: 10px;
+    background: linear-gradient(
+        to right,
+        var(--gold-dark),
+        var(--gold-light)
+    );
+}
+
+/* ================= BUS DETAILS ================= */
+
+.details-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.info-card {
+    min-width: 0;
+    padding: 19px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: #FFFFFF;
+    box-shadow: 0 3px 12px rgba(67,53,29,0.025);
+    transition: transform 0.25s ease,
+                border-color 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+.info-card:hover {
+    transform: translateY(-3px);
+    border-color: #D8BF8A;
+    box-shadow: 0 10px 22px rgba(67,53,29,0.08);
+}
+
+.info-label {
+    margin-bottom: 7px;
+    color: #918B80;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.1px;
+    text-transform: uppercase;
+}
+
+.info-value {
+    color: #39352E;
+    font-size: 14px;
+    font-weight: 750;
+    overflow-wrap: anywhere;
+}
+
+/* ================= PASSENGER TABLE ================= */
+
+.passenger-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    overflow: hidden;
+    background: #FFFFFF;
+}
+
+.passenger-table th {
+    padding: 15px 14px;
+    background: #554323;
+    color: #FFFFFF;
+    text-align: left;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+
+.passenger-table td {
+    padding: 15px 14px;
+    border-bottom: 1px solid #EEE9DF;
+    color: #4B463D;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.passenger-table tbody tr:nth-child(even) {
+    background: #FBF9F4;
+}
+
+.passenger-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.passenger-table tbody tr {
+    transition: background 0.2s ease;
+}
+
+.passenger-table tbody tr:hover {
+    background: #F5EFDF;
+}
+
+.passenger-table td strong {
+    color: var(--gold-dark);
+    font-weight: 850;
+}
+
+/* ================= PAYMENT PANEL ================= */
+
+.payment-box {
+    padding: 23px;
+    border: 1px solid #E7D9B9;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #FCF9F0, #FFFFFF);
+}
+
+.payment-box .details-grid {
+    align-items: center;
+}
+
+.payment-box .amount {
+    color: var(--gold-dark);
+    font-size: clamp(22px, 3vw, 29px);
+    font-weight: 900;
+    letter-spacing: -0.5px;
+    overflow-wrap: anywhere;
+}
+
+/* ================= TICKET FOOTER ================= */
+
+.ticket-footer {
+    padding: 24px 30px;
+    border-top: 1px dashed #DCCFAF;
+    background: #FAF8F2;
+    color: var(--muted);
+    text-align: center;
+    font-size: 11px;
+}
+
+.ticket-footer p:first-child {
+    color: #62502E;
+    font-weight: 800;
+}
+
+/* ================= ACTION BUTTONS ================= */
+
+.actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 13px;
+    flex-wrap: wrap;
+    margin-top: 28px;
+}
+
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    min-height: 47px;
+    padding: 12px 23px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease,
+                background 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+}
+
+.btn-primary {
+    background: linear-gradient(110deg, #A9853D, #D7B66A);
+    color: #FFFFFF;
+    box-shadow: 0 7px 17px rgba(177,139,67,0.20);
+}
+
+.btn-primary:hover {
+    background: linear-gradient(110deg, #8E6C2F, #C6A252);
+    box-shadow: 0 10px 22px rgba(177,139,67,0.27);
+}
+
+.btn-secondary {
+    border-color: #E5DCCB;
+    background: #FFFFFF;
+    color: #62502E;
+    box-shadow: 0 3px 10px rgba(67,53,29,0.04);
+}
+
+.btn-secondary:hover {
+    border-color: var(--gold-light);
+    background: #F8F1E2;
+    color: var(--gold-dark);
+}
+
+.btn:focus-visible {
+    outline: 3px solid rgba(177,139,67,0.4);
+    outline-offset: 3px;
+}
+
+/* ================= ANIMATION ================= */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ================= TABLET ================= */
+
+@media (max-width: 768px) {
+    body {
+        padding: 25px 14px;
+    }
+
+    .ticket-header {
+        padding: 26px;
+    }
+
+    .pnr-section {
+        padding: 23px 26px;
+    }
+
+    .journey {
+        padding: 25px;
+    }
+
+    .details,
+    .passenger-section,
+    .payment-section {
+        padding-right: 25px;
+        padding-left: 25px;
+    }
+
+    .details-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .route {
+        grid-template-columns: minmax(0, 1fr) 65px minmax(0, 1fr);
+        padding: 22px;
+        gap: 12px;
+    }
+
+    .passenger-table th,
+    .passenger-table td {
+        padding: 12px 9px;
+    }
+}
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 520px) {
+    body {
+        padding: 18px 10px;
+    }
+
+    .success-box {
+        margin-bottom: 22px;
+    }
+
+    .success-icon {
+        width: 68px;
+        height: 68px;
+        font-size: 35px;
+    }
+
+    .ticket {
+        border-radius: 16px;
+    }
+
+    .ticket-header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 23px 19px;
+        gap: 16px;
+    }
+
+    .ticket-label {
+        padding: 8px 13px;
+    }
+
+    .pnr-section {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 22px 19px;
+        gap: 13px;
+    }
+
+    .journey {
+        padding: 23px 18px;
+    }
+
+    .details,
+    .passenger-section,
+    .payment-section {
+        padding-right: 18px;
+        padding-left: 18px;
+        padding-bottom: 25px;
+    }
+
+    .route {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        padding: 22px 18px;
+        text-align: center;
+    }
+
+    .route-line span {
+        width: 65%;
+        margin: 7px auto;
+    }
+
+    .details-grid {
+        grid-template-columns: 1fr;
+        gap: 11px;
+    }
+
+    .info-card {
+        padding: 16px;
+    }
+
+    .payment-box {
+        padding: 17px;
+    }
+
+    .section-title {
+        font-size: 17px;
+    }
+
+    .passenger-section {
+        overflow: hidden;
+    }
+
+    .passenger-table {
+        display: block;
+        width: 100%;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    .passenger-table th,
+    .passenger-table td {
+        padding: 11px 10px;
+        font-size: 11px;
+    }
+
+    .ticket-footer {
+        padding: 20px 16px;
+    }
+
+    .actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        margin-top: 20px;
+    }
+
+    .btn {
+        width: 100%;
+    }
+}
+
+/* ================= PRINT / SAVE AS PDF ================= */
+
+@media print {
+    @page {
+        size: A4;
+        margin: 12mm;
+    }
+
+    html,
+    body {
+        width: 100%;
+        min-height: auto;
+        padding: 0;
+        background: #FFFFFF !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .page {
+        max-width: 100%;
+        margin: 0;
+    }
+
+    .success-box,
+    .actions {
+        display: none !important;
+    }
+
+    .ticket {
+        overflow: visible;
+        border: 1px solid #E8E0D1;
+        border-radius: 8px;
+        box-shadow: none;
+        animation: none;
+    }
+
+    .ticket-header {
+        padding: 20px;
+    }
+
+    .pnr-section {
+        padding: 18px 20px;
+    }
+
+    .journey {
+        padding: 20px;
+    }
+
+    .details,
+    .passenger-section,
+    .payment-section {
+        padding-right: 20px;
+        padding-left: 20px;
+        padding-bottom: 20px;
+    }
+
+    .route,
+    .info-card,
+    .payment-box,
+    .passenger-table,
+    .section-title {
+        break-inside: avoid;
+    }
+
+    .info-card {
+        box-shadow: none;
+        transform: none;
+    }
+
+    .passenger-table {
+        display: table;
+        overflow: visible;
+        white-space: normal;
+    }
+
+    .passenger-table th,
+    .passenger-table td {
+        padding: 9px;
+        font-size: 10px;
+    }
+
+    .ticket-footer {
+        padding: 15px;
+    }
+}
+
+/* ================= REDUCED MOTION ================= */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+    <!-- SUCCESS -->
+
+    <div class="success-box">
+
+        <div class="success-icon">
+            ✓
+        </div>
+
+        <h1>Booking Confirmed!</h1>
+
+        <p>
+            Your bus ticket has been successfully booked.
+        </p>
+
+    </div>
+
+
+    <!-- TICKET -->
+
+    <div class="ticket">
+
+        <!-- HEADER -->
+
+        <div class="ticket-header">
+
+            <div class="brand">
+                <h2>🚌 Online Bus Reservation</h2>
+                <p>Digital E-Ticket</p>
+            </div>
+
+            <div class="ticket-label">
+                CONFIRMED
+            </div>
+
+        </div>
+
+
+        <!-- PNR -->
+
+        <div class="pnr-section">
+
+            <div>
+
+                <div class="pnr-label">
+                    Booking / PNR Number
+                </div>
+
+                <div class="pnr">
+                    {{ booking.pnr }}
+                </div>
+
+            </div>
+
+            <div class="status">
+                ✓ Confirmed
+            </div>
+
+        </div>
+
+
+        <!-- JOURNEY -->
+
+        <div class="journey">
+
+            <h3 class="section-title">
+                🗺️ Journey Details
+            </h3>
+
+            <div class="route">
+
+                <div class="location">
+
+                    <h2>
+                        {{ booking.source }}
+                    </h2>
+
+                    <p>
+                        Departure:
+                        {{ booking.departure_time }}
+                    </p>
+
+                </div>
+
+
+                <div class="route-line">
+
+                    🚌
+
+                    <span></span>
+
+                    →
+
+                </div>
+
+
+                <div class="location">
+
+                    <h2>
+                        {{ booking.destination }}
+                    </h2>
+
+                    <p>
+                        Arrival:
+                        {{ booking.arrival_time }}
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- BUS DETAILS -->
+
+        <div class="details">
+
+            <h3 class="section-title">
+                🚌 Bus & Travel Details
+            </h3>
+
+            <div class="details-grid">
+
+                <div class="info-card">
+
+                    <div class="info-label">
+                        Bus Name
+                    </div>
+
+                    <div class="info-value">
+                        {{ booking.bus_name }}
+                    </div>
+
+                </div>
+
+
+                <div class="info-card">
+
+                    <div class="info-label">
+                        Bus Number
+                    </div>
+
+                    <div class="info-value">
+                        {{ booking.bus_number }}
+                    </div>
+
+                </div>
+
+
+                <div class="info-card">
+
+                    <div class="info-label">
+                        Travel Date
+                    </div>
+
+                    <div class="info-value">
+                        {{ booking.travel_date }}
+                    </div>
+
+                </div>
+
+
+                <div class="info-card">
+
+                    <div class="info-label">
+                        Departure
+                    </div>
+
+                    <div class="info-value">
+                        {{ booking.departure_time }}
+                    </div>
+
+                </div>
+
+
+                <div class="info-card">
+
+                    <div class="info-label">
+                        Arrival
+                    </div>
+
+                    <div class="info-value">
+                        {{ booking.arrival_time }}
+                    </div>
+
+                </div>
+
+
+                <div class="info-card">
+
+                    <div class="info-label">
+                        Seat Number
+                    </div>
+
+                    <div class="info-value">
+                        {{ booking.seat_number }}
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PASSENGER -->
+
+        <div class="passenger-section">
+
+            <h3 class="section-title">
+                👤 Passenger Details
+            </h3>
+
+            <table class="passenger-table">
+
+                <thead>
+
+                    <tr>
+                        <th>Name</th>
+                        <th>Age</th>
+                        <th>Gender</th>
+                        <th>Seat</th>
+                        <th>Phone</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for passenger in passengers %}
+
+                    <tr>
+
+                        <td>
+                            {{ passenger.name }}
+                        </td>
+
+                        <td>
+                            {{ passenger.age }}
+                        </td>
+
+                        <td>
+                            {{ passenger.gender }}
+                        </td>
+
+                        <td>
+                            <strong>
+                                {{ passenger.seat_number }}
+                            </strong>
+                        </td>
+
+                        <td>
+                            {{ passenger.phone }}
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <!-- PAYMENT -->
+
+        <div class="payment-section">
+
+            <h3 class="section-title">
+                💳 Payment Details
+            </h3>
+
+            <div class="payment-box">
+
+                <div class="details-grid">
+
+                    <div>
+
+                        <div class="info-label">
+                            Payment Method
+                        </div>
+
+                        <div class="info-value">
+                            {{ booking.payment_method }}
+                        </div>
+
+                    </div>
+
+
+                    <div>
+
+                        <div class="info-label">
+                            Payment Status
+                        </div>
+
+                        <div class="info-value">
+                            ✓ Successful
+                        </div>
+
+                    </div>
+
+
+                    <div>
+
+                        <div class="info-label">
+                            Total Paid
+                        </div>
+
+                        <div class="amount">
+                            ₹{{ "%.2f"|format(booking.total_amount) }}
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- FOOTER -->
+
+        <div class="ticket-footer">
+
+            <p>
+                Please carry a valid ID proof while travelling.
+            </p>
+
+            <p style="margin-top: 6px;">
+                This is a digitally generated e-ticket for academic/demo use.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- ACTION BUTTONS -->
+
+    <div class="actions">
+
+        <button
+            class="btn btn-primary"
+            onclick="window.print()">
+
+            🖨️ Print / Save Ticket
+
+        </button>
+
+
+        <a
+            href="{{ url_for('user.dashboard') }}"
+            class="btn btn-secondary">
+
+            🏠 Go to Dashboard
+
+        </a>
+
+
+        <a
+            href="{{ url_for('booking.my_bookings') }}"
+            class="btn btn-secondary">
+
+            📋 My Bookings
+
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

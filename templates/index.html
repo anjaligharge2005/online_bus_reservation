@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BusReserve | Luxury Bus Travel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- NAVIGATION -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="{{ url_for('index') }}" class="brand">
+                <span class="brand-symbol">B</span>
+                <span class="brand-name">
+                    BUS<span>RESERVE</span>
+                    <small>TRAVEL IN COMFORT</small>
+                </span>
+            </a>
+            <nav class="nav-links">
+                <a href="{{ url_for('index') }}" class="nav-active">Home</a>
+                <a href="{{ url_for('booking.bus_details') }}">Bus Details</a>
+                <a href="#features">Experience</a>
+                <a href="{{ url_for('auth.login') }}">Login</a>
+                <a href="{{ url_for('auth.register') }}" class="nav-register">Register <span>↗</span></a>
+                <a href="{{ url_for('admin.login') }}" class="admin-link">Admin</a>
+            </nav>
+        </div>
+    </header>
+    <!-- CINEMATIC HERO -->
+    <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="badge-dot"></span>
+                    THE ART OF COMFORTABLE TRAVEL
+                </div>
+                <p class="hero-overline">YOUR JOURNEY, OUR PRIORITY</p>
+                <h1>
+                    Travel beyond
+                    <span>the ordinary.</span>
+                </h1>
+                <p class="hero-description">
+                    Discover a better way to travel. Find your perfect bus,
+                    choose your favourite seat and enjoy a seamless journey
+                    from booking to arrival.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#search" class="btn btn-primary">
+                        Explore Journeys <span>↗</span>
+                    </a>
+                    <a href="{{ url_for('auth.register') }}"
+                       class="btn btn-outline">
+                        Create Account
+                    </a>
+
+                </div>
+
+                <div class="hero-trust">
+                    <span>✦</span>
+                    Simple booking. Comfortable journeys. Trusted travel.
+                </div>
+
+            </div>
+
+
+            <div class="hero-card">
+
+                <div class="hero-card-top">
+                    <span class="hero-card-label">TRAVEL MADE EFFORTLESS</span>
+                    <span class="hero-card-star">✦</span>
+                </div>
+
+                <div class="hero-card-image">
+                    <div class="hero-image-caption">
+                        <span>THE JOURNEY MATTERS</span>
+                        <strong>Comfort in every mile.</strong>
+                    </div>
+                </div>
+
+                <div class="hero-card-content">
+
+                    <div class="hero-card-heading">
+                        <div>
+                            <small>YOUR TRAVEL COMPANION</small>
+                            <h2>Every journey, better.</h2>
+                        </div>
+                        <span class="hero-card-icon">↗</span>
+                    </div>
+
+                    <div class="hero-stats">
+                        <div>
+                            <strong>24/7</strong>
+                            <small>Booking access</small>
+                        </div>
+
+                        <div>
+                            <strong>100%</strong>
+                            <small>Secure booking</small>
+                        </div>
+
+                        <div>
+                            <strong>Easy</strong>
+                            <small>Payments</small>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="hero-bottom">
+            <span>TRAVEL WITH CONFIDENCE</span>
+            <span class="hero-scroll">SCROLL TO EXPLORE ↓</span>
+        </div>
+
+    </section>
+
+
+    <!-- SEARCH SECTION -->
+    <section class="search-section" id="search">
+
+        <div class="section-container">
+
+            <div class="section-heading search-heading">
+                <div>
+                    <span class="section-eyebrow">PLAN YOUR NEXT JOURNEY</span>
+                    <h2>Where would you like <em>to go?</em></h2>
+                    <p>Find your route. Choose your comfort. Book with ease.</p>
+                </div>
+
+                <span class="heading-decoration">✦</span>
+            </div>
+
+
+            <form class="search-form"
+                  action="{{ url_for('booking.search') }}"
+                  method="GET">
+
+                <div class="form-group">
+
+                    <label for="source">FROM</label>
+
+                    <div class="input-wrapper">
+                        <span class="input-icon">⌖</span>
+                        <input
+                            type="text"
+                            id="source"
+                            name="source"
+                            placeholder="Enter departure city"
+                            required>
+                    </div>
+
+                </div>
+
+
+                <div class="search-divider">→</div>
+
+
+                <div class="form-group">
+
+                    <label for="destination">TO</label>
+
+                    <div class="input-wrapper">
+                        <span class="input-icon">⌖</span>
+                        <input
+                            type="text"
+                            id="destination"
+                            name="destination"
+                            placeholder="Enter destination city"
+                            required>
+                    </div>
+
+                </div>
+
+
+                <div class="form-group date-group">
+
+                    <label for="travel_date">JOURNEY DATE</label>
+
+                    <div class="input-wrapper">
+                        <span class="input-icon">▦</span>
+                        <input
+                            type="date"
+                            id="travel_date"
+                            name="travel_date"
+                            required>
+                    </div>
+
+                </div>
+
+
+                <button type="submit" class="btn btn-primary search-btn">
+                    Search Buses <span>→</span>
+                </button>
+
+            </form>
+
+            <p class="search-note">
+                <span>✦</span> A smoother way to plan your next adventure.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- POPULAR BUS SERVICES -->
+    <section class="home-buses">
+
+        <div class="section-container">
+
+            <div class="section-title">
+                <div>
+                    <span class="section-eyebrow">TRAVEL YOUR WAY</span>
+                    <h2>Discover our <em>bus services.</em></h2>
+                    <p>Explore available journeys and find the right ride for you.</p>
+                </div>
+
+                <a href="{{ url_for('booking.bus_details') }}"
+                   class="text-link">
+                    Explore all buses <span>↗</span>
+                </a>
+            </div>
+
+
+            <div class="bus-grid">
+
+                {% if buses %}
+
+                    {% for bus in buses %}
+
+                    <article class="home-bus-card">
+
+                        <div class="bus-card-top">
+
+                            <div class="bus-card-icon">✦</div>
+
+                            <span class="bus-type">
+                                {{ bus.bus_type or "Standard" }}
+                            </span>
+
+                        </div>
+
+
+                        <div class="bus-card-name">
+                            <h3>{{ bus.bus_name }}</h3>
+                            <p>BUS NO. {{ bus.bus_number }}</p>
+                        </div>
+
+
+                        <div class="route">
+
+                            <div class="route-location">
+                                <small>DEPARTURE</small>
+                                <strong>{{ bus.source }}</strong>
+                            </div>
+
+                            <div class="route-arrow">
+                                <span>→</span>
+                            </div>
+
+                            <div class="route-location route-destination">
+                                <small>ARRIVAL</small>
+                                <strong>{{ bus.destination }}</strong>
+                            </div>
+
+                        </div>
+
+
+                        <div class="bus-info">
+
+                            <div>
+                                <span>Departure</span>
+                                <strong>{{ bus.departure_time }}</strong>
+                            </div>
+
+                            <div>
+                                <span>Arrival</span>
+                                <strong>{{ bus.arrival_time }}</strong>
+                            </div>
+
+                            <div>
+                                <span>Starting fare</span>
+                                <strong class="bus-fare">₹{{ "%.2f"|format(bus.fare) }}</strong>
+                            </div>
+
+                        </div>
+
+
+                        <div class="card-footer">
+
+                            <span>▦ {{ bus.travel_date }}</span>
+
+                            <a href="{{ url_for('booking.bus_details', schedule_id=bus.schedule_id) }}">
+                                View Journey <span>↗</span>
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <div class="no-buses">
+                        <div class="empty-bus-icon">🚌</div>
+                        <h3>No journeys available right now</h3>
+                        <p>Please check again later for available buses.</p>
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FEATURES -->
+    <section class="features-section" id="features">
+
+        <div class="section-container">
+
+            <div class="section-heading centered-heading">
+                <span class="section-eyebrow">THE BUSRESERVE DIFFERENCE</span>
+                <h2>More than just <em>a bus ticket.</em></h2>
+                <p>Thoughtful features for a smooth experience at every step.</p>
+            </div>
+
+
+            <div class="feature-grid">
+
+                <div class="feature-card">
+                    <div class="feature-icon">⌕</div>
+                    <span class="feature-number">01 / DISCOVER</span>
+                    <h3>Effortless Search</h3>
+                    <p>Find buses using your source, destination and preferred travel date.</p>
+                    <span class="feature-arrow">↗</span>
+                </div>
+
+
+                <div class="feature-card">
+                    <div class="feature-icon">▦</div>
+                    <span class="feature-number">02 / CHOOSE</span>
+                    <h3>Your Favourite Seat</h3>
+                    <p>Explore an interactive seat layout and select your preferred available seat.</p>
+                    <span class="feature-arrow">↗</span>
+                </div>
+
+
+                <div class="feature-card">
+                    <div class="feature-icon">✧</div>
+                    <span class="feature-number">03 / CONFIRM</span>
+                    <h3>Instant E-Ticket</h3>
+                    <p>Receive your unique booking ID and PNR after successful booking.</p>
+                    <span class="feature-arrow">↗</span>
+                </div>
+
+
+                <div class="feature-card">
+                    <div class="feature-icon">♙</div>
+                    <span class="feature-number">04 / PROTECT</span>
+                    <h3>Secure Account</h3>
+                    <p>Your account and booking information are protected with secure authentication.</p>
+                    <span class="feature-arrow">↗</span>
+                </div>
+
+
+                <div class="feature-card">
+                    <div class="feature-icon">◇</div>
+                    <span class="feature-number">05 / PAY</span>
+                    <h3>Convenient Payment</h3>
+                    <p>Choose Card, UPI or Net Banking for your project payment process.</p>
+                    <span class="feature-arrow">↗</span>
+                </div>
+
+
+                <div class="feature-card">
+                    <div class="feature-icon">⌁</div>
+                    <span class="feature-number">06 / MANAGE</span>
+                    <h3>Smart Analytics</h3>
+                    <p>Admin can monitor bookings, revenue, cancellations and system analytics.</p>
+                    <span class="feature-arrow">↗</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- HOW IT WORKS -->
+    <section class="steps-section">
+
+        <div class="section-container">
+
+            <div class="steps-intro">
+                <span class="section-eyebrow">FOUR SIMPLE STEPS</span>
+                <h2>Your journey starts <em>right here.</em></h2>
+                <p>From choosing your destination to reaching it, we keep things simple.</p>
+            </div>
+
+
+            <div class="steps-grid">
+
+                <div class="step-card">
+                    <div class="step-number">01</div>
+                    <span class="step-icon">⌕</span>
+                    <h3>Discover</h3>
+                    <p>Enter your source, destination and journey date.</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">02</div>
+                    <span class="step-icon">▦</span>
+                    <h3>Select</h3>
+                    <p>Choose your preferred bus and available seats.</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">03</div>
+                    <span class="step-icon">◇</span>
+                    <h3>Reserve</h3>
+                    <p>Enter passenger details and complete your payment.</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">04</div>
+                    <span class="step-icon">✧</span>
+                    <h3>Travel</h3>
+                    <p>Get your e-ticket and enjoy your journey.</p>
+                </div>
+
+            </div>
+
+
+            <div class="steps-bottom">
+                <span>GOOD JOURNEYS BEGIN WITH GREAT PLANNING.</span>
+                <a href="#search">Plan your journey ↗</a>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="footer-container">
+
+            <div class="footer-brand">
+
+                <a href="{{ url_for('index') }}" class="brand footer-logo">
+                    <span class="brand-symbol">B</span>
+                    <span class="brand-name">
+                        BUS<span>RESERVE</span>
+                        <small>TRAVEL IN COMFORT</small>
+                    </span>
+                </a>
+
+                <p>
+                    Making every journey simpler, smoother and more comfortable.
+                    Your next destination is just a booking away.
+                </p>
+
+                <div class="footer-tagline">
+                    <span>✦</span> TRAVEL BEAUTIFULLY.
+                </div>
+
+            </div>
+
+
+            <div class="footer-column">
+                <h4>EXPLORE</h4>
+                <a href="{{ url_for('index') }}">Home</a>
+                <a href="{{ url_for('booking.bus_details') }}">Bus Details</a>
+                <a href="#features">Our Features</a>
+                <a href="#search">Search Buses</a>
+            </div>
+
+
+            <div class="footer-column">
+                <h4>YOUR ACCOUNT</h4>
+                <a href="{{ url_for('auth.login') }}">Login</a>
+                <a href="{{ url_for('auth.register') }}">Create Account</a>
+                <a href="{{ url_for('admin.login') }}">Admin Login</a>
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p>
+                © {{ current_year }} BusReserve. Academic Project.
+            </p>
+
+            <span>DESIGNED FOR BETTER JOURNEYS <span class="footer-star">✦</span></span>
+
+        </div>
+
+    </footer>
+
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+</body>
+</html>

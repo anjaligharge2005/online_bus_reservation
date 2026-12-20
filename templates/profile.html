@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile | Online Bus Reservation</title>
+
+    <!-- Main global styles: navbar, buttons, footer, etc. -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- Dashboard-specific styles -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/profile.css') }}">
+</head>
+
+<body>
+
+<div class="profile-page">
+
+    <div class="profile-container">
+
+        <!-- HEADER -->
+
+        <div class="profile-header">
+
+            <h1>👤 My Profile</h1>
+
+            <p>
+                Manage and view your account information
+            </p>
+
+        </div>
+
+
+        <!-- PROFILE CARD -->
+
+        <div class="profile-card">
+
+            <!-- AVATAR -->
+
+            <div class="profile-avatar">
+
+                {{ user.full_name[0]|upper }}
+
+            </div>
+
+
+            <!-- NAME -->
+
+            <div class="profile-name">
+
+                {{ user.full_name }}
+
+            </div>
+
+
+            <!-- EMAIL -->
+
+            <div class="profile-email">
+
+                {{ user.email }}
+
+            </div>
+
+
+            <!-- PERSONAL INFORMATION -->
+
+            <div class="section-title">
+
+                Personal Information
+
+            </div>
+
+
+            <div class="info-grid">
+
+
+                <!-- FULL NAME -->
+
+                <div class="info-box">
+
+                    <div class="info-label">
+                        👤 Full Name
+                    </div>
+
+                    <div class="info-value">
+
+                        {{ user.full_name }}
+
+                    </div>
+
+                </div>
+
+
+                <!-- EMAIL -->
+
+                <div class="info-box">
+
+                    <div class="info-label">
+                        📧 Email Address
+                    </div>
+
+                    <div class="info-value">
+
+                        {{ user.email }}
+
+                    </div>
+
+                </div>
+
+
+                <div class="info-box">
+
+                <div class="info-label">
+                    📱 Mobile Number
+                </div>
+
+                <div class="info-value">
+                    {% if user.phone %}
+                        {{ user.phone }}
+                        {% else %}
+                        Not Provided
+                        {% endif %}
+                </div>
+
+        </div>
+
+
+                <!-- USER ID -->
+
+                <div class="info-box">
+
+                    <div class="info-label">
+                        🆔 User ID
+                    </div>
+
+                    <div class="info-value">
+
+                        {{ user.user_id }}
+
+                    </div>
+
+                </div>
+
+
+                <!-- ACCOUNT CREATED -->
+
+                <div class="info-box">
+
+                    <div class="info-label">
+                        📅 Member Since
+                    </div>
+
+                    <div class="info-value">
+
+                        {{ user.created_at.strftime('%d %B %Y') }}
+
+                    </div>
+
+                </div>
+
+
+                <!-- ACCOUNT STATUS -->
+
+                <div class="info-box">
+
+                    <div class="info-label">
+                        🔐 Account Status
+                    </div>
+
+                    <div class="info-value">
+
+                        <span style="color:#16a34a;">
+                            ● Active
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ACTION BUTTONS -->
+
+            <div class="profile-actions">
+
+                <a
+                    href="{{ url_for('user.dashboard') }}"
+                    class="btn btn-dashboard"
+                >
+                    ← Back to Dashboard
+                </a>
+
+
+                <a
+                    href="{{ url_for('auth.logout') }}"
+                    class="btn btn-logout"
+                >
+                    🚪 Logout
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

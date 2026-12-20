@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Booking Successful - Online Bus Reservation</title>
+    <!-- Main global styles: navbar, buttons, footer, etc. -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- Dashboard-specific styles -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/booking_success.css') }}">
+</head>
+
+<body>
+
+<div class="ticket">
+
+    <!-- SUCCESS HEADER -->
+
+    <div class="success-header">
+
+        <div class="success-icon">
+            ✅
+        </div>
+
+        <h1>Booking Successful!</h1>
+
+        <p>
+            Your bus ticket has been booked successfully.
+        </p>
+
+    </div>
+
+
+    <!-- PNR -->
+
+    <div class="pnr-box">
+
+        <div class="pnr-label">
+            Booking Reference / PNR
+        </div>
+
+        <div class="pnr">
+            {{ booking.pnr }}
+        </div>
+
+    </div>
+
+
+    <!-- ROUTE -->
+
+    <div class="route">
+
+        {{ schedule.source }}
+
+        →
+
+        {{ schedule.destination }}
+
+    </div>
+
+
+    <!-- JOURNEY DETAILS -->
+
+    <div class="details">
+
+        <div class="detail-box">
+
+            <span class="label">
+                Bus
+            </span>
+
+            <span class="value">
+                {{ schedule.bus_name }}
+            </span>
+
+        </div>
+
+
+        <div class="detail-box">
+
+            <span class="label">
+                Bus Number
+            </span>
+
+            <span class="value">
+                {{ schedule.bus_number }}
+            </span>
+
+        </div>
+
+
+        <div class="detail-box">
+
+            <span class="label">
+                Travel Date
+            </span>
+
+            <span class="value">
+                {{ schedule.travel_date }}
+            </span>
+
+        </div>
+
+
+        <div class="detail-box">
+
+            <span class="label">
+                Departure
+            </span>
+
+            <span class="value">
+                {{ schedule.departure_time }}
+            </span>
+
+        </div>
+
+
+        <div class="detail-box">
+
+            <span class="label">
+                Arrival
+            </span>
+
+            <span class="value">
+                {{ schedule.arrival_time }}
+            </span>
+
+        </div>
+
+
+        <div class="detail-box">
+
+            <span class="label">
+                Payment
+            </span>
+
+            <span class="value">
+                {{ payment.payment_method }}
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- PASSENGERS -->
+
+    <h2 class="section-title">
+        Passengers
+    </h2>
+
+    <table>
+
+        <thead>
+
+            <tr>
+                <th>Seat</th>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Gender</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            {% for passenger in passengers %}
+
+            <tr>
+
+                <td>
+                    {{ passenger.seat_number }}
+                </td>
+
+                <td>
+                    {{ passenger.name }}
+                </td>
+
+                <td>
+                    {{ passenger.age }}
+                </td>
+
+                <td>
+                    {{ passenger.gender }}
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+
+    <!-- TOTAL -->
+
+    <div class="total-box">
+
+        <span class="total-label">
+            Total Paid
+        </span>
+
+        <span class="total-amount">
+            ₹{{ "%.2f"|format(booking.total_amount) }}
+        </span>
+
+    </div>
+
+
+    <!-- BUTTONS -->
+
+    <div class="buttons">
+
+        <button
+            onclick="window.print()"
+            class="btn download-btn"
+        >
+            📥 Download Ticket PDF
+        </button>
+
+
+        <a
+            href="{{ url_for('booking.my_bookings') }}"
+            class="btn booking-btn"
+        >
+            📋 My Bookings
+        </a>
+
+
+        <a
+            href="{{ url_for('user.dashboard') }}"
+            class="btn dashboard-btn"
+        >
+            🏠 Dashboard
+        </a>
+
+    </div>
+
+
+    <div class="academic-note">
+        Online Bus Reservation System — College Academic Project
+    </div>
+
+</div>
+
+</body>
+</html>

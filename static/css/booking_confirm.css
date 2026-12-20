@@ -1,0 +1,641 @@
+
+/* =========================================================
+   BOOKING CONFIRMATION
+   Premium Ivory + Navy + Champagne Gold Theme
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+    --page-bg: #F8F6F0;
+    --white: #FFFFFF;
+    --ivory: #FBFAF7;
+    --beige: #F5F0E5;
+
+    --gold: #B18B43;
+    --gold-light: #D7B66A;
+    --gold-dark: #8E6C2F;
+
+    --navy: #14243B;
+    --navy-light: #254568;
+
+    --text: #292929;
+    --muted: #77736B;
+    --border: #E8E0D1;
+
+    --shadow: 0 12px 35px rgba(55, 42, 20, 0.08);
+    --shadow-hover: 0 18px 42px rgba(55, 42, 20, 0.13);
+    --radius: 18px;
+}
+
+/* ================= GLOBAL ================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    padding: 45px 20px 65px;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+
+    background:
+        radial-gradient(circle at 8% 5%, rgba(215, 182, 106, 0.14), transparent 27%),
+        radial-gradient(circle at 92% 90%, rgba(177, 139, 67, 0.09), transparent 30%),
+        var(--page-bg);
+}
+
+/* ================= PAGE CONTAINER ================= */
+
+.confirmation-page {
+    width: 100%;
+    max-width: 1050px;
+    margin: 0 auto;
+    animation: pageReveal 0.7s ease both;
+}
+
+/* ================= COMMON CARD ================= */
+
+.card {
+    position: relative;
+    overflow: hidden;
+    padding: 30px 34px;
+    margin-bottom: 24px;
+
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    box-shadow: var(--shadow-hover);
+}
+
+/* ================= FIRST CARD / ROUTE ================= */
+
+.card:first-child {
+    padding: 35px;
+    color: var(--white);
+
+    background: linear-gradient(
+        125deg,
+        #14243B 0%,
+        #254568 58%,
+        #345879 100%
+    );
+
+    border: none;
+    border-radius: 22px;
+    box-shadow: 0 18px 42px rgba(20, 36, 59, 0.19);
+}
+
+.card:first-child::before {
+    content: "";
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    top: -165px;
+    right: -75px;
+
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 0 25px rgba(255,255,255,0.025),
+        0 0 0 55px rgba(255,255,255,0.02);
+
+    pointer-events: none;
+}
+
+.card:first-child::after {
+    content: "";
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    right: 100px;
+    bottom: -115px;
+
+    background: rgba(215, 182, 106, 0.14);
+    border-radius: 50%;
+    filter: blur(3px);
+    pointer-events: none;
+}
+
+.success-title {
+    position: relative;
+    z-index: 1;
+
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(27px, 4vw, 36px);
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    margin-bottom: 17px;
+}
+
+.success-title::before {
+    content: "✓";
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 34px;
+    height: 34px;
+    margin-right: 12px;
+
+    color: #173B28;
+    background: #E5F3E6;
+    border-radius: 50%;
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 20px;
+    vertical-align: 4px;
+}
+
+.route {
+    position: relative;
+    z-index: 1;
+
+    display: inline-block;
+    margin-bottom: 27px;
+
+    color: #F0D79F;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+/* ================= JOURNEY INFO ================= */
+
+.info-grid {
+    position: relative;
+    z-index: 1;
+
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 13px;
+}
+
+.info {
+    min-width: 0;
+    padding: 16px 17px;
+
+    color: #FFFFFF;
+    font-size: 14px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 13px;
+
+    backdrop-filter: blur(8px);
+    transition: 0.3s ease;
+}
+
+.info:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(215, 182, 106, 0.55);
+    transform: translateY(-4px);
+}
+
+.info strong {
+    display: inline-block;
+    margin-bottom: 3px;
+
+    color: #E8C77E;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+}
+
+/* ================= SECTION HEADINGS ================= */
+
+.card h2 {
+    position: relative;
+    color: var(--text);
+
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 600;
+
+    padding-bottom: 17px;
+    margin-bottom: 23px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.card:not(:first-child) h2::before {
+    content: "";
+    display: inline-block;
+
+    width: 5px;
+    height: 24px;
+    margin-right: 11px;
+
+    vertical-align: -5px;
+    border-radius: 5px;
+
+    background: linear-gradient(
+        180deg,
+        var(--gold-light),
+        var(--gold-dark)
+    );
+}
+
+/* ================= PASSENGER TABLE ================= */
+
+.passenger-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    font-size: 13px;
+}
+
+.passenger-table thead {
+    background: linear-gradient(
+        110deg,
+        #14243B,
+        #254568
+    );
+}
+
+.passenger-table th {
+    padding: 16px 14px;
+    color: #F0D79F;
+
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    text-align: left;
+    text-transform: uppercase;
+
+    white-space: nowrap;
+}
+
+.passenger-table td {
+    padding: 16px 14px;
+    color: #514D45;
+
+    border-bottom: 1px solid #EEE8DC;
+    transition: background 0.2s ease;
+}
+
+.passenger-table tbody tr {
+    background: #FFFFFF;
+    transition: background 0.2s ease;
+}
+
+.passenger-table tbody tr:nth-child(even) {
+    background: #FCFAF5;
+}
+
+.passenger-table tbody tr:hover {
+    background: #F7F0E2;
+}
+
+.passenger-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.passenger-table td strong {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 34px;
+    padding: 6px 9px;
+
+    color: var(--gold-dark);
+    background: #F6EFDF;
+    border-radius: 7px;
+
+    font-size: 12px;
+}
+
+/* ================= PAYMENT BOX ================= */
+
+.payment-box {
+    padding: 24px;
+
+    background: linear-gradient(
+        135deg,
+        #FBFAF7,
+        #F8F3E8
+    );
+
+    border: 1px solid #E8DCC3;
+    border-radius: 15px;
+}
+
+.payment-box > p:first-child {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    padding-bottom: 20px;
+    margin-bottom: 21px;
+
+    color: var(--text);
+    font-size: 17px;
+
+    border-bottom: 1px solid #E7DDCC;
+}
+
+.payment-box > p:first-child strong {
+    color: #5B4827;
+    font-weight: 700;
+}
+
+.payment-box > p:first-child {
+    color: var(--gold-dark);
+    font-size: 22px;
+    font-weight: 800;
+}
+
+/* ================= PAYMENT OPTIONS ================= */
+
+.payment-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    min-height: 58px;
+    padding: 15px 17px;
+    margin-bottom: 12px;
+
+    color: #48443D;
+    background: #FFFFFF;
+
+    border: 1px solid #E6DECF;
+    border-radius: 11px;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.payment-option:hover {
+    background: #FBF7ED;
+    border-color: var(--gold-light);
+    transform: translateX(3px);
+}
+
+.payment-option:has(input:checked) {
+    background: #F8F0DE;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(177, 139, 67, 0.09);
+    color: var(--gold-dark);
+}
+
+.payment-option input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+
+    accent-color: var(--gold-dark);
+    cursor: pointer;
+}
+
+/* ================= PAY BUTTON ================= */
+
+.pay-btn {
+    position: relative;
+    overflow: hidden;
+
+    display: block;
+    width: 100%;
+    min-height: 57px;
+
+    padding: 16px 22px;
+    margin-top: 22px;
+
+    color: #FFFFFF;
+    background: linear-gradient(
+        110deg,
+        #A47B35,
+        #C5A052,
+        #9A7332
+    );
+    background-size: 200% auto;
+
+    border: none;
+    border-radius: 12px;
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+
+    cursor: pointer;
+
+    box-shadow: 0 9px 22px rgba(142, 108, 47, 0.24);
+
+    transition: background-position 0.4s ease,
+                transform 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+.pay-btn:hover {
+    background-position: right center;
+    transform: translateY(-3px);
+    box-shadow: 0 13px 27px rgba(142, 108, 47, 0.32);
+}
+
+.pay-btn:active {
+    transform: translateY(0);
+}
+
+.pay-btn:focus-visible {
+    outline: 3px solid rgba(177, 139, 67, 0.35);
+    outline-offset: 4px;
+}
+
+/* ================= DEMO NOTICE ================= */
+
+.demo-note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    padding: 13px 12px;
+    margin-top: 17px;
+
+    color: #8A6428;
+    background: #FFF5DE;
+
+    border: 1px solid #F0D9A8;
+    border-radius: 9px;
+
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-align: center;
+}
+
+/* ================= ANIMATIONS ================= */
+
+@keyframes pageReveal {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ================= TABLET ================= */
+
+@media (max-width: 800px) {
+    body {
+        padding: 30px 17px 45px;
+    }
+
+    .card,
+    .card:first-child {
+        padding: 27px;
+    }
+
+    .info-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 560px) {
+    body {
+        padding: 18px 12px 35px;
+    }
+
+    .card,
+    .card:first-child {
+        padding: 23px 17px;
+        margin-bottom: 18px;
+        border-radius: 15px;
+    }
+
+    .success-title {
+        font-size: 26px;
+    }
+
+    .success-title::before {
+        width: 29px;
+        height: 29px;
+        font-size: 17px;
+        margin-right: 7px;
+    }
+
+    .route {
+        font-size: 15px;
+        margin-bottom: 20px;
+    }
+
+    .info-grid {
+        gap: 9px;
+    }
+
+    .info {
+        padding: 12px;
+        font-size: 12px;
+    }
+
+    .info strong {
+        font-size: 10px;
+    }
+
+    .card h2 {
+        font-size: 21px;
+        margin-bottom: 18px;
+    }
+
+    /* Responsive passenger table */
+    .card:nth-child(2) {
+        overflow: visible;
+    }
+
+    .passenger-table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .passenger-table th,
+    .passenger-table td {
+        padding: 13px 12px;
+    }
+
+    .payment-box {
+        padding: 17px 13px;
+    }
+
+    .payment-box > p:first-child {
+        font-size: 14px;
+    }
+
+    .payment-box > p:first-child {
+        font-size: 19px;
+    }
+
+    .payment-option {
+        min-height: 53px;
+        padding: 13px;
+        font-size: 13px;
+    }
+
+    .pay-btn {
+        min-height: 54px;
+        font-size: 13px;
+        padding: 14px 10px;
+    }
+
+    .demo-note {
+        font-size: 10px;
+        line-height: 1.6;
+    }
+}
+
+/* ================= SMALL MOBILE ================= */
+
+@media (max-width: 360px) {
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .payment-box > p:first-child {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 7px;
+    }
+}
+
+/* ================= ACCESSIBILITY ================= */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

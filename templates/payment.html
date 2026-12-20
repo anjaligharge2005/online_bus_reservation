@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Complete Payment | Online Bus Reservation</title>
+    <!-- Main global styles: navbar, buttons, footer, etc. -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- Dashboard-specific styles -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/payment.css') }}">
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     HEADER
+========================================================= -->
+
+<header class="header">
+
+    <div class="brand">
+
+        <div class="brand-icon">
+            🚌
+        </div>
+
+        <h1>
+            Online Bus Reservation System
+        </h1>
+
+    </div>
+
+
+    <div class="secure-label">
+
+        🛡️ Demo Secure Checkout
+
+    </div>
+
+</header>
+
+
+<div class="container">
+
+
+    <!-- =====================================================
+         TITLE
+    ===================================================== -->
+
+    <div class="page-heading">
+
+        <h2>
+            💳 Complete Your Payment
+        </h2>
+
+        <p>
+            Choose your preferred demo payment method
+            to complete your bus reservation.
+        </p>
+
+    </div>
+
+
+    <!-- =====================================================
+         DEMO NOTICE
+    ===================================================== -->
+
+    <div class="demo-notice">
+
+        <div class="demo-icon">
+            🧪
+        </div>
+
+        <div>
+
+            <strong>
+                Academic Demo Payment
+            </strong>
+
+            <p>
+                This payment page is created only for
+                academic project demonstration.
+                No real money will be charged and
+                no real payment transaction will be performed.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         FORM
+    ===================================================== -->
+
+    <form
+        method="POST"
+        action="{{ url_for('booking.complete_booking') }}"
+        id="payment-form"
+    >
+
+
+        <div class="payment-layout">
+
+
+            <!-- =================================================
+                 LEFT
+            ================================================= -->
+
+            <div>
+
+
+                <!-- PAYMENT METHOD CARD -->
+
+                <div class="card-box">
+
+
+                    <div class="section-heading">
+
+                        <div class="section-icon">
+                            💳
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Select Payment Method
+                            </h3>
+
+                            <p>
+                                Choose one option below
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- RADIO BUTTONS -->
+
+                    <input
+                        type="radio"
+                        name="payment_method"
+                        value="CARD"
+                        id="card-method"
+                        class="method-input"
+                        checked
+                    >
+
+
+                    <input
+                        type="radio"
+                        name="payment_method"
+                        value="UPI"
+                        id="upi-method"
+                        class="method-input"
+                    >
+
+
+                    <input
+                        type="radio"
+                        name="payment_method"
+                        value="NET_BANKING"
+                        id="netbanking-method"
+                        class="method-input"
+                    >
+
+
+                    <input
+                        type="radio"
+                        name="payment_method"
+                        value="CASH"
+                        id="cash-method"
+                        class="method-input"
+                    >
+
+
+                    <!-- TABS -->
+
+                    <div class="method-tabs">
+
+
+                        <label
+                            for="card-method"
+                            class="method-label"
+                        >
+
+                            <span>💳</span>
+
+                            Card
+
+                        </label>
+
+
+                        <label
+                            for="upi-method"
+                            class="method-label"
+                        >
+
+                            <span>📱</span>
+
+                            UPI
+
+                        </label>
+
+
+                        <label
+                            for="netbanking-method"
+                            class="method-label"
+                        >
+
+                            <span>🏦</span>
+
+                            Net Banking
+
+                        </label>
+
+
+                        <label
+                            for="cash-method"
+                            class="method-label"
+                        >
+
+                            <span>💵</span>
+
+                            Offline Cash
+
+                        </label>
+
+                    </div>
+
+
+                    <!-- =================================================
+                         PAYMENT PANELS
+                    ================================================= -->
+
+                    <div class="payment-panels">
+
+
+                        <!-- =============================================
+                             CARD
+                        ============================================== -->
+
+                        <div
+                            id="card-panel"
+                            class="payment-panel"
+                        >
+
+
+                            <div class="fake-card">
+
+                                <div class="card-top">
+
+                                    <span>
+                                        DEMO CARD
+                                    </span>
+
+                                    <div class="chip"></div>
+
+                                </div>
+
+
+                                <div
+                                    class="card-number-preview"
+                                    id="card-preview"
+                                >
+                                    XXXX XXXX XXXX XXXX
+                                </div>
+
+
+                                <div class="card-bottom">
+
+                                    <div>
+
+                                        CARD HOLDER
+
+                                        <strong
+                                            id="holder-preview"
+                                        >
+                                            YOUR NAME
+                                        </strong>
+
+                                    </div>
+
+
+                                    <div>
+
+                                        EXPIRES
+
+                                        <strong
+                                            id="expiry-preview"
+                                        >
+                                            MM/YY
+                                        </strong>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label>
+                                    Card Holder Name
+                                </label>
+
+                                <input
+                                    type="text"
+                                    name="card_holder"
+                                    id="card_holder"
+                                    placeholder="Enter card holder name"
+                                    maxlength="50"
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label>
+                                    Card Number
+                                </label>
+
+                                <input
+                                    type="text"
+                                    name="card_number"
+                                    id="card_number"
+                                    maxlength="19"
+                                    placeholder="XXXX XXXX XXXX XXXX"
+                                    inputmode="numeric"
+                                >
+
+                            </div>
+
+
+                            <div class="form-row">
+
+
+                                <div class="form-group">
+
+                                    <label>
+                                        Expiry Date
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        name="expiry"
+                                        id="expiry"
+                                        placeholder="MM/YY"
+                                        maxlength="5"
+                                        inputmode="numeric"
+                                    >
+
+                                </div>
+
+
+                                <div class="form-group">
+
+                                    <label>
+                                        CVV
+                                    </label>
+
+                                    <div class="input-wrapper">
+
+                                        <input
+                                            type="password"
+                                            name="cvv"
+                                            id="cvv"
+                                            placeholder="XXX"
+                                            maxlength="3"
+                                            inputmode="numeric"
+                                        >
+
+                                        <button
+                                            type="button"
+                                            class="show-password"
+                                            onclick="toggleCVV()"
+                                        >
+                                            👁️
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                        </div>
+
+
+                        <!-- =============================================
+                             UPI
+                        ============================================== -->
+
+                        <div
+                            id="upi-panel"
+                            class="payment-panel"
+                        >
+
+
+                            <div class="upi-content">
+
+
+                                <div class="form-group">
+
+                                    <label>
+                                        📱 UPI ID
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        name="upi_id"
+                                        id="upi_id"
+                                        placeholder="example@upi"
+                                        maxlength="50"
+                                    >
+
+                                </div>
+
+
+                                <div class="qr-area">
+
+                                    <h4>
+                                        📷 Demo QR Scanner
+                                    </h4>
+
+                                    <p>
+                                        Scan the QR below for
+                                        simulated UPI payment.
+                                    </p>
+
+
+                                    <div class="qr-box">
+
+                                        <img
+                                            src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=DEMO-UPI-PAYMENT"
+                                            alt="Demo UPI QR"
+                                        >
+
+                                    </div>
+
+
+                                    <button
+                                        type="button"
+                                        class="scanner-button"
+                                        onclick="scanDemoQR()"
+                                    >
+                                        📷 Scan QR Code
+                                    </button>
+
+
+                                    <div
+                                        class="scanner-status"
+                                        id="scanner-status"
+                                    ></div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- =============================================
+                             NET BANKING
+                        ============================================== -->
+
+                        <div
+                            id="netbanking-panel"
+                            class="payment-panel"
+                        >
+
+
+                            <div class="form-group">
+
+                                <label>
+                                    🏦 Select Bank
+                                </label>
+
+                                <select
+                                    name="bank"
+                                    id="bank"
+                                >
+
+                                    <option value="">
+                                        Select Bank
+                                    </option>
+
+                                    <option value="SBI">
+                                        State Bank of India
+                                    </option>
+
+                                    <option value="HDFC">
+                                        HDFC Bank
+                                    </option>
+
+                                    <option value="ICICI">
+                                        ICICI Bank
+                                    </option>
+
+                                    <option value="AXIS">
+                                        Axis Bank
+                                    </option>
+
+                                    <option value="BOB">
+                                        Bank of Baroda
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label>
+                                    Demo User ID
+                                </label>
+
+                                <input
+                                    type="text"
+                                    name="bank_user_id"
+                                    id="bank_user_id"
+                                    placeholder="Enter demo user ID"
+                                    maxlength="30"
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label>
+                                    Demo Password
+                                </label>
+
+                                <div class="input-wrapper">
+
+                                    <input
+                                        type="password"
+                                        name="bank_password"
+                                        id="bank_password"
+                                        placeholder="Enter demo password"
+                                        maxlength="30"
+                                    >
+
+                                    <button
+                                        type="button"
+                                        class="show-password"
+                                        onclick="toggleBankPassword()"
+                                    >
+                                        👁️
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="demo-notice">
+
+                                🧪
+
+                                <div>
+
+                                    <strong>
+                                        Demo Banking
+                                    </strong>
+
+                                    <p>
+                                        Enter any valid demo
+                                        credentials. No real
+                                        bank account is accessed.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                        </div>
+
+
+                        <!-- =============================================
+                             CASH
+                        ============================================== -->
+
+                        <div
+                            id="cash-panel"
+                            class="payment-panel"
+                        >
+
+
+                            <div class="cash-box">
+
+
+                                <div class="cash-icon">
+                                    💵
+                                </div>
+
+
+                                <h3>
+                                    Offline Cash Payment
+                                </h3>
+
+
+                                <p>
+                                    Choose this option if you want
+                                    to pay offline at the bus
+                                    reservation counter.
+                                </p>
+
+
+                                <div class="cash-info">
+
+                                    <div>
+
+                                        <span>
+                                            Payment Mode
+                                        </span>
+
+                                        <strong>
+                                            Cash at Counter
+                                        </strong>
+
+                                    </div>
+
+
+                                    <div>
+
+                                        <span>
+                                            Online Payment
+                                        </span>
+
+                                        <strong>
+                                            Not Required
+                                        </strong>
+
+                                    </div>
+
+
+                                    <div>
+
+                                        <span>
+                                            Transaction
+                                        </span>
+
+                                        <strong>
+                                            Demo Only
+                                        </strong>
+
+                                    </div>
+
+                                </div>
+
+
+                                <p style="margin-top:15px;">
+
+                                    🧪 No real cash transaction
+                                    is processed by this website.
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================================
+                     PASSENGER DETAILS
+                ================================================= -->
+
+                <div class="card-box">
+
+
+                    <div class="section-heading">
+
+                        <div class="section-icon">
+                            👤
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Passenger Details
+                            </h3>
+
+                            <p>
+                                Review passenger information
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    {% for passenger in passengers %}
+
+                    <div class="passenger">
+
+
+                        <div class="passenger-header">
+
+                            <strong>
+                                {{ passenger.name }}
+                            </strong>
+
+                            <span class="seat-badge">
+
+                                Seat
+                                {{ passenger.seat_number
+                                   if passenger.seat_number
+                                   else selected_seats[loop.index0] }}
+
+                            </span>
+
+                        </div>
+
+
+                        <p>
+                            <strong>Age:</strong>
+                            {{ passenger.age }}
+                        </p>
+
+
+                        <p>
+                            <strong>Gender:</strong>
+                            {{ passenger.gender }}
+                        </p>
+
+
+                        <p>
+                            <strong>Phone:</strong>
+                            {{ passenger.phone }}
+                        </p>
+
+
+                    </div>
+
+                    {% endfor %}
+
+
+                </div>
+
+
+            </div>
+
+
+            <!-- =================================================
+                 RIGHT SIDE
+            ================================================= -->
+
+            <div>
+
+
+                <div class="card-box summary-card">
+
+
+                    <div class="section-heading">
+
+                        <div class="section-icon">
+                            🚌
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Journey Summary
+                            </h3>
+
+                            <p>
+                                Check your booking details
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="route-box">
+
+                        <div class="route">
+
+                            <span>
+                                {{ schedule.source }}
+                            </span>
+
+                            <span class="arrow">
+                                →
+                            </span>
+
+                            <span>
+                                {{ schedule.destination }}
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="summary-row">
+
+                        <span>
+                            Bus
+                        </span>
+
+                        <strong>
+                            {{ schedule.bus_name }}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="summary-row">
+
+                        <span>
+                            Bus Number
+                        </span>
+
+                        <strong>
+                            {{ schedule.bus_number }}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="summary-row">
+
+                        <span>
+                            Travel Date
+                        </span>
+
+                        <strong>
+                            {{ schedule.travel_date }}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="summary-row">
+
+                        <span>
+                            Departure
+                        </span>
+
+                        <strong>
+                            {{ schedule.departure_time }}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="summary-row">
+
+                        <span>
+                            Selected Seats
+                        </span>
+
+                        <strong>
+                            {{ selected_seats|join(', ') }}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="summary-row">
+
+                        <span>
+                            Fare / Seat
+                        </span>
+
+                        <strong>
+                            ₹{{ "%.2f"|format(schedule.fare) }}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="total-box">
+
+                        <span>
+                            Total Amount
+                        </span>
+
+                        <span class="total-amount">
+
+                            ₹{{ "%.2f"|format(total_amount) }}
+
+                        </span>
+
+                    </div>
+
+
+                    <!-- REQUIRED DATA -->
+
+                    <input
+                        type="hidden"
+                        name="schedule_id"
+                        value="{{ schedule.schedule_id }}"
+                    >
+
+
+                    <input
+                        type="hidden"
+                        name="selected_seats"
+                        value="{{ selected_seats|join(',') }}"
+                    >
+
+
+                    <button
+                        type="submit"
+                        class="pay-button"
+                    >
+
+                        🔒 Continue Demo Payment
+
+                        <br>
+
+                        ₹{{ "%.2f"|format(total_amount) }}
+
+                    </button>
+
+
+                    <a
+                        href="javascript:history.back()"
+                        class="back-link"
+                    >
+                        ← Back to Passenger Details
+                    </a>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </form>
+
+
+    <div class="academic-note">
+
+        🧪 Academic Project • Demo Payment Only •
+        No Real Money Transaction
+
+    </div>
+
+
+</div>
+
+
+<script>
+
+
+/* ============================================================
+   CARD NUMBER
+============================================================ */
+
+const cardNumber =
+    document.getElementById("card_number");
+
+
+cardNumber.addEventListener(
+    "input",
+    function () {
+
+        let value =
+            this.value
+            .replace(/\D/g, "")
+            .substring(0, 16);
+
+
+        let formatted =
+            value.match(/.{1,4}/g);
+
+
+        this.value =
+            formatted
+            ? formatted.join(" ")
+            : "";
+
+
+        document.getElementById(
+            "card-preview"
+        ).textContent =
+            this.value ||
+            "XXXX XXXX XXXX XXXX";
+
+    }
+);
+
+
+/* ============================================================
+   CARD HOLDER
+============================================================ */
+
+const cardHolder =
+    document.getElementById(
+        "card_holder"
+    );
+
+
+cardHolder.addEventListener(
+    "input",
+    function () {
+
+        this.value =
+            this.value.replace(
+                /[^a-zA-Z ]/g,
+                ""
+            );
+
+
+        document.getElementById(
+            "holder-preview"
+        ).textContent =
+            this.value
+            .toUpperCase() ||
+            "YOUR NAME";
+
+    }
+);
+
+
+/* ============================================================
+   EXPIRY
+============================================================ */
+
+const expiry =
+    document.getElementById(
+        "expiry"
+    );
+
+
+expiry.addEventListener(
+    "input",
+    function () {
+
+        let value =
+            this.value
+            .replace(/\D/g, "")
+            .substring(0, 4);
+
+
+        if (value.length > 2) {
+
+            value =
+                value.substring(0, 2)
+                + "/"
+                + value.substring(2);
+
+        }
+
+
+        this.value = value;
+
+
+        document.getElementById(
+            "expiry-preview"
+        ).textContent =
+            value || "MM/YY";
+
+    }
+);
+
+
+/* ============================================================
+   CVV
+============================================================ */
+
+const cvv =
+    document.getElementById("cvv");
+
+
+cvv.addEventListener(
+    "input",
+    function () {
+
+        this.value =
+            this.value
+            .replace(/\D/g, "")
+            .substring(0, 3);
+
+    }
+);
+
+
+/* ============================================================
+   CVV SHOW/HIDE
+============================================================ */
+
+function toggleCVV() {
+
+    const input =
+        document.getElementById("cvv");
+
+
+    input.type =
+        input.type === "password"
+        ? "text"
+        : "password";
+
+}
+
+
+/* ============================================================
+   BANK PASSWORD SHOW/HIDE
+============================================================ */
+
+function toggleBankPassword() {
+
+    const input =
+        document.getElementById(
+            "bank_password"
+        );
+
+
+    input.type =
+        input.type === "password"
+        ? "text"
+        : "password";
+
+}
+
+
+/* ============================================================
+   DEMO QR SCANNER
+============================================================ */
+
+function scanDemoQR() {
+
+    const status =
+        document.getElementById(
+            "scanner-status"
+        );
+
+
+    status.innerHTML =
+        "⏳ Scanning demo QR...";
+
+
+    setTimeout(function () {
+
+        status.innerHTML =
+            "✅ Demo QR verified successfully. You can continue.";
+
+    }, 900);
+
+}
+
+
+/* ============================================================
+   FORM VALIDATION
+============================================================ */
+
+document
+    .getElementById("payment-form")
+    .addEventListener(
+        "submit",
+        function (event) {
+
+
+            const selected =
+                document.querySelector(
+                    'input[name="payment_method"]:checked'
+                );
+
+
+            if (!selected) {
+
+                event.preventDefault();
+
+                alert(
+                    "Please select a payment method."
+                );
+
+                return;
+
+            }
+
+
+            const method =
+                selected.value;
+
+
+            /* ================================================
+               CARD
+            ================================================= */
+
+            if (method === "CARD") {
+
+
+                const name =
+                    cardHolder.value.trim();
+
+
+                const card =
+                    cardNumber.value
+                    .replace(/\s/g, "");
+
+
+                const exp =
+                    expiry.value.trim();
+
+
+                const cvvValue =
+                    cvv.value.trim();
+
+
+                if (
+                    !/^[A-Za-z ]{3,50}$/
+                    .test(name)
+                ) {
+
+                    event.preventDefault();
+
+                    alert(
+                        "Please enter a valid card holder name."
+                    );
+
+                    cardHolder.focus();
+
+                    return;
+
+                }
+
+
+                if (
+                    !/^\d{16}$/
+                    .test(card)
+                ) {
+
+                    event.preventDefault();
+
+                    alert(
+                        "Card number must contain exactly 16 digits."
+                    );
+
+                    cardNumber.focus();
+
+                    return;
+
+                }
+
+
+                if (
+                    !/^(0[1-9]|1[0-2])\/\d{2}$/
+                    .test(exp)
+                ) {
+
+                    event.preventDefault();
+
+                    alert(
+                        "Expiry date must be in MM/YY format."
+                    );
+
+                    expiry.focus();
+
+                    return;
+
+                }
+
+
+                if (
+                    !/^\d{3}$/
+                    .test(cvvValue)
+                ) {
+
+                    event.preventDefault();
+
+                    alert(
+                        "CVV must contain exactly 3 digits."
+                    );
+
+                    cvv.focus();
+
+                    return;
+
+                }
+
+            }
+
+
+            /* ================================================
+               UPI
+            ================================================= */
+
+            if (method === "UPI") {
+
+
+                const upi =
+                    document
+                    .getElementById(
+                        "upi_id"
+                    )
+                    .value
+                    .trim();
+
+
+                if (
+                    !/^[a-zA-Z0-9._-]{2,}@[a-zA-Z]{2,}$/
+                    .test(upi)
+                ) {
+
+                    event.preventDefault();
+
+                    alert(
+                        "Please enter a valid demo UPI ID."
+                    );
+
+                    document
+                        .getElementById(
+                            "upi_id"
+                        )
+                        .focus();
+
+                    return;
+
+                }
+
+            }
+
+
+            /* ================================================
+               NET BANKING
+            ================================================= */
+
+            if (
+                method ===
+                "NET_BANKING"
+            ) {
+
+
+                const bank =
+                    document
+                    .getElementById(
+                        "bank"
+                    )
+                    .value;
+
+
+                const userId =
+                    document
+                    .getElementById(
+                        "bank_user_id"
+                    )
+                    .value
+                    .trim();
+
+
+                const password =
+                    document
+                    .getElementById(
+                        "bank_password"
+                    )
+                    .value
+                    .trim();
+
+
+                if (!bank) {
+
+                    event.preventDefault();
+
+                    alert(
+                        "Please select a bank."
+                    );
+
+                    return;
+
+                }
+
+
+                if (
+                    userId.length < 3
+                ) {
+
+                    event.preventDefault();
+
+                    alert(
+                        "Please enter a valid demo User ID."
+                    );
+
+                    return;
+
+                }
+
+
+                if (
+                    password.length < 4
+                ) {
+
+                    event.preventDefault();
+
+                    alert(
+                        "Demo password must contain at least 4 characters."
+                    );
+
+                    return;
+
+                }
+
+            }
+
+
+            /* ================================================
+               CASH
+            ================================================= */
+
+            if (method === "CASH") {
+
+
+                const confirmCash =
+                    confirm(
+                        "You selected Offline Cash Payment.\n\n" +
+                        "This is a demo academic payment method.\n\n" +
+                        "Continue with booking?"
+                    );
+
+
+                if (!confirmCash) {
+
+                    event.preventDefault();
+
+                    return;
+
+                }
+
+            }
+
+
+        }
+    );
+
+
+</script>
+
+
+</body>
+
+</html>

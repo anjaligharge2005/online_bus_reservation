@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | Online Bus Reservation System</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/login.css') }}">
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar">
+
+    <a href="{{ url_for('index') }}" class="brand">
+        🚌 Bus<span>Reserve</span>
+    </a>
+
+    <div class="nav-links">
+        <a href="{{ url_for('index') }}">Home</a>
+        <a href="{{ url_for('auth.register') }}" class="register-nav">
+            Register
+        </a>
+    </div>
+
+</nav>
+
+
+<!-- ================= MAIN ================= -->
+
+<main class="main-container">
+
+    <div class="login-wrapper">
+
+        <!-- LEFT INFORMATION SECTION -->
+
+        <section class="login-info">
+
+            <div class="bus-icon">
+                🚌
+            </div>
+
+            <h1>
+                Welcome <span>Back!</span>
+            </h1>
+
+            <p>
+                Login to your Online Bus Reservation account and
+                manage your bus journeys easily from one place.
+            </p>
+
+            <div class="features">
+
+                <div class="feature">
+                    <div class="feature-icon">✓</div>
+                    <span>Search buses and available seats</span>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">✓</div>
+                    <span>Select your preferred seats</span>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">✓</div>
+                    <span>Manage your bookings and tickets</span>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">✓</div>
+                    <span>Easy cancellation and refund tracking</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- LOGIN FORM SECTION -->
+
+        <section class="login-card">
+
+            <h2 class="login-title">
+                Login
+            </h2>
+
+            <p class="login-subtitle">
+                Enter your registered Gmail and password.
+            </p>
+
+
+            <!-- FLASH MESSAGES -->
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+
+                {% if messages %}
+
+                    <div class="flash-container">
+
+                        {% for category, message in messages %}
+
+                            <div class="flash-message {{ category }}">
+                                {{ message }}
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% endif %}
+
+            {% endwith %}
+
+
+            <!-- LOGIN FORM -->
+
+            <form
+                id="loginForm"
+                method="POST"
+                action="{{ url_for('auth.login') }}"
+                novalidate
+            >
+
+                <!-- EMAIL -->
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Gmail Address
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <span class="input-icon">
+                            ✉
+                        </span>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            class="form-control"
+                            placeholder="example@gmail.com"
+                            autocomplete="email"
+                            maxlength="100"
+                            required
+                        >
+
+                    </div>
+
+                    <div
+                        id="emailError"
+                        class="validation-message"
+                    >
+                        Please enter a valid Gmail address ending with @gmail.com.
+                    </div>
+
+                    <div class="field-hint">
+                        Example: yourname@gmail.com
+                    </div>
+
+                </div>
+
+
+                <!-- PASSWORD -->
+
+                <div class="form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <span class="input-icon">
+                            🔒
+                        </span>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            class="form-control"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            minlength="6"
+                            maxlength="100"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            id="togglePassword"
+                            aria-label="Show password"
+                        >
+                            👁
+                        </button>
+
+                    </div>
+
+                    <div
+                        id="passwordError"
+                        class="validation-message"
+                    >
+                        Password must contain at least 6 characters.
+                    </div>
+
+                    <div class="field-hint">
+                        Minimum 6 characters required.
+                    </div>
+
+                </div>
+
+
+                <!-- LOGIN BUTTON -->
+
+                <button
+                    type="submit"
+                    id="loginButton"
+                    class="login-button"
+                >
+                    Login to Account
+                </button>
+<div class="forgot-password">
+    <a href="{{ url_for('auth.forgot_password') }}">
+        Forgot Password?
+    </a>
+</div>
+            </form>
+
+
+            <!-- REGISTER -->
+
+            <div class="register-text">
+
+                Don't have an account?
+
+                <a href="{{ url_for('auth.register') }}">
+                    Create Account
+                </a>
+
+            </div>
+
+
+            <!-- HOME -->
+
+            <div class="back-home">
+
+                <a href="{{ url_for('index') }}">
+                    ← Back to Home
+                </a>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    © {{ current_year }} Online Bus Reservation System.
+    All rights reserved.
+
+</footer>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+    const loginForm = document.getElementById("loginForm");
+
+    const emailInput = document.getElementById("email");
+    const passwordInput = document.getElementById("password");
+
+    const emailError = document.getElementById("emailError");
+    const passwordError = document.getElementById("passwordError");
+
+    const togglePassword =
+        document.getElementById("togglePassword");
+
+    const loginButton =
+        document.getElementById("loginButton");
+
+
+    /* ================= EMAIL VALIDATION ================= */
+
+    function validateEmail() {
+
+        const email = emailInput.value.trim().toLowerCase();
+
+        const gmailPattern =
+            /^[a-zA-Z0-9._%+-]+@gmail\.com$/;
+
+        if (email === "") {
+
+            emailInput.classList.add("invalid");
+            emailInput.classList.remove("valid");
+
+            emailError.textContent =
+                "Gmail address is required.";
+
+            emailError.classList.add("show");
+
+            return false;
+        }
+
+        if (!gmailPattern.test(email)) {
+
+            emailInput.classList.add("invalid");
+            emailInput.classList.remove("valid");
+
+            emailError.textContent =
+                "Please enter a valid Gmail address ending with @gmail.com.";
+
+            emailError.classList.add("show");
+
+            return false;
+        }
+
+        emailInput.value = email;
+
+        emailInput.classList.remove("invalid");
+        emailInput.classList.add("valid");
+
+        emailError.classList.remove("show");
+
+        return true;
+    }
+
+
+    /* ================= PASSWORD VALIDATION ================= */
+
+    function validatePassword() {
+
+        const password = passwordInput.value;
+
+        if (password === "") {
+
+            passwordInput.classList.add("invalid");
+            passwordInput.classList.remove("valid");
+
+            passwordError.textContent =
+                "Password is required.";
+
+            passwordError.classList.add("show");
+
+            return false;
+        }
+
+        if (password.length < 6) {
+
+            passwordInput.classList.add("invalid");
+            passwordInput.classList.remove("valid");
+
+            passwordError.textContent =
+                "Password must contain at least 6 characters.";
+
+            passwordError.classList.add("show");
+
+            return false;
+        }
+
+        passwordInput.classList.remove("invalid");
+        passwordInput.classList.add("valid");
+
+        passwordError.classList.remove("show");
+
+        return true;
+    }
+
+
+    /* ================= LIVE VALIDATION ================= */
+
+    emailInput.addEventListener("blur", validateEmail);
+
+    passwordInput.addEventListener("blur", validatePassword);
+
+
+    emailInput.addEventListener("input", function() {
+
+        emailInput.classList.remove("invalid", "valid");
+        emailError.classList.remove("show");
+
+    });
+
+
+    passwordInput.addEventListener("input", function() {
+
+        passwordInput.classList.remove("invalid", "valid");
+        passwordError.classList.remove("show");
+
+    });
+
+
+    /* ================= SHOW / HIDE PASSWORD ================= */
+
+    togglePassword.addEventListener("click", function() {
+
+        if (passwordInput.type === "password") {
+
+            passwordInput.type = "text";
+
+            togglePassword.textContent = "🙈";
+
+            togglePassword.setAttribute(
+                "aria-label",
+                "Hide password"
+            );
+
+        } else {
+
+            passwordInput.type = "password";
+
+            togglePassword.textContent = "👁";
+
+            togglePassword.setAttribute(
+                "aria-label",
+                "Show password"
+            );
+
+        }
+
+    });
+
+
+    /* ================= FORM SUBMISSION ================= */
+
+    loginForm.addEventListener("submit", function(event) {
+
+        const validEmail = validateEmail();
+
+        const validPassword = validatePassword();
+
+        if (!validEmail || !validPassword) {
+
+            event.preventDefault();
+
+            return;
+
+        }
+
+        /*
+         * Disable button to prevent accidental
+         * multiple submissions.
+         */
+
+        loginButton.disabled = true;
+
+        loginButton.textContent = "Logging in...";
+
+    });
+
+</script>
+
+</body>
+</html>
+

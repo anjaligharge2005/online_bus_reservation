@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Select Seats - Online Bus Reservation</title>
+    <!-- Main global styles: navbar, buttons, footer, etc. -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- Dashboard-specific styles -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/seat_selection.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">🚌 Online Bus Reservation</div>
+
+    <div class="nav-links">
+        <a href="{{ url_for('user.dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('booking.my_bookings') }}">My Bookings</a>
+        <a href="{{ url_for('auth.logout') }}">Logout</a>
+    </div>
+</nav>
+
+
+<div class="container">
+
+    <div class="page-title">
+        <h1>Select Your Seats</h1>
+        <p>Choose available seats for your journey.</p>
+    </div>
+
+
+    <div class="bus-info">
+
+        <h2>{{ schedule.bus_name }}</h2>
+
+        <div class="info-grid">
+
+            <div class="info-box">
+                <small>Route</small>
+                <strong>
+                    {{ schedule.source }} → {{ schedule.destination }}
+                </strong>
+            </div>
+
+            <div class="info-box">
+                <small>Travel Date</small>
+                <strong>{{ schedule.travel_date }}</strong>
+            </div>
+
+            <div class="info-box">
+                <small>Departure</small>
+                <strong>{{ schedule.departure_time }}</strong>
+            </div>
+
+            <div class="info-box">
+                <small>Fare / Seat</small>
+                <strong>₹{{ "%.2f"|format(schedule.fare) }}</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="seat-section">
+
+        <!-- BUS -->
+        <div class="bus-layout">
+
+            <div class="driver">
+                🚗 Driver
+            </div>
+
+            <div class="seat-grid">
+
+                {% for seat in seats %}
+
+                    <button
+                        type="button"
+                        class="seat {% if seat.status == 'BOOKED' %}booked{% endif %}"
+                        data-seat="{{ seat.seat_number }}"
+                        data-status="{{ seat.status }}"
+                        {% if seat.status == 'BOOKED' %}disabled{% endif %}
+                    >
+                        {{ seat.seat_number }}
+                    </button>
+
+                {% endfor %}
+
+            </div>
+
+
+            <div class="legend">
+
+                <div class="legend-item">
+                    <span class="legend-box available-box"></span>
+                    Available
+                </div>
+
+                <div class="legend-item">
+                    <span class="legend-box selected-box"></span>
+                    Selected
+                </div>
+
+                <div class="legend-item">
+                    <span class="legend-box booked-box"></span>
+                    Booked
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- SUMMARY -->
+        <div class="summary">
+
+            <h2>Booking Summary</h2>
+
+            <div class="summary-row">
+                <span>Selected Seats</span>
+                <strong id="seatCount">0</strong>
+            </div>
+
+            <div class="selected-seats" id="selectedSeats">
+                No seats selected
+            </div>
+
+            <div class="summary-row">
+                <span>Fare / Seat</span>
+                <strong>
+                    ₹<span id="fare">{{ "%.2f"|format(schedule.fare) }}</span>
+                </strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Total Amount</span>
+                <strong class="total">
+                    ₹<span id="totalAmount">0.00</span>
+                </strong>
+            </div>
+
+            <form
+    method="POST"
+    action="{{ url_for('booking.passenger_details') }}"
+    id="seatForm"
+>
+    <input
+        type="hidden"
+        name="schedule_id"
+        value="{{ schedule.schedule_id }}"
+    >
+
+    <input
+        type="hidden"
+        name="selected_seats"
+        id="selectedSeatsInput"
+    >
+
+    <button
+        type="submit"
+        class="continue-btn"
+        id="continueBtn"
+        disabled
+    >
+        Continue
+    </button>
+</form>
+            <a
+                href="{{ url_for('booking.search') }}"
+                class="back-btn"
+            >
+                ← Back to Search
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+    const seats = document.querySelectorAll(".seat:not(.booked)");
+
+    const seatCount = document.getElementById("seatCount");
+    const selectedSeats = document.getElementById("selectedSeats");
+    const totalAmount = document.getElementById("totalAmount");
+    const continueBtn = document.getElementById("continueBtn");
+
+    const fare = parseFloat(
+        document.getElementById("fare").textContent
+    );
+
+
+    let selected = [];
+
+
+    seats.forEach(function(seat) {
+
+        seat.addEventListener("click", function() {
+
+            const seatNumber = seat.dataset.seat;
+
+            if (seat.classList.contains("selected")) {
+
+                seat.classList.remove("selected");
+
+                selected = selected.filter(function(item) {
+                    return item !== seatNumber;
+                });
+
+            } else {
+
+                seat.classList.add("selected");
+
+                selected.push(seatNumber);
+            }
+
+
+            updateSummary();
+
+        });
+
+    });
+
+
+    function updateSummary() {
+
+        seatCount.textContent = selected.length;
+
+
+        if (selected.length === 0) {
+
+            selectedSeats.textContent = "No seats selected";
+
+            totalAmount.textContent = "0.00";
+
+            continueBtn.disabled = true;
+
+        } else {
+
+            selectedSeats.textContent =
+                selected
+                    .sort(function(a, b) {
+                        return Number(a) - Number(b);
+                    })
+                    .join(", ");
+
+            const total = selected.length * fare;
+
+            totalAmount.textContent = total.toFixed(2);
+
+            continueBtn.disabled = false;
+        }
+
+    }
+
+
+    const selectedSeatsInput =
+    document.getElementById("selectedSeatsInput");
+
+const seatForm =
+    document.getElementById("seatForm");
+
+seatForm.addEventListener("submit", function(event) {
+
+    if (selected.length === 0) {
+        event.preventDefault();
+
+        alert("Please select at least one seat.");
+
+        return;
+    }
+
+    selectedSeatsInput.value = selected.join(",");
+
+});
+
+
+</script>
+
+</body>
+</html>

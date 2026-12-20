@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Booking Management | Admin Panel</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/admin/booking.css') }}">
+
+    <script src="{{ url_for('static', filename='js/admin/booking.js') }}"
+            defer></script>
+</head>
+
+<body>
+
+<!-- ================= SIDEBAR ================= -->
+
+<aside class="sidebar">
+
+    <div class="brand">
+        <div class="brand-icon">🚌</div>
+        <h2>Bus Reservation</h2>
+        <p>Administration Panel</p>
+    </div>
+
+    <div class="nav-title">Main</div>
+
+    <ul class="nav-menu">
+
+        <li>
+            <a href="{{ url_for('admin.dashboard') }}">
+                <span class="nav-icon">📊</span>
+                Dashboard
+            </a>
+        </li>
+
+        <li>
+            <a href="{{ url_for('admin.users') }}">
+                <span class="nav-icon">👥</span>
+                Users
+            </a>
+        </li>
+
+    </ul>
+
+    <div class="nav-title">Management</div>
+
+    <ul class="nav-menu">
+
+        <li>
+            <a href="{{ url_for('admin.buses') }}">
+                <span class="nav-icon">🚌</span>
+                Buses
+            </a>
+        </li>
+
+        <li>
+            <a href="{{ url_for('admin.routes') }}">
+                <span class="nav-icon">🛣️</span>
+                Routes
+            </a>
+        </li>
+
+        <li>
+            <a href="{{ url_for('admin.schedules') }}">
+                <span class="nav-icon">📅</span>
+                Schedules
+            </a>
+        </li>
+
+        <li>
+            <a href="{{ url_for('admin.bookings') }}" class="active">
+                <span class="nav-icon">🎫</span>
+                Bookings
+            </a>
+        </li>
+
+        <li>
+            <a href="{{ url_for('admin.payments') }}">
+                <span class="nav-icon">💰</span>
+                Payments
+            </a>
+        </li>
+
+        <li>
+            <a href="{{ url_for('admin.refunds') }}">
+                <span class="nav-icon">↩️</span>
+                Refunds
+            </a>
+        </li>
+
+        <li>
+            <a href="{{ url_for('admin.revenue') }}">
+                <span class="nav-icon">💵</span>
+                Revenue & Profit
+            </a>
+        </li>
+
+        <li>
+            <a href="{{ url_for('admin.analytics') }}">
+                <span class="nav-icon">📈</span>
+                Analytics
+            </a>
+        </li>
+
+    </ul>
+
+    <div class="logout">
+
+        <ul class="nav-menu">
+
+            <li>
+                <a href="{{ url_for('admin.logout') }}">
+                    <span class="nav-icon">🚪</span>
+                    Logout
+                </a>
+            </li>
+
+        </ul>
+
+    </div>
+
+</aside>
+
+
+<!-- ================= MAIN ================= -->
+
+<main class="main">
+
+    <!-- TOP BAR -->
+
+    <header class="topbar">
+
+        <div class="page-title">
+            <h1>Booking Management</h1>
+            <p>Monitor and manage all customer bookings</p>
+        </div>
+
+        <div class="admin-badge">
+            <div class="admin-avatar">A</div>
+            Administrator
+        </div>
+
+    </header>
+
+
+    <section class="content">
+
+        <!-- FLASH MESSAGES -->
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+
+            {% if messages %}
+
+                <div class="flash-container">
+
+                    {% for category, message in messages %}
+
+                        <div class="flash {{ category }}">
+                            {{ message }}
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% endif %}
+
+        {% endwith %}
+
+
+        <!-- ================= STATISTICS ================= -->
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+
+                <div class="stat-label">
+                    Total Bookings
+                </div>
+
+                <div class="stat-value">
+                    {{ bookings|length }}
+                </div>
+
+                <div class="stat-icon">
+                    🎫
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-label">
+                    Confirmed
+                </div>
+
+                <div class="stat-value">
+
+                    {{ bookings|selectattr('status', 'equalto', 'CONFIRMED')|list|length }}
+
+                </div>
+
+                <div class="stat-icon">
+                    ✅
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-label">
+                    Cancelled
+                </div>
+
+                <div class="stat-value">
+
+                    {{ bookings|selectattr('status', 'equalto', 'CANCELLED')|list|length }}
+
+                </div>
+
+                <div class="stat-icon">
+                    ❌
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-label">
+                    Total Revenue
+                </div>
+
+                <div class="stat-value">
+
+                    ₹{{ "%.2f"|format(
+                        bookings
+                        |sum(attribute='total_amount')
+                        |default(0, true)
+                    ) }}
+
+                </div>
+
+                <div class="stat-icon">
+                    💰
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= BOOKING TABLE ================= -->
+
+        <div class="card">
+
+            <div class="toolbar">
+
+                <div class="toolbar-left">
+
+                    <h2>All Bookings</h2>
+
+                    <p>
+                        Complete booking records from the reservation system
+                    </p>
+
+                </div>
+
+                <div class="search-box">
+
+                    <input
+                        type="text"
+                        id="bookingSearch"
+                        placeholder="Search PNR, customer, route..."
+                        onkeyup="searchBookings()"
+                    >
+
+                    <button
+                        type="button"
+                        class="btn btn-light"
+                        onclick="clearSearch()"
+                    >
+                        Clear
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            {% if bookings %}
+
+                <div class="table-wrapper">
+
+                    <table id="bookingTable">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>PNR</th>
+
+                                <th>Customer</th>
+
+                                <th>Route</th>
+
+                                <th>Bus</th>
+
+                                <th>Travel Date</th>
+
+                                <th>Journey Time</th>
+
+                                <th>Amount</th>
+
+                                <th>Admin Profit</th>
+
+                                <th>Status</th>
+
+                                <th>Booked On</th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            {% for booking in bookings %}
+
+                                <tr>
+
+                                    <!-- PNR -->
+
+                                    <td>
+
+                                        <span class="pnr">
+                                            {{ booking.pnr }}
+                                        </span>
+
+                                    </td>
+
+
+                                    <!-- CUSTOMER -->
+
+                                    <td>
+
+                                        <div class="customer-name">
+
+                                            {{ booking.user_name or 'N/A' }}
+
+                                        </div>
+
+                                        {% if booking.user_email %}
+
+                                            <div class="customer-email">
+
+                                                {{ booking.user_email }}
+
+                                            </div>
+
+                                        {% endif %}
+
+                                    </td>
+
+
+                                    <!-- ROUTE -->
+
+                                    <td>
+
+                                        <div class="route">
+
+                                            {{ booking.source or 'N/A' }}
+
+                                            <span class="arrow">→</span>
+
+                                            {{ booking.destination or 'N/A' }}
+
+                                        </div>
+
+                                    </td>
+
+
+                                    <!-- BUS -->
+
+                                    <td>
+
+                                        <div class="bus-name">
+
+                                            {{ booking.bus_name or 'N/A' }}
+
+                                        </div>
+
+                                        {% if booking.bus_number %}
+
+                                            <div class="bus-number">
+
+                                                {{ booking.bus_number }}
+
+                                            </div>
+
+                                        {% endif %}
+
+                                    </td>
+
+
+                                    <!-- TRAVEL DATE -->
+
+                                    <td>
+
+                                        <div class="date">
+
+                                            {% if booking.travel_date %}
+
+                                                {{ booking.travel_date.strftime('%d-%m-%Y') }}
+
+                                            {% else %}
+
+                                                N/A
+
+                                            {% endif %}
+
+                                        </div>
+
+                                    </td>
+
+
+                                    <!-- TIME -->
+
+                                    <td>
+
+                                        <div class="time">
+
+                                            <div class="time">
+
+                                            {% if booking.departure_time %}
+                                                {{ booking.departure_time }}
+                                            {% else %}
+                                                N/A
+                                            {% endif %}
+
+                                        </div>
+
+                                        <div class="time">
+
+                                            {% if booking.arrival_time %}
+                                                → {{ booking.arrival_time }}
+                                            {% endif %}
+
+                                        </div>
+                                    </td>
+
+
+                                    <!-- AMOUNT -->
+
+                                    <td>
+
+                                        <span class="amount">
+
+                                            ₹{{ "%.2f"|format(booking.total_amount or 0) }}
+
+                                        </span>
+
+                                    </td>
+
+
+                                    <!-- PROFIT -->
+
+                                    <td>
+
+                                        <span class="profit">
+
+                                            ₹{{ "%.2f"|format(booking.admin_profit or 0) }}
+
+                                        </span>
+
+                                    </td>
+
+
+                                    <!-- STATUS -->
+
+                                    <td>
+
+                                        {% if booking.status == 'CONFIRMED' %}
+
+                                            <span class="status status-confirmed">
+                                                CONFIRMED
+                                            </span>
+
+                                        {% elif booking.status == 'CANCELLED' %}
+
+                                            <span class="status status-cancelled">
+                                                CANCELLED
+                                            </span>
+
+                                        {% elif booking.status == 'COMPLETED' %}
+
+                                            <span class="status status-completed">
+                                                COMPLETED
+                                            </span>
+
+                                        {% else %}
+
+                                            <span class="status status-other">
+                                                {{ booking.status or 'UNKNOWN' }}
+                                            </span>
+
+                                        {% endif %}
+
+                                    </td>
+
+
+                                    <!-- BOOKED ON -->
+
+                                    <td>
+
+                                        {% if booking.booked_at %}
+
+                                            <div class="date">
+
+                                                {{ booking.booked_at.strftime('%d-%m-%Y') }}
+
+                                            </div>
+
+                                            <div class="time">
+
+                                                {{ booking.booked_at.strftime('%I:%M %p') }}
+
+                                            </div>
+
+                                        {% else %}
+
+                                            N/A
+
+                                        {% endif %}
+
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% else %}
+
+                <div class="empty-state">
+
+                    <div class="empty-icon">
+                        🎫
+                    </div>
+
+                    <h3>No Bookings Found</h3>
+
+                    <p>
+                        There are currently no booking records in the system.
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </section>
+
+
+    <footer class="footer">
+
+        Online Bus Reservation System
+        &nbsp;•&nbsp;
+        Admin Panel
+        &nbsp;•&nbsp;
+        Booking Management
+
+    </footer>
+
+</main>
+
+</body>
+</html>

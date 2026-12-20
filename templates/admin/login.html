@@ -1,0 +1,705 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Login | BusReserve</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        :root {
+            --midnight: #101827;
+            --navy: #1B293B;
+            --champagne: #E8D5B5;
+            --gold: #B88A52;
+            --pearl: #F5F1E9;
+            --white: #FFFFFF;
+            --text: #252C35;
+            --muted: #858D97;
+            --border: #E9E5DD;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            padding: 30px;
+            display: grid;
+            place-items: center;
+            font-family: "DM Sans", sans-serif;
+            background: var(--midnight);
+            overflow-x: hidden;
+        }
+
+        .login-wrapper {
+            width: min(1120px, 100%);
+            min-height: 650px;
+            display: grid;
+            grid-template-columns: 1fr 0.85fr;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,.12);
+            border-radius: 24px;
+            background: var(--pearl);
+            box-shadow: 0 35px 100px rgba(0,0,0,.35);
+            animation: appear .8s ease both;
+        }
+
+        /* LEFT CINEMATIC PANEL */
+
+        .visual-panel {
+            position: relative;
+            min-height: 650px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 45px;
+            color: white;
+            overflow: hidden;
+
+            background:
+                linear-gradient(
+                    180deg,
+                    rgba(10,17,29,.42),
+                    rgba(10,17,29,.90)
+                ),
+                url("/static/images/luxury-bus-hero.jpg")
+                center / cover no-repeat,
+                var(--navy);
+        }
+
+        .visual-panel::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(
+                    circle at 80% 30%,
+                    rgba(184,138,82,.20),
+                    transparent 40%
+                );
+            pointer-events: none;
+        }
+
+        .visual-top,
+        .visual-content,
+        .visual-bottom {
+            position: relative;
+            z-index: 1;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-symbol {
+            width: 43px;
+            height: 43px;
+            display: grid;
+            place-items: center;
+            border: 1px solid var(--gold);
+            border-radius: 12px;
+            color: var(--champagne);
+            background: rgba(184,138,82,.12);
+            font-family: "Playfair Display", serif;
+            font-size: 26px;
+        }
+
+        .brand-name {
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .brand-name span {
+            color: var(--champagne);
+        }
+
+        .brand-name small {
+            display: block;
+            margin-top: 4px;
+            color: rgba(255,255,255,.55);
+            font-size: 8px;
+            letter-spacing: 3px;
+        }
+
+        .visual-content {
+            max-width: 430px;
+        }
+
+        .visual-eyebrow {
+            color: var(--champagne);
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 3px;
+        }
+
+        .visual-content h1 {
+            margin-top: 20px;
+            font-family: "Playfair Display", serif;
+            font-size: clamp(38px, 4vw, 57px);
+            font-weight: 500;
+            line-height: 1.17;
+        }
+
+        .visual-content h1 span {
+            color: var(--champagne);
+            font-style: italic;
+        }
+
+        .visual-content p {
+            max-width: 360px;
+            margin-top: 22px;
+            color: rgba(255,255,255,.67);
+            font-size: 12px;
+            line-height: 2;
+        }
+
+        .visual-bottom {
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,.18);
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            color: rgba(255,255,255,.50);
+            font-size: 8px;
+            letter-spacing: 1.5px;
+        }
+
+        .visual-bottom span:last-child {
+            color: var(--champagne);
+        }
+
+
+        /* RIGHT LOGIN PANEL */
+
+        .form-panel {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 55px 48px;
+            background: var(--pearl);
+        }
+
+        .login-content {
+            width: 100%;
+            max-width: 365px;
+        }
+
+        .security-icon {
+            width: 62px;
+            height: 62px;
+            display: grid;
+            place-items: center;
+            margin-bottom: 27px;
+            border: 1px solid rgba(184,138,82,.35);
+            border-radius: 17px;
+            background: #F0E6D6;
+            color: var(--gold);
+            font-size: 27px;
+            box-shadow: 0 10px 25px rgba(184,138,82,.10);
+        }
+
+        .form-eyebrow {
+            color: var(--gold);
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+        }
+
+        .login-content h2 {
+            margin-top: 12px;
+            color: var(--midnight);
+            font-family: "Playfair Display", serif;
+            font-size: 38px;
+            font-weight: 500;
+        }
+
+        .subtitle {
+            margin-top: 10px;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .admin-note {
+            display: flex;
+            gap: 12px;
+            margin: 29px 0;
+            padding: 15px;
+            border: 1px solid #E9DECC;
+            border-radius: 10px;
+            background: #F1EADF;
+            color: #68563E;
+            font-size: 10px;
+            line-height: 1.7;
+        }
+
+        .note-icon {
+            flex-shrink: 0;
+            color: var(--gold);
+            font-size: 18px;
+        }
+
+        .admin-note strong {
+            display: block;
+            margin-bottom: 2px;
+            color: var(--navy);
+            font-size: 11px;
+        }
+
+
+        /* FLASH MESSAGES */
+
+        .flash {
+            margin-bottom: 17px;
+            padding: 12px 14px;
+            border: 1px solid #F2C6C6;
+            border-radius: 8px;
+            background: #FFF0EF;
+            color: #A32C32;
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        .flash.success {
+            border-color: #B8D9C5;
+            background: #EDF8F0;
+            color: #246B43;
+        }
+
+
+        /* FORM */
+
+        .form-group {
+            margin-bottom: 21px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 9px;
+            color: var(--navy);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .input-box {
+            position: relative;
+        }
+
+        .input-box input {
+            width: 100%;
+            height: 53px;
+            padding: 0 15px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            outline: none;
+            background: #FFFFFF;
+            color: var(--text);
+            font-family: inherit;
+            font-size: 12px;
+            transition: .3s ease;
+        }
+
+        .input-box input::placeholder {
+            color: #A7ABB0;
+        }
+
+        .input-box input:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 4px rgba(184,138,82,.10);
+        }
+
+        .password-input {
+            padding-right: 65px !important;
+        }
+
+        .toggle-password {
+            position: absolute;
+            top: 50%;
+            right: 14px;
+            transform: translateY(-50%);
+            border: none;
+            background: none;
+            color: var(--teal, #315C68);
+            cursor: pointer;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+
+        /* LOGIN BUTTON */
+
+        .login-btn {
+            width: 100%;
+            min-height: 54px;
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            border: 1px solid var(--gold);
+            border-radius: 9px;
+            background: linear-gradient(120deg, #B88A52, #E1C49B);
+            color: var(--midnight);
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: .5px;
+            cursor: pointer;
+            transition: .35s ease;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(184,138,82,.27);
+        }
+
+        .login-btn span {
+            font-size: 17px;
+        }
+
+        .back-link {
+            display: block;
+            margin-top: 28px;
+            color: var(--teal, #315C68);
+            text-align: center;
+            font-size: 11px;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        .back-link:hover {
+            color: var(--gold);
+        }
+
+        .form-footer {
+            margin-top: 38px;
+            padding-top: 20px;
+            border-top: 1px solid #E7E2D9;
+            color: #9A9DA1;
+            text-align: center;
+            font-size: 9px;
+            letter-spacing: .5px;
+        }
+
+
+        /* ANIMATION */
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(22px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+
+        /* TABLET */
+
+        @media (max-width: 850px) {
+            body {
+                padding: 20px;
+            }
+
+            .login-wrapper {
+                grid-template-columns: .9fr 1fr;
+            }
+
+            .visual-panel {
+                padding: 32px;
+            }
+
+            .form-panel {
+                padding: 40px 28px;
+            }
+
+            .visual-content h1 {
+                font-size: 39px;
+            }
+        }
+
+
+        /* MOBILE */
+
+        @media (max-width: 650px) {
+            body {
+                padding: 14px;
+            }
+
+            .login-wrapper {
+                grid-template-columns: 1fr;
+                border-radius: 17px;
+            }
+
+            .visual-panel {
+                min-height: 310px;
+                padding: 25px;
+            }
+
+            .visual-content {
+                margin-top: 55px;
+            }
+
+            .visual-content h1 {
+                font-size: 37px;
+            }
+
+            .visual-content p {
+                margin-top: 12px;
+                font-size: 11px;
+            }
+
+            .visual-bottom {
+                margin-top: 35px;
+                font-size: 7px;
+            }
+
+            .form-panel {
+                padding: 38px 25px;
+            }
+
+            .login-content h2 {
+                font-size: 33px;
+            }
+
+            .form-footer {
+                margin-top: 28px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <main class="login-wrapper">
+
+        <!-- LEFT CINEMATIC PANEL -->
+
+        <section class="visual-panel">
+
+            <div class="visual-top">
+
+                <a href="{{ url_for('index') }}" class="brand">
+
+                    <span class="brand-symbol">B</span>
+
+                    <span class="brand-name">
+                        BUS<span>RESERVE</span>
+                        <small>TRAVEL IN COMFORT</small>
+                    </span>
+
+                </a>
+
+            </div>
+
+
+            <div class="visual-content">
+
+                <span class="visual-eyebrow">
+                    PRIVATE ADMINISTRATION PORTAL
+                </span>
+
+                <h1>
+                    Manage every
+                    <span>journey.</span>
+                </h1>
+
+                <p>
+                    Welcome to your administration workspace.
+                    Access booking operations, manage bus services
+                    and oversee your travel platform securely.
+                </p>
+
+            </div>
+
+
+            <div class="visual-bottom">
+
+                <span>SECURE ADMINISTRATOR ACCESS</span>
+
+                <span>✦ BUSRESERVE</span>
+
+            </div>
+
+        </section>
+
+
+        <!-- LOGIN FORM PANEL -->
+
+        <section class="form-panel">
+
+            <div class="login-content">
+
+                <div class="security-icon">
+                    ♙
+                </div>
+
+                <span class="form-eyebrow">
+                    AUTHORIZED PERSONNEL ONLY
+                </span>
+
+                <h2>Admin Login</h2>
+
+                <p class="subtitle">
+                    Sign in to access your administration dashboard.
+                </p>
+
+
+                <div class="admin-note">
+
+                    <span class="note-icon">♙</span>
+
+                    <div>
+                        <strong>Restricted Access</strong>
+                        This portal is exclusively for authorized administrators.
+                    </div>
+
+                </div>
+
+
+                <!-- FLASH MESSAGES -->
+
+                {% with messages = get_flashed_messages(with_categories=true) %}
+
+                    {% if messages %}
+
+                        {% for category, message in messages %}
+
+                            <div class="flash {{ 'success' if category == 'success' else '' }}">
+                                {{ message }}
+                            </div>
+
+                        {% endfor %}
+
+                    {% endif %}
+
+                {% endwith %}
+
+
+                <!-- EXISTING FLASK LOGIN FORM -->
+
+                <form method="POST"
+                      action="{{ url_for('admin.login') }}">
+
+                    <div class="form-group">
+
+                        <label for="email">ADMIN EMAIL ADDRESS</label>
+
+                        <div class="input-box">
+
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="Enter your admin email"
+                                autocomplete="username"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="password">PASSWORD</label>
+
+                        <div class="input-box">
+
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                class="password-input"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="toggle-password"
+                                id="togglePassword">
+                                SHOW
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <button type="submit" class="login-btn">
+
+                        Login to Dashboard
+                        <span>↗</span>
+
+                    </button>
+
+                </form>
+
+
+                <a href="{{ url_for('index') }}" class="back-link">
+                    ← Return to Main Website
+                </a>
+
+
+                <div class="form-footer">
+                    © {{ current_year }} BUSRESERVE · SECURE ADMIN PORTAL
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script>
+
+        const togglePassword = document.getElementById("togglePassword");
+        const passwordInput = document.getElementById("password");
+
+        togglePassword.addEventListener("click", function () {
+
+            const isPassword = passwordInput.type === "password";
+
+            passwordInput.type = isPassword ? "text" : "password";
+
+            togglePassword.textContent = isPassword ? "HIDE" : "SHOW";
+
+        });
+
+    </script>
+
+</body>
+
+</html>

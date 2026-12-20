@@ -1,0 +1,767 @@
+
+/* =========================================================
+   SEAT SELECTION PAGE
+   Premium Ivory • Champagne Gold • Navy Theme
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
+
+:root {
+    --bg: #F8F6F0;
+    --white: #FFFFFF;
+    --ivory: #FBFAF7;
+    --beige: #F5F0E5;
+    --gold: #B18B43;
+    --gold-light: #D7B66A;
+    --gold-dark: #8E6C2F;
+    --navy: #14243B;
+    --navy-light: #254568;
+    --text: #292929;
+    --muted: #77736B;
+    --border: #E8E0D1;
+    --green: #27834B;
+    --green-bg: #EAF6ED;
+    --red: #C94C4C;
+    --red-bg: #FBEAEA;
+    --shadow: 0 14px 40px rgba(35, 39, 45, 0.07);
+    --radius: 20px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    background:
+        radial-gradient(circle at 8% 5%, rgba(215, 182, 106, 0.13), transparent 27%),
+        radial-gradient(circle at 95% 40%, rgba(20, 36, 59, 0.05), transparent 30%),
+        var(--bg);
+    line-height: 1.6;
+}
+
+/* =========================================================
+   NAVIGATION
+   ========================================================= */
+
+.navbar {
+    min-height: 76px;
+    padding: 12px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: rgba(255, 255, 255, 0.94);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 5px 25px rgba(20, 36, 59, 0.05);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(14px);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    color: var(--navy);
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.nav-links a {
+    padding: 10px 15px;
+    border-radius: 9px;
+    color: #625F58;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.25s ease;
+}
+
+.nav-links a:hover {
+    color: var(--gold-dark);
+    background: #F7F0E2;
+    transform: translateY(-2px);
+}
+
+/* =========================================================
+   MAIN CONTAINER
+   ========================================================= */
+
+.container {
+    width: min(1160px, 92%);
+    margin: 42px auto 55px;
+}
+
+.page-title {
+    text-align: center;
+    margin-bottom: 30px;
+    animation: fadeUp 0.7s ease both;
+}
+
+.page-title h1 {
+    color: var(--navy);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 4vw, 40px);
+    line-height: 1.25;
+    margin-bottom: 9px;
+}
+
+.page-title p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* =========================================================
+   BUS INFORMATION CARD
+   ========================================================= */
+
+.bus-info {
+    position: relative;
+    overflow: hidden;
+    padding: 27px 30px;
+    margin-bottom: 28px;
+    border: 1px solid rgba(215, 182, 106, 0.35);
+    border-radius: var(--radius);
+    background:
+        radial-gradient(circle at 95% 5%, rgba(215, 182, 106, 0.19), transparent 32%),
+        linear-gradient(120deg, #FFFFFF, #FBF7ED);
+    box-shadow: var(--shadow);
+    animation: fadeUp 0.8s ease both;
+}
+
+.bus-info::after {
+    content: "🚌";
+    position: absolute;
+    right: 35px;
+    top: 15px;
+    font-size: 65px;
+    opacity: 0.08;
+    transform: rotate(-8deg);
+    pointer-events: none;
+}
+
+.bus-info h2 {
+    position: relative;
+    z-index: 1;
+    margin-bottom: 22px;
+    color: var(--navy);
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 13px;
+    position: relative;
+    z-index: 1;
+}
+
+.info-box {
+    min-width: 0;
+    padding: 14px 15px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.85);
+    transition: all 0.25s ease;
+}
+
+.info-box:hover {
+    transform: translateY(-3px);
+    border-color: var(--gold-light);
+    box-shadow: 0 7px 17px rgba(177, 139, 67, 0.09);
+}
+
+.info-box small {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+}
+
+.info-box strong {
+    display: block;
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   MAIN SEAT SECTION
+   ========================================================= */
+
+.seat-section {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(300px, 0.85fr);
+    align-items: start;
+    gap: 25px;
+}
+
+/* =========================================================
+   BUS LAYOUT
+   ========================================================= */
+
+.bus-layout {
+    padding: 30px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: var(--shadow);
+    animation: fadeUp 0.9s ease both;
+}
+
+.driver {
+    width: 100%;
+    max-width: 420px;
+    min-height: 58px;
+    margin: 0 auto 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    border: 1px solid #D9DDE3;
+    border-radius: 14px 14px 25px 25px;
+    background: linear-gradient(135deg, #F0F2F5, #E5E8ED);
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    box-shadow: inset 0 -4px 8px rgba(20, 36, 59, 0.04);
+}
+
+/* =========================================================
+   SEAT GRID
+   ========================================================= */
+
+.seat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 17px 13px;
+    width: min(430px, 100%);
+    margin: 0 auto;
+    padding: 22px 20px;
+    border: 1px solid #E7E1D5;
+    border-radius: 18px;
+    background:
+        linear-gradient(rgba(248, 246, 240, 0.75), rgba(248, 246, 240, 0.75)),
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 48px,
+            rgba(177, 139, 67, 0.05) 49px
+        );
+}
+
+/* Aisle between the two pairs of seats */
+.seat:nth-child(4n + 3) {
+    margin-left: 17px;
+}
+
+/* =========================================================
+   INDIVIDUAL SEAT
+   ========================================================= */
+
+.seat {
+    position: relative;
+    min-width: 0;
+    height: 59px;
+    border: 1px solid #A9CBB2;
+    border-bottom: 4px solid #6BA27A;
+    border-radius: 11px 11px 9px 9px;
+    background: linear-gradient(145deg, #F0FAF2, #DDEFE1);
+    color: #277445;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 4px 9px rgba(39, 131, 75, 0.08);
+    transition:
+        transform 0.22s ease,
+        background 0.22s ease,
+        border-color 0.22s ease,
+        box-shadow 0.22s ease;
+}
+
+.seat::before {
+    content: "";
+    position: absolute;
+    left: 5px;
+    right: 5px;
+    top: 5px;
+    height: 5px;
+    border-radius: 5px;
+    background: rgba(39, 131, 75, 0.13);
+}
+
+.seat:hover:not(:disabled) {
+    transform: translateY(-4px);
+    border-color: var(--green);
+    background: linear-gradient(145deg, #D9F1DE, #BCE3C5);
+    box-shadow: 0 9px 17px rgba(39, 131, 75, 0.17);
+}
+
+/* =========================================================
+   SELECTED SEAT
+   ========================================================= */
+
+.seat.selected {
+    border-color: var(--gold-dark);
+    border-bottom-color: #79591F;
+    background: linear-gradient(145deg, #E9D39E, #D1AD63);
+    color: #44310D;
+    box-shadow:
+        0 5px 13px rgba(177, 139, 67, 0.23),
+        inset 0 1px 3px rgba(255, 255, 255, 0.6);
+    transform: translateY(-3px);
+    animation: seatSelect 0.25s ease;
+}
+
+.seat.selected::before {
+    background: rgba(105, 76, 24, 0.16);
+}
+
+.seat.selected:hover {
+    background: linear-gradient(145deg, #F0DFAF, #D7B66A);
+}
+
+/* =========================================================
+   BOOKED SEATS
+   ========================================================= */
+
+.seat.booked,
+.seat:disabled {
+    border-color: #D8A2A2;
+    border-bottom-color: #A83D3D;
+    background: linear-gradient(145deg, #F5DADA, #EBC1C1);
+    color: #A33C3C;
+    cursor: not-allowed;
+    opacity: 0.85;
+    box-shadow: none;
+}
+
+.seat.booked::before,
+.seat:disabled::before {
+    background: rgba(150, 44, 44, 0.12);
+}
+
+/* =========================================================
+   SEAT LEGEND
+   ========================================================= */
+
+.legend {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 23px;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #68645D;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.legend-box {
+    width: 18px;
+    height: 18px;
+    display: inline-block;
+    border: 1px solid;
+    border-bottom-width: 3px;
+    border-radius: 5px;
+}
+
+.available-box {
+    border-color: #A9CBB2;
+    border-bottom-color: #6BA27A;
+    background: #E4F3E7;
+}
+
+.selected-box {
+    border-color: var(--gold-dark);
+    border-bottom-color: #79591F;
+    background: #D7B66A;
+}
+
+.booked-box {
+    border-color: #D8A2A2;
+    border-bottom-color: #A83D3D;
+    background: #EBC1C1;
+}
+
+/* =========================================================
+   BOOKING SUMMARY
+   ========================================================= */
+
+.summary {
+    position: sticky;
+    top: 100px;
+    padding: 26px;
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--gold);
+    border-radius: var(--radius);
+    background: white;
+    box-shadow: var(--shadow);
+    animation: fadeUp 1s ease both;
+}
+
+.summary h2 {
+    margin-bottom: 23px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+    color: var(--navy);
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+}
+
+.summary-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 0;
+    border-bottom: 1px solid #EEEAE1;
+}
+
+.summary-row span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.summary-row strong {
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: 800;
+    text-align: right;
+}
+
+.selected-seats {
+    min-height: 49px;
+    display: flex;
+    align-items: center;
+    padding: 12px 14px;
+    margin: 14px 0;
+    border: 1px dashed #D9C79F;
+    border-radius: 11px;
+    background: #FFFCF5;
+    color: var(--gold-dark);
+    font-size: 12px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+    transition: all 0.25s ease;
+}
+
+.summary-row .total {
+    color: var(--gold-dark);
+    font-size: 21px;
+}
+
+/* =========================================================
+   CONTINUE BUTTON
+   ========================================================= */
+
+.continue-btn {
+    width: 100%;
+    min-height: 55px;
+    margin-top: 23px;
+    padding: 13px 18px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(120deg, #14243B, #254568);
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    cursor: pointer;
+    box-shadow: 0 9px 20px rgba(20, 36, 59, 0.18);
+    transition: all 0.3s ease;
+}
+
+.continue-btn:hover:not(:disabled) {
+    transform: translateY(-3px);
+    background: linear-gradient(120deg, #203B5C, #315B83);
+    box-shadow: 0 14px 27px rgba(20, 36, 59, 0.25);
+}
+
+.continue-btn:active:not(:disabled) {
+    transform: translateY(-1px);
+}
+
+.continue-btn:disabled {
+    background: linear-gradient(120deg, #B9B9B5, #D0CFCA);
+    color: #F8F8F8;
+    cursor: not-allowed;
+    box-shadow: none;
+    opacity: 0.8;
+}
+
+/* =========================================================
+   BACK BUTTON
+   ========================================================= */
+
+.back-btn {
+    display: block;
+    margin-top: 17px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    background: #FFFEFC;
+    color: var(--gold-dark);
+    font-size: 12px;
+    font-weight: 800;
+    text-align: center;
+    text-decoration: none;
+    transition: all 0.25s ease;
+}
+
+.back-btn:hover {
+    border-color: var(--gold-light);
+    background: #F8F0DF;
+    color: var(--navy);
+    transform: translateY(-2px);
+}
+
+/* =========================================================
+   ANIMATIONS
+   ========================================================= */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(17px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes seatSelect {
+    0% {
+        transform: scale(0.92);
+    }
+    70% {
+        transform: scale(1.06);
+    }
+    100% {
+        transform: scale(1) translateY(-3px);
+    }
+}
+
+/* =========================================================
+   TABLET RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 900px) {
+    .seat-section {
+        grid-template-columns: 1fr;
+    }
+
+    .summary {
+        position: static;
+    }
+
+    .info-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .bus-layout {
+        padding: 25px;
+    }
+}
+
+/* =========================================================
+   MOBILE RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 600px) {
+    .navbar {
+        padding: 12px 4%;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .logo {
+        font-size: 15px;
+    }
+
+    .nav-links {
+        width: 100%;
+        justify-content: space-between;
+        gap: 4px;
+    }
+
+    .nav-links a {
+        padding: 8px 9px;
+        font-size: 11px;
+    }
+
+    .container {
+        width: 93%;
+        margin: 28px auto 35px;
+    }
+
+    .page-title {
+        margin-bottom: 23px;
+    }
+
+    .page-title h1 {
+        font-size: 29px;
+    }
+
+    .page-title p {
+        font-size: 12px;
+    }
+
+    .bus-info {
+        padding: 21px 17px;
+    }
+
+    .bus-info h2 {
+        font-size: 20px;
+    }
+
+    .info-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+    }
+
+    .info-box {
+        padding: 12px;
+    }
+
+    .info-box strong {
+        font-size: 11px;
+    }
+
+    .seat-section {
+        gap: 18px;
+    }
+
+    .bus-layout {
+        padding: 19px 12px;
+    }
+
+    .driver {
+        min-height: 49px;
+        margin-bottom: 21px;
+        font-size: 11px;
+    }
+
+    .seat-grid {
+        gap: 13px 9px;
+        padding: 18px 12px;
+    }
+
+    .seat {
+        height: 51px;
+        border-radius: 9px;
+        font-size: 12px;
+    }
+
+    .seat:nth-child(4n + 3) {
+        margin-left: 10px;
+    }
+
+    .legend {
+        gap: 15px;
+        margin-top: 21px;
+    }
+
+    .legend-item {
+        gap: 6px;
+        font-size: 10px;
+    }
+
+    .summary {
+        padding: 21px 17px;
+    }
+
+    .summary h2 {
+        font-size: 21px;
+    }
+}
+
+/* =========================================================
+   SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 380px) {
+    .nav-links a {
+        padding: 7px 6px;
+        font-size: 10px;
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .seat-grid {
+        gap: 11px 6px;
+        padding: 15px 8px;
+    }
+
+    .seat {
+        height: 45px;
+        font-size: 11px;
+    }
+
+    .seat:nth-child(4n + 3) {
+        margin-left: 7px;
+    }
+
+    .legend {
+        gap: 10px;
+    }
+}
+
+/* =========================================================
+   ACCESSIBILITY
+   ========================================================= */
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid rgba(177, 139, 67, 0.45);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

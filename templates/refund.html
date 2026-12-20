@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Refund Details | Online Bus Reservation</title>
+    <!-- Main global styles: navbar, buttons, footer, etc. -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- Dashboard-specific styles -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/refund.css') }}">
+
+</head>
+
+
+<body>
+
+
+<!-- ================= HEADER ================= -->
+
+<header class="header">
+
+    <div class="brand">
+
+        <div class="brand-icon">
+            🚌
+        </div>
+
+        <div class="brand-text">
+
+            <h2>Online Bus Reservation</h2>
+
+            <p>Safe • Simple • Smart Travel</p>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- ================= MAIN ================= -->
+
+<main class="container">
+
+
+    <!-- PAGE TITLE -->
+
+    <div class="page-title">
+
+        <div class="success-icon">
+            💰
+        </div>
+
+        <h1>
+            Refund Details
+        </h1>
+
+        <p>
+            Your booking cancellation and refund information
+        </p>
+
+    </div>
+
+
+    <!-- MAIN CARD -->
+
+    <div class="card">
+
+
+        <!-- CARD HEADER -->
+
+        <div class="card-header">
+
+            <div class="booking-header">
+
+                <div class="bus-icon">
+                    🚌
+                </div>
+
+                <div>
+
+                    <h2>
+                        Refund Information
+                    </h2>
+
+                    <p>
+                        PNR: {{ refund.pnr }}
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="status">
+
+                ✓ {{ refund.refund_status }}
+
+            </div>
+
+        </div>
+
+
+        <!-- CONTENT -->
+
+        <div class="content">
+
+
+            <!-- ROUTE -->
+
+            <h3 class="section-title">
+                🛣️ Journey Route
+            </h3>
+
+
+            <div class="route">
+
+                <div class="city">
+                    {{ refund.source }}
+                </div>
+
+                <div class="route-line">
+
+                    <span></span>
+
+                    🚌
+
+                    <span></span>
+
+                </div>
+
+                <div class="city">
+                    {{ refund.destination }}
+                </div>
+
+            </div>
+
+
+            <!-- BOOKING DETAILS -->
+
+            <h3 class="section-title">
+                🎫 Booking Details
+            </h3>
+
+
+            <div class="details">
+
+
+                <div class="detail-box">
+
+                    <span>PNR Number</span>
+
+                    <strong>
+                        {{ refund.pnr }}
+                    </strong>
+
+                </div>
+
+
+                <div class="detail-box">
+
+                    <span>Booking ID</span>
+
+                    <strong>
+                        #{{ refund.booking_id }}
+                    </strong>
+
+                </div>
+
+
+                <div class="detail-box">
+
+                    <span>Bus Name</span>
+
+                    <strong>
+                        {{ refund.bus_name }}
+                    </strong>
+
+                </div>
+
+
+                <div class="detail-box">
+
+                    <span>Bus Number</span>
+
+                    <strong>
+                        {{ refund.bus_number }}
+                    </strong>
+
+                </div>
+
+
+                <div class="detail-box">
+
+                    <span>Travel Date</span>
+
+                    <strong>
+                        {{ refund.travel_date }}
+                    </strong>
+
+                </div>
+
+
+                <div class="detail-box">
+
+                    <span>Departure Time</span>
+
+                    <strong>
+                        {{ refund.departure_time }}
+                    </strong>
+
+                </div>
+
+
+                <div class="detail-box">
+
+                    <span>Arrival Time</span>
+
+                    <strong>
+                        {{ refund.arrival_time }}
+                    </strong>
+
+                </div>
+
+
+                <div class="refund-row">
+    <span>📅 Refund Date</span>
+
+    <strong>
+        {% if refund.refund_date %}
+            {{ refund.refund_date.strftime('%d-%m-%Y %I:%M %p') }}
+        {% elif refund.estimated_refund_date %}
+            Expected by
+            {{ refund.estimated_refund_date.strftime('%d-%m-%Y') }}
+        {% else %}
+            5–7 working days
+        {% endif %}
+    </strong>
+</div>
+<div class="refund-row">
+    <span>💳 Refund Status</span>
+
+    <strong>
+        {% if is_preview %}
+            Estimated Refund
+        {% else %}
+            {{ refund.refund_status }}
+        {% endif %}
+    </strong>
+</div>
+
+
+            </div>
+
+
+            <!-- REFUND SUMMARY -->
+             <div class="refund-card">
+
+    <div class="refund-card-header">
+
+        <h3>
+            💰 Refund Calculation
+        </h3>
+
+        <span>
+            {{ refund.refund_status }}
+        </span>
+
+    </div>
+
+    <div class="refund-content">
+
+        <div class="refund-row">
+
+            <span>
+                Original Booking Amount
+            </span>
+
+            <strong>
+                ₹{{ "%.2f"|format(refund.original_amount) }}
+            </strong>
+
+        </div>
+
+
+        <div class="refund-row">
+
+            <span>
+                Cancellation Charge
+                ({{ refund.charge_percent }}%)
+            </span>
+
+            <strong>
+                ₹{{ "%.2f"|format(refund.cancellation_charge) }}
+            </strong>
+
+        </div>
+
+
+        <div class="refund-row">
+
+            <span>
+                Refund Percentage
+            </span>
+
+            <strong>
+                {{ refund.refund_percent }}%
+            </strong>
+
+        </div>
+
+
+        <div class="refund-total">
+
+            <span>
+                💚 Refund Amount
+            </span>
+
+            <strong class="refund-amount">
+
+                ₹{{ "%.2f"|format(refund.refund_amount) }}
+
+            </strong>
+
+        </div>
+
+    </div>
+
+</div>
+
+            <div class="refund-card">
+
+
+                <div class="refund-card-header">
+
+                    <h3>
+                        💚 Refund Summary
+                    </h3>
+
+                    <span>
+                        {{ refund.refund_status }}
+                    </span>
+
+                </div>
+
+
+                <div class="refund-content">
+
+
+                    <div class="refund-row">
+
+                        <span>
+                            Original Booking Amount
+                        </span>
+
+                        <strong>
+                            ₹{{ "%.2f"|format(refund.original_amount) }}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="refund-row">
+
+                        <span>
+                            Cancellation Charge
+                        </span>
+
+                        <strong>
+                            ₹{{ "%.2f"|format(refund.cancellation_charge) }}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="refund-total">
+
+                        <span>
+                            💰 Total Refund Amount
+                        </span>
+
+                        <strong class="refund-amount">
+
+                            ₹{{ "%.2f"|format(refund.refund_amount) }}
+
+                        </strong>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+            <!-- INFORMATION -->
+
+            <div class="info-box">
+
+                <span>ℹ️</span>
+
+                <span>
+                    Your cancellation has been successfully processed.
+                    The refund amount shown above has been calculated
+                    according to the cancellation policy.
+                </span>
+
+            </div>
+
+
+            <!-- ACTIONS -->
+
+            <div class="actions">
+
+                <a
+                    href="{{ url_for('booking.my_bookings') }}"
+                    class="btn primary"
+                >
+                    🎫 My Bookings
+                </a>
+
+
+                <a
+                    href="{{ url_for('user.dashboard') }}"
+                    class="btn secondary"
+                >
+                    🏠 Dashboard
+                </a>
+
+                <a
+    href="{{ url_for('booking.cancel_booking', booking_id=refund.booking_id) }}"
+    class="btn secondary"
+>
+    ← Back to Cancellation
+</a>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+    <div class="secure-note">
+
+        🔒 Your booking and refund information is securely handled.
+
+    </div>
+
+
+</main>
+
+
+</body>
+
+</html>

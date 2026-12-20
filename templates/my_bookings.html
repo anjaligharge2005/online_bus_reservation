@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>My Bookings | Online Bus Reservation</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/my_booking.css') }}">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="header-content">
+
+            <div class="brand">
+                <div class="brand-icon">🚌</div>
+
+                <div class="brand-text">
+                    <h1>Online Bus Reservation</h1>
+                    <p>Travel Smart • Travel Safe</p>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <a
+                    href="{{ url_for('user.dashboard') }}"
+                    class="header-btn"
+                >
+                    🏠 Dashboard
+                </a>
+            </div>
+
+        </div>
+    </header>
+
+    <main class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+
+    {% if messages %}
+
+        <div class="flash-messages">
+
+            {% for category, message in messages %}
+
+                <div class="flash {{ category }}">
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% endif %}
+
+{% endwith %}
+
+        <div class="page-heading">
+            <div class="heading-left">
+                <h2>🎫 My Bookings</h2>
+                <p>
+                    View, manage and track all your bus reservations.
+                </p>
+            </div>
+
+            {% if bookings %}
+                <div class="booking-count">
+                    {{ bookings|length }}
+
+                    {% if bookings|length == 1 %}
+                        Booking
+                    {% else %}
+                        Bookings
+                    {% endif %}
+                </div>
+            {% endif %}
+        </div>
+
+        {% if bookings %}
+
+            {% for booking in bookings %}
+
+                <article class="booking-card">
+
+                    <div class="booking-header">
+
+                        <div class="booking-reference">
+                            <div class="ticket-icon">🎫</div>
+
+                            <div>
+                                <div class="pnr">
+                                    PNR: {{ booking.pnr }}
+                                </div>
+
+                                <div class="booking-id">
+                                    Booking ID: #{{ booking.booking_id }}
+                                </div>
+                            </div>
+                        </div>
+
+                        {% if booking.status == 'CONFIRMED' %}
+                            <span class="status confirmed">
+                                ● CONFIRMED
+                            </span>
+
+                        {% elif booking.status == 'CANCELLED' %}
+                            <span class="status cancelled">
+                                ● CANCELLED
+                            </span>
+
+                        {% else %}
+                            <span class="status completed">
+                                ● COMPLETED
+                            </span>
+                        {% endif %}
+
+                    </div>
+
+                    <div class="route-section">
+                        <div class="route-label">
+                            Travel Route
+                        </div>
+
+                        <div class="route">
+                            <div class="city">
+                                <span class="city-dot"></span>
+                                {{ booking.source }}
+                            </div>
+
+                            <div class="route-line">
+                                <span class="route-bus">🚌</span>
+                            </div>
+
+                            <div class="city">
+                                <span class="city-dot destination-dot"></span>
+                                {{ booking.destination }}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="details">
+
+                        <div class="detail">
+                            <span class="label">Bus</span>
+                            <span class="value">
+                                {{ booking.bus_name }}
+                            </span>
+                        </div>
+
+                        <div class="detail">
+                            <span class="label">Bus Number</span>
+                            <span class="value">
+                                {{ booking.bus_number }}
+                            </span>
+                        </div>
+
+                        <div class="detail">
+                            <span class="label">Travel Date</span>
+                            <span class="value">
+                                {{ booking.travel_date }}
+                            </span>
+                        </div>
+
+                        <div class="detail">
+                            <span class="label">Departure</span>
+                            <span class="value">
+                                {{ booking.departure_time }}
+                            </span>
+                        </div>
+
+                        <div class="detail">
+                            <span class="label">Arrival</span>
+                            <span class="value">
+                                {{ booking.arrival_time }}
+                            </span>
+                        </div>
+
+                        <div class="detail">
+                            <span class="label">Seat</span>
+                            <span class="value">
+                                {{ booking.seats if booking.seats else 'N/A' }}
+                            </span>
+                        </div>
+
+                        <div class="detail">
+                            <span class="label">Payment</span>
+                            <span class="value">
+                                {{ booking.payment_method if booking.payment_method else 'N/A' }}
+                            </span>
+                        </div>
+
+                        <div class="detail">
+                            <span class="label">Booked On</span>
+                            <span class="value">
+                                {{ booking.booked_at }}
+                            </span>
+                        </div>
+
+                    </div>
+
+                    <div class="booking-footer">
+
+                        <div>
+                            <span class="amount-label">
+                                Total Amount
+                            </span>
+
+                            <div class="amount">
+                                ₹{{ "%.2f"|format(booking.total_amount) }}
+                            </div>
+                        </div>
+
+                        <div class="actions">
+
+                            {% if booking.status == 'CONFIRMED' %}
+
+                                <a
+                                    href="{{ url_for('booking.ticket', booking_id=booking.booking_id) }}"
+                                    class="btn ticket-btn"
+                                >
+                                    🎫 View Ticket
+                                </a>
+                                    
+                                <a
+                                    href="{{ url_for('booking.cancel_booking', booking_id=booking.booking_id) }}"
+                                    class="btn cancel-btn"
+                                >
+                                    ❌ Cancel Booking
+                                </a>
+
+                            {% elif booking.status == 'CANCELLED' %}
+
+                                <a
+                                    href="{{ url_for('booking.refund', booking_id=booking.booking_id) }}"
+                                    class="btn refund-btn"
+                                >
+                                    💰 View Refund
+                                </a>
+
+                                <a
+                                    href="{{ url_for('user.dashboard') }}"
+                                    class="btn dashboard-btn"
+                                >
+                                    🏠 Dashboard
+                                </a>
+
+                            {% else %}
+
+                                <a
+                                    href="{{ url_for('booking.booking_success', booking_id=booking.booking_id) }}"
+                                    class="btn ticket-btn"
+                                >
+                                    🎫 View Ticket
+                                </a>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="empty">
+                <div class="empty-icon">🚌</div>
+
+                <h3>No Bookings Found</h3>
+
+                <p>
+                    You haven't booked any bus tickets yet.
+                </p>
+
+                <a
+                    href="{{ url_for('booking.search') }}"
+                    class="search-btn"
+                >
+                    🔍 Search Buses
+                </a>
+            </div>
+
+        {% endif %}
+
+        <div class="page-footer">
+            Online Bus Reservation System • Safe & Convenient Travel
+        </div>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Search Bus | Online Bus Reservation</title>
+    <!-- Main global styles: navbar, buttons, footer, etc. -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- Dashboard-specific styles -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/search.css') }}">
+
+</head>
+
+
+<body>
+
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar">
+
+    <a
+        href="{{ url_for('index') }}"
+        class="brand"
+    >
+        🚌 Bus<span>Reserve</span>
+    </a>
+
+    <div class="nav-links">
+
+        <a href="{{ url_for('user.dashboard') }}">
+            Dashboard
+        </a>
+
+        <a href="{{ url_for('booking.my_bookings') }}">
+            My Bookings
+        </a>
+
+        <a href="{{ url_for('auth.logout') }}">
+            Logout
+        </a>
+
+    </div>
+
+</nav>
+
+
+<!-- ================= MAIN ================= -->
+
+<div class="container">
+
+    <h1 class="page-title">
+        Search Buses
+    </h1>
+
+    <p class="page-subtitle">
+        Find buses according to your route and travel date.
+    </p>
+
+
+    <!-- ================= SEARCH FORM ================= -->
+
+    <div class="search-card">
+
+        <form
+            method="POST"
+            action="{{ url_for('booking.search') }}"
+            class="search-form"
+            id="searchForm"
+        >
+
+            <!-- SOURCE -->
+
+            <div class="form-group">
+
+                <label for="source">
+                    From
+                </label>
+
+                <select
+                    id="source"
+                    name="source"
+                    class="form-control"
+                    required
+                >
+                    <option value="">Select From</option>
+
+                    {% for city in cities %}
+
+                        <option
+                            value="{{ city }}"
+                            {% if source == city %}selected{% endif %}
+                        >
+                            {{ city }}
+                        </option>
+
+                    {% endfor %}
+
+            </select>
+
+            </div>
+
+
+            <!-- DESTINATION -->
+
+            <div class="form-group">
+
+                <label for="destination">
+                    To
+                </label>
+
+                <select
+                    id="destination"
+                    name="destination"
+                    class="form-control"
+                    required
+                >
+                    <option value="">Select To</option>
+
+                    {% for city in cities %}
+
+                        <option
+                            value="{{ city }}"
+                            {% if destination == city %}selected{% endif %}
+                        >
+                            {{ city }}
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+
+            <!-- DATE -->
+
+            <div class="form-group">
+
+                <label for="travel_date">
+                    Travel Date
+                </label>
+
+                <input
+                    type="date"
+                    id="travel_date"
+                    name="travel_date"
+                    class="form-control"
+                    value="{{ travel_date }}"
+                    required
+                >
+
+            </div>
+
+
+            <!-- SEARCH BUTTON -->
+
+            <button
+                type="submit"
+                class="search-button"
+            >
+                🔍 Search Buses
+            </button>
+
+        </form>
+
+
+        <!-- FLASH MESSAGES -->
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+
+            {% if messages %}
+
+                {% for category, message in messages %}
+
+                    <div class="flash">
+                        {{ message }}
+                    </div>
+
+                {% endfor %}
+
+            {% endif %}
+
+        {% endwith %}
+
+    </div>
+
+
+    <!-- ================= RESULTS ================= -->
+
+    {% if searched %}
+
+        <div class="results-heading">
+
+            <h2>
+                Available Buses
+            </h2>
+
+            <span class="result-count">
+                {{ buses|length }} bus(es) found
+            </span>
+
+        </div>
+
+
+        {% if buses %}
+
+            {% for bus in buses %}
+
+                <div class="bus-card">
+
+                    <!-- BUS TOP -->
+
+                    <div class="bus-top">
+
+                        <div>
+
+                            <div class="bus-name">
+                                🚌 {{ bus.bus_name }}
+                            </div>
+
+                            <div class="bus-number">
+                                Bus No: {{ bus.bus_number }}
+                            </div>
+
+                        </div>
+
+                        <div class="bus-type">
+                            {{ bus.bus_type }}
+                        </div>
+
+                    </div>
+
+
+                    <!-- JOURNEY -->
+
+                    <div class="journey">
+
+                        <div class="location">
+
+                            <span class="time">
+                                {{ bus.departure_time }}
+                            </span>
+
+                            <span class="city">
+                                {{ bus.source }}
+                            </span>
+
+                        </div>
+
+
+                        <div class="arrow">
+                            →
+                        </div>
+
+
+                        <div class="location">
+
+                            <span class="time">
+                                {{ bus.arrival_time }}
+                            </span>
+
+                            <span class="city">
+                                {{ bus.destination }}
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- BUS BOTTOM -->
+
+                    <div class="bus-bottom">
+
+                        <div class="details">
+
+                            <div>
+
+                                💺
+                                {{ bus.available_seats }}
+                                seats available
+
+                            </div>
+
+                            <div>
+
+                                📅
+                                {{ bus.travel_date }}
+
+                            </div>
+
+                        </div>
+
+
+                        <div>
+
+                            <div class="fare">
+
+                                ₹{{ "%.2f"|format(bus.fare|float) }}
+
+                            </div>
+
+                            <div class="seats">
+
+                                Per Passenger
+
+                            </div>
+
+                        </div>
+
+
+                        <a
+    href="{{ url_for('booking.seat_selection', schedule_id=bus.schedule_id) }}"
+    class="view-seats-btn"
+>
+    View Seats
+</a>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+
+        {% else %}
+
+            <div class="no-results">
+
+                <div class="no-results-icon">
+                    🚌
+                </div>
+
+                <h3>
+                    No Buses Found
+                </h3>
+
+                <p>
+                    No buses are available for the selected
+                    route and travel date.
+                </p>
+
+            </div>
+
+        {% endif %}
+
+    {% endif %}
+
+</div>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+    const searchForm =
+        document.getElementById("searchForm");
+
+    const source =
+        document.getElementById("source");
+
+    const destination =
+        document.getElementById("destination");
+
+    const travelDate =
+        document.getElementById("travel_date");
+
+
+    /* Prevent same source and destination */
+
+    searchForm.addEventListener(
+        "submit",
+        function(event) {
+
+            const sourceValue =
+                source.value.trim().toLowerCase();
+
+            const destinationValue =
+                destination.value.trim().toLowerCase();
+
+
+            if (
+                sourceValue &&
+                destinationValue &&
+                sourceValue === destinationValue
+            ) {
+
+                event.preventDefault();
+
+                alert(
+                    "Source and destination cannot be the same."
+                );
+
+                destination.focus();
+
+                return;
+            }
+
+
+            if (!travelDate.value) {
+
+                event.preventDefault();
+
+                alert(
+                    "Please select your travel date."
+                );
+
+                travelDate.focus();
+
+            }
+
+        }
+    );
+
+</script>
+
+
+</body>
+
+</html>

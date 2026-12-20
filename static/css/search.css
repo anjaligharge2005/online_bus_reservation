@@ -1,0 +1,633 @@
+
+/* =========================================================
+   BUS RESERVATION SYSTEM — PREMIUM LIGHT THEME
+   Ivory | Champagne Gold | Warm Beige | Charcoal
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+    --bg: #F8F6F0;
+    --surface: #FFFFFF;
+    --surface-soft: #F2EEE5;
+    --surface-hover: #FAF7EF;
+
+    --gold: #B18B43;
+    --gold-light: #D7B66A;
+    --gold-dark: #8E6C2F;
+
+    --text: #292929;
+    --muted: #77736B;
+    --border: #E8E0D1;
+
+    --shadow: 0 12px 35px rgba(67, 53, 29, 0.08);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    background:
+        radial-gradient(circle at 10% 5%, rgba(215,182,106,0.12), transparent 30%),
+        radial-gradient(circle at 90% 50%, rgba(177,139,67,0.07), transparent 30%),
+        var(--bg);
+    overflow-x: hidden;
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar {
+    min-height: 78px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255,255,255,0.94);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.035);
+}
+
+.brand {
+    color: var(--gold-dark);
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.nav-links a {
+    color: #514D45;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.3s ease;
+    position: relative;
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -8px;
+    width: 0;
+    height: 2px;
+    background: var(--gold);
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--gold-dark);
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+/* ================= PAGE ================= */
+
+.container {
+    width: min(1180px, 88%);
+    margin: auto;
+    padding: 65px 0 90px;
+}
+
+.page-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(35px, 5vw, 53px);
+    color: var(--text);
+    text-align: center;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.page-title span {
+    color: var(--gold);
+}
+
+.page-subtitle {
+    color: var(--muted);
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 43px;
+}
+
+/* ================= SEARCH CARD ================= */
+
+.search-card {
+    max-width: 1050px;
+    margin: 0 auto 60px;
+    padding: 38px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 22px;
+    background: rgba(255,255,255,0.94);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    animation: fadeUp 0.7s ease both;
+}
+
+.search-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 8%;
+    width: 84%;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--gold-light),
+        transparent
+    );
+}
+
+/* ================= SEARCH FORM ================= */
+
+.search-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    position: relative;
+    z-index: 1;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+.form-group label {
+    color: var(--gold-dark);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.form-control {
+    width: 100%;
+    height: 56px;
+    padding: 0 17px;
+    border: 1px solid #E5DED0;
+    border-radius: 11px;
+    outline: none;
+    background: #FBFAF7;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    color-scheme: light;
+}
+
+.form-control:hover {
+    border-color: var(--gold-light);
+}
+
+.form-control:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 4px rgba(177,139,67,0.11);
+    background: #FFFFFF;
+}
+
+.form-control option {
+    background: #FFFFFF;
+    color: var(--text);
+}
+
+/* ================= SEARCH BUTTON ================= */
+
+.search-button {
+    grid-column: 1 / -1;
+    width: 100%;
+    height: 57px;
+    margin-top: 8px;
+    border: none;
+    border-radius: 11px;
+    cursor: pointer;
+    background: linear-gradient(110deg, #A9853D, #D7B66A, #B18B43);
+    color: #FFFFFF;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    box-shadow: 0 8px 22px rgba(177,139,67,0.20);
+    transition: all 0.3s ease;
+}
+
+.search-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 13px 28px rgba(177,139,67,0.30);
+    filter: brightness(1.05);
+}
+
+.search-button:active {
+    transform: translateY(0);
+}
+
+/* ================= FLASH MESSAGES ================= */
+
+.flash {
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    background: #F8F0DE;
+    border: 1px solid #E8D6AE;
+    color: #806126;
+    font-size: 13px;
+}
+
+/* ================= RESULTS HEADING ================= */
+
+.results-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin: 10px 0 25px;
+}
+
+.results-heading h2 {
+    color: var(--text);
+    font-family: 'Playfair Display', serif;
+    font-size: 29px;
+    font-weight: 600;
+}
+
+.result-count {
+    padding: 9px 16px;
+    border: 1px solid #E8D6AE;
+    border-radius: 30px;
+    color: var(--gold-dark);
+    background: #F8F1E2;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* ================= BUS RESULT CARD ================= */
+
+.bus-card {
+    position: relative;
+    padding: 27px;
+    margin-bottom: 20px;
+    border-radius: 17px;
+    border: 1px solid var(--border);
+    background: #FFFFFF;
+    box-shadow: 0 8px 25px rgba(50,40,20,0.045);
+    transition: all 0.35s ease;
+    animation: fadeUp 0.6s ease both;
+}
+
+.bus-card:hover {
+    transform: translateY(-5px);
+    border-color: #D8BC80;
+    box-shadow: 0 18px 38px rgba(50,40,20,0.10);
+}
+
+.bus-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #EEE9DF;
+}
+
+.bus-name {
+    color: var(--gold-dark);
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.bus-number {
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.bus-type {
+    padding: 8px 14px;
+    border: 1px solid #E8D6AE;
+    border-radius: 30px;
+    background: #FBF6E9;
+    color: var(--gold-dark);
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* ================= JOURNEY ================= */
+
+.journey {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 20px;
+    padding: 28px 0;
+}
+
+.location:last-child {
+    text-align: right;
+}
+
+.time {
+    color: var(--text);
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.city {
+    margin-top: 7px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.arrow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--gold);
+    font-size: 20px;
+}
+
+.arrow::before,
+.arrow::after {
+    content: "";
+    width: 32px;
+    height: 1px;
+    background: var(--gold-light);
+}
+
+/* ================= BOTTOM DETAILS ================= */
+
+.bus-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #EEE9DF;
+}
+
+.details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 23px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.details strong {
+    display: block;
+    margin-top: 6px;
+    color: var(--text);
+    font-size: 14px;
+}
+
+.fare {
+    color: var(--gold-dark);
+    font-size: 25px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.fare::before {
+    content: "₹";
+    font-size: 16px;
+    margin-right: 2px;
+}
+
+.seats {
+    margin-top: 7px;
+    color: #39804B;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* ================= VIEW SEATS BUTTON ================= */
+
+.view-seats-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 22px;
+    border-radius: 9px;
+    border: 1px solid var(--gold);
+    background: #FFFFFF;
+    color: var(--gold-dark);
+    font-size: 12px;
+    font-weight: 800;
+    text-decoration: none;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+}
+
+.view-seats-btn:hover {
+    background: linear-gradient(110deg, #A9853D, #D7B66A);
+    color: #FFFFFF;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(177,139,67,0.20);
+}
+
+/* ================= NO RESULTS ================= */
+
+.no-results {
+    padding: 65px 25px;
+    text-align: center;
+    border: 1px dashed #D8C69E;
+    border-radius: 18px;
+    background: rgba(255,255,255,0.75);
+}
+
+.no-results-icon {
+    margin-bottom: 17px;
+    color: var(--gold);
+    font-size: 42px;
+}
+
+.no-results h3 {
+    margin-bottom: 10px;
+    color: var(--text);
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+}
+
+.no-results p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* ================= ANIMATION ================= */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ================= TABLET ================= */
+
+@media (max-width: 850px) {
+    .navbar {
+        padding: 0 5%;
+    }
+
+    .nav-links {
+        gap: 18px;
+    }
+
+    .container {
+        width: 90%;
+    }
+
+    .search-card {
+        padding: 28px;
+    }
+
+    .bus-bottom {
+        flex-wrap: wrap;
+    }
+}
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 600px) {
+    .navbar {
+        min-height: 68px;
+        padding: 12px 5%;
+        flex-wrap: wrap;
+    }
+
+    .brand {
+        font-size: 23px;
+    }
+
+    .nav-links {
+        width: 100%;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 5px 0;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+    }
+
+    .container {
+        width: 92%;
+        padding: 42px 0 60px;
+    }
+
+    .page-subtitle {
+        margin-bottom: 28px;
+    }
+
+    .search-card {
+        padding: 22px 17px;
+        border-radius: 16px;
+        margin-bottom: 42px;
+    }
+
+    .search-form {
+        grid-template-columns: 1fr;
+        gap: 19px;
+    }
+
+    .search-button {
+        grid-column: auto;
+    }
+
+    .results-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .results-heading h2 {
+        font-size: 25px;
+    }
+
+    .bus-card {
+        padding: 20px 16px;
+    }
+
+    .bus-top {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .journey {
+        gap: 9px;
+    }
+
+    .time {
+        font-size: 19px;
+    }
+
+    .city {
+        font-size: 11px;
+    }
+
+    .arrow {
+        font-size: 15px;
+    }
+
+    .arrow::before,
+    .arrow::after {
+        width: 12px;
+    }
+
+    .bus-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .details {
+        gap: 15px;
+    }
+
+    .view-seats-btn {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}

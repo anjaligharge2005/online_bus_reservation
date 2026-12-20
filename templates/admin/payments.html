@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Payment Management | Admin Panel</title>
+<link rel="stylesheet"
+          href="{{ url_for('static', filename='css/admin/payment.css') }}">
+
+    <script src="{{ url_for('static', filename='js/admin/payment.js') }}"
+            defer></script>
+
+</head>
+
+<body>
+
+<!-- ================= SIDEBAR ================= -->
+
+<aside class="sidebar">
+
+    <div class="brand">
+
+        <div class="brand-icon">🚌</div>
+
+        <h2>Bus Reservation</h2>
+
+        <p>Administration Panel</p>
+
+    </div>
+
+
+    <div class="nav-title">
+        Main
+    </div>
+
+    <ul class="nav-menu">
+
+        <li>
+            <a href="{{ url_for('admin.dashboard') }}">
+                <span class="nav-icon">📊</span>
+                Dashboard
+            </a>
+        </li>
+
+        <li>
+            <a href="{{ url_for('admin.users') }}">
+                <span class="nav-icon">👥</span>
+                Users
+            </a>
+        </li>
+
+    </ul>
+
+
+    <div class="nav-title">
+        Management
+    </div>
+
+    <ul class="nav-menu">
+
+        <li>
+            <a href="{{ url_for('admin.buses') }}">
+                <span class="nav-icon">🚌</span>
+                Buses
+            </a>
+        </li>
+
+        <li>
+            <a href="{{ url_for('admin.routes') }}">
+                <span class="nav-icon">🛣️</span>
+                Routes
+            </a>
+        </li>
+
+        <li>
+            <a href="{{ url_for('admin.schedules') }}">
+                <span class="nav-icon">📅</span>
+                Schedules
+            </a>
+        </li>
+
+        <li>
+            <a href="{{ url_for('admin.bookings') }}">
+                <span class="nav-icon">🎫</span>
+                Bookings
+            </a>
+        </li>
+
+        <li>
+            <a href="{{ url_for('admin.payments') }}" class="active">
+                <span class="nav-icon">💰</span>
+                Payments
+            </a>
+        </li>
+
+        <li>
+            <a href="{{ url_for('admin.refunds') }}">
+                <span class="nav-icon">↩️</span>
+                Refunds
+            </a>
+        </li>
+
+        <li>
+            <a href="{{ url_for('admin.revenue') }}">
+                <span class="nav-icon">💵</span>
+                Revenue & Profit
+            </a>
+        </li>
+
+        <li>
+            <a href="{{ url_for('admin.analytics') }}">
+                <span class="nav-icon">📈</span>
+                Analytics
+            </a>
+        </li>
+
+    </ul>
+
+
+    <div class="logout">
+
+        <ul class="nav-menu">
+
+            <li>
+
+                <a href="{{ url_for('admin.logout') }}">
+
+                    <span class="nav-icon">🚪</span>
+
+                    Logout
+
+                </a>
+
+            </li>
+
+        </ul>
+
+    </div>
+
+</aside>
+
+
+<!-- ================= MAIN ================= -->
+
+<main class="main">
+
+<header class="topbar">
+
+    <div class="page-title">
+
+        <h1>Payment Management</h1>
+
+        <p>
+            Monitor all customer payment transactions
+        </p>
+
+    </div>
+
+
+    <div class="admin-badge">
+
+        <div class="admin-avatar">
+            A
+        </div>
+
+        Administrator
+
+    </div>
+
+</header>
+
+
+<section class="content">
+
+
+<!-- FLASH -->
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+
+{% if messages %}
+
+{% for category, message in messages %}
+
+<div class="flash {{ category }}">
+    {{ message }}
+</div>
+
+{% endfor %}
+
+{% endif %}
+
+{% endwith %}
+
+
+<!-- ================= STATISTICS ================= -->
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+
+        <div class="stat-label">
+            Total Payments
+        </div>
+
+        <div class="stat-value">
+            {{ payments|length }}
+        </div>
+
+        <div class="stat-icon">
+            💳
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-label">
+            Successful
+        </div>
+
+        <div class="stat-value">
+
+            {{ payments
+                |selectattr('payment_status','equalto','SUCCESS')
+                |list
+                |length
+            }}
+
+        </div>
+
+        <div class="stat-icon">
+            ✅
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-label">
+            Refunded
+        </div>
+
+        <div class="stat-value">
+
+            {{ payments
+                |selectattr('payment_status','equalto','REFUNDED')
+                |list
+                |length
+            }}
+
+        </div>
+
+        <div class="stat-icon">
+            ↩️
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-label">
+            Total Amount
+        </div>
+
+        <div class="stat-value">
+
+            ₹{{ "%.2f"|format(
+                payments
+                |sum(attribute='amount')
+                |default(0,true)
+            ) }}
+
+        </div>
+
+        <div class="stat-icon">
+            💰
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ================= PAYMENT CARD ================= -->
+
+<div class="card">
+
+
+<div class="toolbar">
+
+    <div>
+
+        <h2>
+            Payment Transactions
+        </h2>
+
+        <p>
+            Complete payment records from the reservation system
+        </p>
+
+    </div>
+
+
+    <div class="toolbar-actions">
+
+        <button
+            type="button"
+            class="btn btn-blue"
+            onclick="refreshPayments()">
+            🔄 Refresh
+        </button>
+
+        <button
+            type="button"
+            class="btn btn-green"
+            onclick="exportCSV()">
+            📥 CSV
+        </button>
+
+        <button
+            type="button"
+            class="btn btn-purple"
+            onclick="exportExcel()">
+            📊 Excel
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- ================= SEARCH ================= -->
+
+<div class="search-area">
+
+    <div class="search-box">
+
+        <input
+            type="text"
+            id="paymentSearch"
+            placeholder="🔎 Search PNR, customer, email, transaction..."
+            onkeyup="searchPayments()"
+        >
+
+    </div>
+
+
+    <button
+        type="button"
+        class="btn btn-dark"
+        onclick="clearPaymentSearch()">
+
+        Clear
+
+    </button>
+
+</div>
+
+
+<!-- ================= TABLE ================= -->
+
+{% if payments %}
+
+<div class="table-wrapper">
+
+<table id="paymentTable">
+
+<thead>
+
+<tr>
+
+<th>Payment ID</th>
+<th>PNR</th>
+<th>Customer</th>
+<th>Amount</th>
+<th>Payment Method</th>
+<th>Transaction Reference</th>
+<th>Status</th>
+<th>Payment Date</th>
+<th>Actions</th>
+
+</tr>
+
+</thead>
+
+
+<tbody>
+
+{% for payment in payments %}
+
+<tr>
+
+<td>
+
+<span class="payment-id">
+#{{ payment.payment_id }}
+</span>
+
+</td>
+
+
+<td>
+
+<span class="pnr">
+{{ payment.pnr or 'N/A' }}
+</span>
+
+</td>
+
+
+<td>
+
+<div class="customer">
+{{ payment.user_name or 'N/A' }}
+</div>
+
+{% if payment.user_email %}
+
+<div class="email">
+{{ payment.user_email }}
+</div>
+
+{% endif %}
+
+</td>
+
+
+<td>
+
+<span class="amount">
+₹{{ "%.2f"|format(payment.amount or 0) }}
+</span>
+
+</td>
+
+
+<td>
+
+{% if payment.payment_method == 'UPI' %}
+
+<span class="method upi">
+UPI
+</span>
+
+{% elif payment.payment_method == 'CARD' %}
+
+<span class="method card">
+CARD
+</span>
+
+{% elif payment.payment_method == 'NET_BANKING' %}
+
+<span class="method net">
+NET BANKING
+</span>
+
+{% elif payment.payment_method == 'CASH' %}
+
+<span class="method cash">
+CASH
+</span>
+
+{% else %}
+
+<span class="method">
+{{ payment.payment_method or 'N/A' }}
+</span>
+
+{% endif %}
+
+</td>
+
+
+<td>
+
+<div class="transaction">
+
+{{ payment.transaction_ref or 'N/A' }}
+
+</div>
+
+</td>
+
+
+<td>
+
+{% if payment.payment_status == 'SUCCESS' %}
+
+<span class="status status-success">
+SUCCESS
+</span>
+
+{% elif payment.payment_status == 'FAILED' %}
+
+<span class="status status-failed">
+FAILED
+</span>
+
+{% elif payment.payment_status == 'REFUNDED' %}
+
+<span class="status status-refunded">
+REFUNDED
+</span>
+
+{% else %}
+
+<span class="status status-other">
+{{ payment.payment_status or 'UNKNOWN' }}
+</span>
+
+{% endif %}
+
+</td>
+
+
+<td>
+
+{% if payment.paid_at %}
+
+<div class="date">
+
+{{ payment.paid_at.strftime('%d-%m-%Y') }}
+
+</div>
+
+<div class="time">
+
+{{ payment.paid_at.strftime('%I:%M %p') }}
+
+</div>
+
+{% else %}
+
+N/A
+
+{% endif %}
+
+</td>
+
+
+<!-- ================= ACTIONS ================= -->
+
+<td>
+
+    <div class="actions">
+
+        <!-- VIEW -->
+        <button
+            type="button"
+            class="action-btn view-btn payment-action"
+            data-action="view"
+            data-payment-id="{{ payment.payment_id }}"
+            data-pnr="{{ payment.pnr or 'N/A' }}"
+            data-customer="{{ payment.user_name or 'N/A' }}"
+            data-email="{{ payment.user_email or 'N/A' }}"
+            data-amount="{{ payment.amount or 0 }}"
+            data-method="{{ payment.payment_method or 'N/A' }}"
+            data-transaction="{{ payment.transaction_ref or 'N/A' }}"
+            data-status="{{ payment.payment_status or 'UNKNOWN' }}"
+            data-date="{{ payment.paid_at or 'N/A' }}"
+        >
+            👁️ View
+        </button>
+
+
+        <!-- RECEIPT -->
+        <button
+            type="button"
+            class="action-btn receipt-btn payment-action"
+            data-action="receipt"
+            data-payment-id="{{ payment.payment_id }}"
+            data-pnr="{{ payment.pnr or 'N/A' }}"
+            data-customer="{{ payment.user_name or 'N/A' }}"
+            data-email="{{ payment.user_email or 'N/A' }}"
+            data-amount="{{ payment.amount or 0 }}"
+            data-method="{{ payment.payment_method or 'N/A' }}"
+            data-transaction="{{ payment.transaction_ref or 'N/A' }}"
+            data-status="{{ payment.payment_status or 'UNKNOWN' }}"
+            data-date="{{ payment.paid_at or 'N/A' }}"
+        >
+            🧾 Receipt
+        </button>
+
+
+        <!-- PRINT -->
+        <button
+            type="button"
+            class="action-btn print-btn payment-action"
+            data-action="print"
+            data-payment-id="{{ payment.payment_id }}"
+            data-pnr="{{ payment.pnr or 'N/A' }}"
+            data-customer="{{ payment.user_name or 'N/A' }}"
+            data-email="{{ payment.user_email or 'N/A' }}"
+            data-amount="{{ payment.amount or 0 }}"
+            data-method="{{ payment.payment_method or 'N/A' }}"
+            data-transaction="{{ payment.transaction_ref or 'N/A' }}"
+            data-status="{{ payment.payment_status or 'UNKNOWN' }}"
+            data-date="{{ payment.paid_at or 'N/A' }}"
+        >
+            🖨️ Print
+        </button>
+
+
+        <!-- REFUND -->
+        {% if payment.payment_status == 'SUCCESS' %}
+
+        <button
+            type="button"
+            class="action-btn refund-btn payment-refund"
+            data-payment-id="{{ payment.payment_id }}"
+            data-pnr="{{ payment.pnr or 'N/A' }}"
+        >
+            ↩️ Refund
+        </button>
+
+        {% endif %}
+
+    </div>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+{% else %}
+
+<div class="empty">
+
+<div class="empty-icon">
+💳
+</div>
+
+<h3>
+No Payments Found
+</h3>
+
+<p>
+There are currently no payment transactions in the system.
+</p>
+
+</div>
+
+{% endif %}
+
+</div>
+
+</section>
+
+
+<footer class="footer">
+
+Online Bus Reservation System
+&nbsp;•&nbsp;
+Admin Panel
+&nbsp;•&nbsp;
+Payment Management
+
+</footer>
+
+</main>
+
+
+<!-- ================================================= -->
+<!-- VIEW PAYMENT MODAL -->
+<!-- ================================================= -->
+
+<div class="modal" id="paymentModal">
+
+<div class="modal-box">
+
+<div class="modal-header">
+
+<h2>
+💳 Payment Details
+</h2>
+
+<button
+    class="close-modal"
+    onclick="closeModal('paymentModal')">
+
+×
+</button>
+
+</div>
+
+
+<div class="modal-body">
+
+<div class="details-grid">
+
+<div class="detail-item">
+
+<div class="detail-label">
+Payment ID
+</div>
+
+<div class="detail-value" id="detailPaymentId">
+-
+</div>
+
+</div>
+
+
+<div class="detail-item">
+
+<div class="detail-label">
+PNR
+</div>
+
+<div class="detail-value" id="detailPNR">
+-
+</div>
+
+</div>
+
+
+<div class="detail-item">
+
+<div class="detail-label">
+Customer
+</div>
+
+<div class="detail-value" id="detailCustomer">
+-
+</div>
+
+</div>
+
+
+<div class="detail-item">
+
+<div class="detail-label">
+Email
+</div>
+
+<div class="detail-value" id="detailEmail">
+-
+</div>
+
+</div>
+
+
+<div class="detail-item">
+
+<div class="detail-label">
+Amount
+</div>
+
+<div class="detail-value" id="detailAmount">
+-
+</div>
+
+</div>
+
+
+<div class="detail-item">
+
+<div class="detail-label">
+Payment Method
+</div>
+
+<div class="detail-value" id="detailMethod">
+-
+</div>
+
+</div>
+
+
+<div class="detail-item">
+
+<div class="detail-label">
+Transaction Reference
+</div>
+
+<div class="detail-value" id="detailTransaction">
+-
+</div>
+
+</div>
+
+
+<div class="detail-item">
+
+<div class="detail-label">
+Payment Status
+</div>
+
+<div class="detail-value" id="detailStatus">
+-
+</div>
+
+</div>
+
+
+<div class="detail-item">
+
+<div class="detail-label">
+Payment Date
+</div>
+
+<div class="detail-value" id="detailDate">
+-
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="modal-footer">
+
+<button
+    class="btn btn-dark"
+    onclick="closeModal('paymentModal')">
+
+Close
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- ================================================= -->
+<!-- RECEIPT MODAL -->
+<!-- ================================================= -->
+
+<div class="modal" id="receiptModal">
+
+<div class="modal-box">
+
+<div class="modal-header">
+
+<h2>
+🧾 Payment Receipt
+</h2>
+
+<button
+    class="close-modal"
+    onclick="closeModal('receiptModal')">
+
+×
+</button>
+
+</div>
+
+
+<div class="receipt" id="receiptContent">
+
+<div class="receipt-header">
+
+<h2>
+🚌 Online Bus Reservation
+</h2>
+
+<p>
+Official Payment Receipt
+</p>
+
+</div>
+
+<div class="receipt-row">
+
+<span>
+Payment ID
+</span>
+
+<strong id="receiptPaymentId">
+-
+</strong>
+
+</div>
+
+
+<div class="receipt-row">
+
+<span>
+PNR
+</span>
+
+<strong id="receiptPNR">
+-
+</strong>
+
+</div>
+
+
+<div class="receipt-row">
+
+<span>
+Customer
+</span>
+
+<strong id="receiptCustomer">
+-
+</strong>
+
+</div>
+
+
+<div class="receipt-row">
+
+<span>
+Payment Method
+</span>
+
+<strong id="receiptMethod">
+-
+</strong>
+
+</div>
+
+
+<div class="receipt-row">
+
+<span>
+Transaction Reference
+</span>
+
+<strong id="receiptTransaction">
+-
+</strong>
+
+</div>
+
+
+<div class="receipt-row">
+
+<span>
+Status
+</span>
+
+<strong id="receiptStatus">
+-
+</strong>
+
+</div>
+
+
+<div class="receipt-row">
+
+<span>
+Payment Date
+</span>
+
+<strong id="receiptDate">
+-
+</strong>
+
+</div>
+
+
+<div class="receipt-total">
+
+<span>
+Total Paid
+</span>
+
+<span id="receiptAmount">
+₹0.00
+</span>
+
+</div>
+
+</div>
+
+
+<div class="modal-footer">
+
+<button
+    class="btn btn-green"
+    onclick="printReceipt()">
+
+🖨️ Print Receipt
+
+</button>
+
+<button
+    class="btn btn-dark"
+    onclick="closeModal('receiptModal')">
+
+Close
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>

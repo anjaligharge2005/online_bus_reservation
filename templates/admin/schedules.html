@@ -1,0 +1,1937 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Schedules Management | BusAdmin</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family:
+                "Segoe UI",
+                Arial,
+                Helvetica,
+                sans-serif;
+
+            background: #f4f7fb;
+            color: #1e293b;
+            min-height: 100vh;
+        }
+
+        /* =====================================================
+           LAYOUT
+        ===================================================== */
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+/* ================= SIDEBAR ================= */
+
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 255px;
+    height: 100vh;
+    background: linear-gradient(180deg, #071d49, #0b3b82);
+    color: white;
+    padding: 25px 15px;
+    overflow-y: auto;
+    z-index: 1000;
+}
+
+.brand {
+    text-align: center;
+    padding: 10px 5px 28px;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+    margin-bottom: 22px;
+}
+
+.brand-icon {
+    font-size: 38px;
+    margin-bottom: 8px;
+}
+
+.brand h2 {
+    font-size: 20px;
+}
+
+.brand p {
+    font-size: 12px;
+    opacity: .7;
+    margin-top: 5px;
+}
+
+.nav-title {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #9db9e8;
+    margin: 20px 12px 8px;
+}
+
+.nav-menu {
+    list-style: none;
+}
+
+.nav-menu li {
+    margin-bottom: 5px;
+}
+
+.nav-menu a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    color: #dce8fb;
+    text-decoration: none;
+    border-radius: 10px;
+    font-size: 14px;
+    transition: .25s ease;
+}
+
+.nav-menu a:hover {
+    background: rgba(255,255,255,.1);
+    color: white;
+    transform: translateX(3px);
+}
+
+.nav-menu a.active {
+    background: linear-gradient(90deg,#ff8a00,#ffb000);
+    color: white;
+    font-weight: 600;
+    box-shadow: 0 6px 18px rgba(255,138,0,.25);
+}
+
+.nav-icon {
+    width: 22px;
+    text-align: center;
+    font-size: 17px;
+}
+
+.logout {
+    margin-top: 25px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255,255,255,.15);
+}
+
+        /* =====================================================
+           MAIN
+        ===================================================== */
+
+        .main {
+            margin-left: 250px;
+
+            width:
+                calc(100% - 250px);
+
+            min-height: 100vh;
+        }
+
+
+        /* =====================================================
+           TOPBAR
+        ===================================================== */
+
+        .topbar {
+            height: 82px;
+
+            background: white;
+
+            border-bottom:
+                1px solid #e2e8f0;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding: 0 30px;
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 900;
+        }
+
+        .page-heading h1 {
+            color: #123b78;
+
+            font-size: 25px;
+
+            margin-bottom: 5px;
+        }
+
+        .page-heading p {
+            color: #64748b;
+
+            font-size: 13px;
+        }
+
+        .security-badge {
+            background: #eff6ff;
+
+            color: #1d4ed8;
+
+            padding: 9px 14px;
+
+            border-radius: 20px;
+
+            font-size: 13px;
+
+            font-weight: bold;
+        }
+
+
+        /* =====================================================
+           CONTENT
+        ===================================================== */
+
+        .content {
+            padding: 30px;
+        }
+
+
+        /* =====================================================
+           FLASH MESSAGES
+        ===================================================== */
+
+        .flash-container {
+            margin-bottom: 20px;
+        }
+
+        .flash {
+            padding: 13px 17px;
+
+            border-radius: 10px;
+
+            margin-bottom: 10px;
+
+            font-size: 14px;
+        }
+
+        .flash.success {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .flash.error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .flash.warning {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .flash.info {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+
+        /* =====================================================
+           PAGE HEADER
+        ===================================================== */
+
+        .content-header {
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 25px;
+        }
+
+        .content-title h2 {
+            font-size: 23px;
+
+            color: #1e3a5f;
+
+            margin-bottom: 6px;
+        }
+
+        .content-title p {
+            color: #64748b;
+
+            font-size: 14px;
+        }
+
+        /* =====================================================
+        ACTION COLUMN
+        ===================================================== */
+
+        .action-heading {
+            text-align: center;
+        }
+
+        .action-cell {
+            text-align: center;
+            white-space: nowrap;
+        }
+
+
+        /* EDIT BUTTON */
+
+        .edit-btn {
+            display: inline-flex;
+
+            align-items: center;
+            justify-content: center;
+
+            gap: 7px;
+
+            min-width: 90px;
+
+            padding: 9px 14px;
+
+            background: #eff6ff;
+
+            color: #1d4ed8;
+
+            border: 1px solid #bfdbfe;
+
+            border-radius: 8px;
+
+            text-decoration: none;
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+            transition:
+                all 0.25s ease;
+        }
+
+
+        .edit-btn:hover {
+
+            background: #2563eb;
+
+            color: white;
+
+            border-color: #2563eb;
+
+            transform:
+                translateY(-2px);
+
+            box-shadow:
+                0 6px 14px
+                rgba(37, 99, 235, 0.25);
+        }
+
+
+        .edit-icon {
+            font-size: 14px;
+        }
+
+
+        /* EMPTY TABLE */
+
+        .empty-table-cell {
+
+            text-align: center;
+
+            padding: 40px !important;
+
+            color: #64748b;
+        }
+        /* =====================================================
+           STATISTICS
+        ===================================================== */
+
+        .stats-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, minmax(0, 1fr));
+
+            gap: 18px;
+
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+
+            border-radius: 14px;
+
+            padding: 21px;
+
+            box-shadow:
+                0 5px 20px
+                rgba(15, 23, 42, 0.06);
+
+            border:
+                1px solid #edf2f7;
+
+            transition:
+                transform 0.25s ease,
+                box-shadow 0.25s ease;
+        }
+
+        .stat-card:hover {
+            transform:
+                translateY(-3px);
+
+            box-shadow:
+                0 10px 28px
+                rgba(15, 23, 42, 0.09);
+        }
+
+        .stat-top {
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 14px;
+        }
+
+        .stat-label {
+            color: #64748b;
+
+            font-size: 13px;
+        }
+
+        .stat-icon {
+            width: 38px;
+
+            height: 38px;
+
+            border-radius: 10px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background: #eff6ff;
+
+            font-size: 18px;
+        }
+
+        .stat-card h3 {
+            color: #123b78;
+
+            font-size: 25px;
+        }
+
+
+        /* =====================================================
+           TABLE CARD
+        ===================================================== */
+
+        .table-card {
+            background: white;
+
+            border-radius: 15px;
+
+            overflow: hidden;
+
+            box-shadow:
+                0 5px 20px
+                rgba(15, 23, 42, 0.06);
+
+            border:
+                1px solid #edf2f7;
+        }
+
+        .table-header {
+            padding: 20px;
+
+            border-bottom:
+                1px solid #e2e8f0;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+        }
+
+        .table-header h3 {
+            color: #1e3a5f;
+
+            font-size: 17px;
+        }
+
+        .record-count {
+            color: #64748b;
+
+            font-size: 13px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+
+            border-collapse: collapse;
+
+            min-width: 950px;
+        }
+
+        thead {
+            background: #f8fafc;
+        }
+
+        th {
+            padding: 14px 15px;
+
+            text-align: left;
+
+            font-size: 12px;
+
+            color: #475569;
+
+            text-transform: uppercase;
+
+            letter-spacing: 0.4px;
+
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 15px;
+
+            border-top:
+                1px solid #eef2f7;
+
+            font-size: 13px;
+
+            color: #334155;
+
+            vertical-align: middle;
+        }
+
+        tbody tr {
+            transition:
+                background 0.2s ease;
+        }
+
+        tbody tr:hover {
+            background: #f8fbff;
+        }
+
+
+        /* =====================================================
+           TABLE CONTENT
+        ===================================================== */
+
+        .schedule-id {
+            font-weight: bold;
+
+            color: #2563eb;
+        }
+
+        .bus-name {
+            font-weight: bold;
+
+            color: #1e3a5f;
+        }
+
+        .route {
+            font-weight: 600;
+
+            color: #334155;
+
+            white-space: nowrap;
+        }
+
+        .arrow {
+            color: #f97316;
+
+            margin: 0 5px;
+
+            font-weight: bold;
+        }
+
+        .date {
+            font-weight: 600;
+
+            color: #334155;
+
+            white-space: nowrap;
+        }
+
+        .time {
+            white-space: nowrap;
+
+            color: #475569;
+        }
+
+        .fare {
+            font-weight: bold;
+
+            color: #15803d;
+
+            white-space: nowrap;
+        }
+
+
+        /* =====================================================
+           STATUS BADGES
+        ===================================================== */
+
+        .badge {
+            display: inline-block;
+
+            padding: 6px 10px;
+
+            border-radius: 20px;
+
+            font-size: 11px;
+
+            font-weight: bold;
+
+            text-transform: uppercase;
+        }
+
+        .badge.active {
+            background: #dcfce7;
+
+            color: #166534;
+        }
+
+        .badge.inactive {
+            background: #fee2e2;
+
+            color: #991b1b;
+        }
+
+        .badge.completed {
+            background: #e0e7ff;
+
+            color: #3730a3;
+        }
+
+
+        /* =====================================================
+           EMPTY STATE
+        ===================================================== */
+
+        .empty-state {
+            text-align: center;
+
+            padding: 70px 20px;
+
+            color: #64748b;
+        }
+
+        .empty-icon {
+            font-size: 50px;
+
+            margin-bottom: 15px;
+        }
+
+        .empty-state h3 {
+            color: #334155;
+
+            margin-bottom: 7px;
+
+            font-size: 18px;
+        }
+
+        .empty-state p {
+            font-size: 13px;
+        }
+
+
+        /* =====================================================
+           FOOTER
+        ===================================================== */
+
+        .footer {
+            text-align: center;
+
+            padding: 25px;
+
+            color: #94a3b8;
+
+            font-size: 12px;
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+
+        @media (max-width: 1100px) {
+
+            .stats-grid {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+        }
+
+
+        @media (max-width: 800px) {
+
+            .sidebar {
+                width: 210px;
+            }
+
+            .main {
+                margin-left: 210px;
+
+                width:
+                    calc(100% - 210px);
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .topbar {
+                padding: 0 20px;
+            }
+
+            .security-badge {
+                display: none;
+            }
+
+        }
+
+
+        @media (max-width: 650px) {
+
+            .sidebar {
+                position: relative;
+
+                width: 100%;
+
+                min-height: auto;
+            }
+
+            .layout {
+                flex-direction: column;
+            }
+
+            .main {
+                margin-left: 0;
+
+                width: 100%;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .content {
+                padding: 15px;
+            }
+
+            .content-header {
+                flex-direction: column;
+
+                align-items: flex-start;
+
+                gap: 10px;
+            }
+
+            .topbar {
+                padding: 0 15px;
+
+                height: 75px;
+            }
+
+            .page-heading h1 {
+                font-size: 20px;
+            }
+
+        }
+/* =====================================================
+   ADD SCHEDULE BUTTON
+===================================================== */
+
+.add-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 11px 17px;
+    background: #ff8a00;
+    color: white;
+    text-decoration: none;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: all 0.25s ease;
+}
+
+.add-btn:hover {
+    background: #ea7600;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 16px rgba(255, 138, 0, 0.25);
+}
+
+
+/* =====================================================
+   SEARCH / FILTER
+===================================================== */
+
+.schedule-search {
+    background: white;
+    border: 1px solid #edf2f7;
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    box-shadow:
+        0 5px 20px rgba(15, 23, 42, 0.06);
+}
+
+
+/* SEARCH BOX */
+
+.search-box {
+    position: relative;
+    flex: 1;
+    max-width: 520px;
+}
+
+.search-box input {
+    width: 100%;
+    height: 44px;
+
+    padding: 0 42px;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+
+    outline: none;
+
+    font-size: 13px;
+    color: #1e293b;
+
+    transition: all 0.2s ease;
+}
+
+.search-box input:focus {
+    border-color: #2563eb;
+
+    box-shadow:
+        0 0 0 3px rgba(37, 99, 235, 0.10);
+}
+
+
+/* SEARCH ICON */
+
+.search-icon {
+    position: absolute;
+
+    left: 14px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    font-size: 16px;
+
+    pointer-events: none;
+}
+
+
+/* CLEAR BUTTON */
+
+.clear-search {
+    position: absolute;
+
+    right: 8px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    width: 28px;
+    height: 28px;
+
+    border: none;
+
+    background: transparent;
+
+    color: #64748b;
+
+    border-radius: 6px;
+
+    cursor: pointer;
+
+    font-size: 13px;
+
+    display: none;
+}
+
+.clear-search:hover {
+    background: #f1f5f9;
+    color: #dc2626;
+}
+
+
+/* FILTER GROUP */
+
+.filter-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.filter-group select,
+.filter-group input {
+    height: 44px;
+
+    padding: 0 12px;
+
+    border: 1px solid #cbd5e1;
+
+    border-radius: 9px;
+
+    background: white;
+
+    color: #334155;
+
+    font-size: 13px;
+
+    outline: none;
+}
+
+.filter-group select:focus,
+.filter-group input:focus {
+    border-color: #2563eb;
+
+    box-shadow:
+        0 0 0 3px rgba(37, 99, 235, 0.10);
+}
+
+
+/* RESET */
+
+.reset-btn {
+    height: 44px;
+
+    padding: 0 15px;
+
+    border: none;
+
+    border-radius: 9px;
+
+    background: #eff6ff;
+
+    color: #1d4ed8;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: all 0.25s ease;
+}
+
+.reset-btn:hover {
+    background: #2563eb;
+    color: white;
+
+    transform: translateY(-1px);
+}
+
+
+/* NO RESULT */
+
+.no-search-results {
+    background: #fff7ed;
+
+    border: 1px solid #fed7aa;
+
+    color: #9a3412;
+
+    padding: 18px;
+
+    border-radius: 10px;
+
+    text-align: center;
+
+    margin-bottom: 20px;
+
+    font-size: 14px;
+}
+
+
+/* ROW ANIMATION */
+
+.schedule-row {
+    transition:
+        background 0.2s ease,
+        opacity 0.2s ease;
+}
+
+.schedule-row:hover {
+    background: #f8fbff;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+
+    .schedule-search {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .search-box {
+        max-width: 100%;
+    }
+
+    .filter-group {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .filter-group select,
+    .filter-group input {
+        flex: 1;
+        min-width: 150px;
+    }
+
+    .reset-btn {
+        flex: 0 0 auto;
+    }
+}
+
+
+@media (max-width: 500px) {
+
+    .filter-group {
+        flex-direction: column;
+    }
+
+    .filter-group select,
+    .filter-group input,
+    .reset-btn {
+        width: 100%;
+    }
+}
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ================= SIDEBAR ================= -->
+
+<aside class="sidebar">
+
+    <div class="brand">
+
+        <div class="brand-icon">🚌</div>
+
+        <h2>Bus Reservation</h2>
+
+        <p>Administration Panel</p>
+
+    </div>
+
+
+    <div class="nav-title">
+        Main
+    </div>
+
+    <ul class="nav-menu">
+
+        <li>
+            <a href="{{ url_for('admin.dashboard') }}">
+                <span class="nav-icon">📊</span>
+                Dashboard
+            </a>
+        </li>
+
+        <li>
+            <a href="{{ url_for('admin.users') }}">
+                <span class="nav-icon">👥</span>
+                Users
+            </a>
+        </li>
+
+    </ul>
+
+
+    <div class="nav-title">
+        Management
+    </div>
+
+    <ul class="nav-menu">
+
+        <li>
+            <a href="{{ url_for('admin.buses') }}">
+                <span class="nav-icon">🚌</span>
+                Buses
+            </a>
+        </li>
+
+        <li>
+            <a href="{{ url_for('admin.routes') }}">
+                <span class="nav-icon">🛣️</span>
+                Routes
+            </a>
+        </li>
+
+        <li>
+            <a href="{{ url_for('admin.schedules') }}" class="active">
+                <span class="nav-icon">📅</span>
+                Schedules
+            </a>
+        </li>
+
+        <li>
+            <a href="{{ url_for('admin.bookings') }}">
+                <span class="nav-icon">🎫</span>
+                Bookings
+            </a>
+        </li>
+
+        <li>
+            <a href="{{ url_for('admin.payments') }}">
+                <span class="nav-icon">💰</span>
+                Payments
+            </a>
+        </li>
+
+        <li>
+            <a href="{{ url_for('admin.refunds') }}">
+                <span class="nav-icon">↩️</span>
+                Refunds
+            </a>
+        </li>
+
+        <li>
+            <a href="{{ url_for('admin.revenue') }}">
+                <span class="nav-icon">💵</span>
+                Revenue & Profit
+            </a>
+        </li>
+
+        <li>
+            <a href="{{ url_for('admin.analytics') }}">
+                <span class="nav-icon">📈</span>
+                Analytics
+            </a>
+        </li>
+
+    </ul>
+
+
+    <div class="logout">
+
+        <ul class="nav-menu">
+
+            <li>
+
+                <a href="{{ url_for('admin.logout') }}">
+
+                    <span class="nav-icon">🚪</span>
+
+                    Logout
+
+                </a>
+
+            </li>
+
+        </ul>
+
+    </div>
+
+</aside>
+
+    <!-- =====================================================
+         MAIN
+    ====================================================== -->
+
+    <main class="main">
+
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div class="page-heading">
+
+                <h1>
+                    Schedules Management
+                </h1>
+
+                <p>
+                    Manage bus schedules, routes, timings and fares
+                </p>
+
+            </div>
+
+
+            <div class="security-badge">
+
+                🔒 Secure Admin
+
+            </div>
+
+        </header>
+
+
+
+        <!-- CONTENT -->
+
+        <section class="content">
+
+
+            <!-- FLASH MESSAGES -->
+
+            {% with messages =
+                get_flashed_messages(with_categories=true) %}
+
+                {% if messages %}
+
+                    <div class="flash-container">
+
+                        {% for category, message in messages %}
+
+                            <div class="flash {{ category }}">
+
+                                {{ message }}
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% endif %}
+
+            {% endwith %}
+
+
+
+            <!-- PAGE HEADER -->
+
+            <div class="content-header">
+
+                <div class="content-title">
+                    <h2>🕐 Bus Schedules</h2>
+                    <p>View and manage all scheduled bus journeys in the system.</p>
+                </div>
+
+                <a
+                    href="{{ url_for('admin.add_schedule') }}"
+                    class="add-btn"
+                >
+                    ➕ Add Schedule
+                </a>
+
+            </div>
+<!-- =================================================
+     SEARCH / FILTER
+================================================== -->
+
+<div class="schedule-search">
+
+    <div class="search-box">
+
+        <span class="search-icon">🔍</span>
+
+        <input
+            type="text"
+            id="scheduleSearch"
+            placeholder="Search bus, route, schedule ID, fare..."
+            autocomplete="off"
+        >
+
+        <button
+            type="button"
+            id="clearSearch"
+            class="clear-search"
+            title="Clear search"
+        >
+            ✕
+        </button>
+
+    </div>
+
+
+    <div class="filter-group">
+
+        <select id="statusFilter">
+
+            <option value="ALL">
+                All Status
+            </option>
+
+            <option value="ACTIVE">
+                🟢 Active
+            </option>
+
+            <option value="INACTIVE">
+                🔴 Inactive
+            </option>
+
+        </select>
+
+
+        <input
+            type="date"
+            id="dateFilter"
+            title="Filter by travel date"
+        >
+
+
+        <button
+            type="button"
+            id="resetFilters"
+            class="reset-btn"
+        >
+            ↻ Reset
+        </button>
+
+    </div>
+
+</div>
+
+
+<div
+    id="noSearchResults"
+    class="no-search-results"
+    style="display: none;"
+>
+    🔍 No matching schedules found.
+</div>
+            <!-- =================================================
+                 STATISTICS
+            ================================================== -->
+
+            <div class="stats-grid">
+
+
+                <!-- TOTAL -->
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <span class="stat-label">
+                            Total Schedules
+                        </span>
+
+                        <span class="stat-icon">
+                            📅
+                        </span>
+
+                    </div>
+
+                    <h3>
+                        {{ schedules|length }}
+                    </h3>
+
+                </div>
+
+
+
+                <!-- ACTIVE -->
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <span class="stat-label">
+                            Active
+                        </span>
+
+                        <span class="stat-icon">
+                            🟢
+                        </span>
+
+                    </div>
+
+                    <h3>
+
+                        {{
+                            schedules
+                            |selectattr("status", "equalto", "ACTIVE")
+                            |list
+                            |length
+                        }}
+
+                    </h3>
+
+                </div>
+
+
+
+                <!-- INACTIVE -->
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <span class="stat-label">
+                            Inactive
+                        </span>
+
+                        <span class="stat-icon">
+                            🔴
+                        </span>
+
+                    </div>
+
+                    <h3>
+
+                        {{
+                            schedules
+                            |selectattr("status", "equalto", "INACTIVE")
+                            |list
+                            |length
+                        }}
+
+                    </h3>
+
+                </div>
+
+
+
+                <!-- FARES -->
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <span class="stat-label">
+                            Fare Records
+                        </span>
+
+                        <span class="stat-icon">
+                            💰
+                        </span>
+
+                    </div>
+
+                    <h3>
+                        {{ schedules|length }}
+                    </h3>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 TABLE
+            ================================================== -->
+
+            <div class="table-card">
+
+
+                <div class="table-header">
+
+                    <h3>
+                        📋 Schedule List
+                    </h3>
+
+                    <span class="record-count">
+
+                        {{ schedules|length }}
+
+                        schedule(s)
+
+                    </span>
+
+                </div>
+
+
+
+                {% if schedules %}
+
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+    <tr>
+
+        <th>ID</th>
+
+        <th>Bus</th>
+
+        <th>Route</th>
+
+        <th>Travel Date</th>
+
+        <th>Departure</th>
+
+        <th>Arrival</th>
+
+        <th>Fare</th>
+
+        <th>Status</th>
+
+        <th class="action-heading">
+            Action
+        </th>
+
+    </tr>
+</thead>
+
+
+<tbody>
+
+    {% for schedule in schedules %}
+        <tr
+            class="schedule-row"
+            data-search="{{ schedule.schedule_id }} {{ schedule.bus_name }} {{ schedule.source }} {{ schedule.destination }} {{ schedule.fare }} {{ schedule.departure_time }} {{ schedule.arrival_time }}"
+            data-status="{{ schedule.status }}"
+            data-date="{{ schedule.travel_date }}"
+        >
+            <!-- ID -->
+            <td>
+                <span class="schedule-id">
+                    #{{ schedule.schedule_id }}
+                </span>
+            </td>
+
+
+            <!-- BUS -->
+            <td>
+                <span class="bus-name">
+                    {{ schedule.bus_name }}
+                </span>
+            </td>
+
+
+            <!-- ROUTE -->
+            <td>
+                <span class="route">
+
+                    {{ schedule.source }}
+
+                    <span class="arrow">
+                        →
+                    </span>
+
+                    {{ schedule.destination }}
+
+                </span>
+            </td>
+
+
+            <!-- DATE -->
+            <td>
+                <span class="date">
+
+                    {% if schedule.travel_date %}
+
+                        {{ schedule.travel_date.strftime('%d-%m-%Y') }}
+
+                    {% else %}
+
+                        -
+
+                    {% endif %}
+
+                </span>
+            </td>
+
+
+            <!-- DEPARTURE -->
+            <td>
+                <span class="time">
+                    {{ schedule.departure_time }}
+                </span>
+            </td>
+
+
+            <!-- ARRIVAL -->
+            <td>
+                <span class="time">
+                    {{ schedule.arrival_time }}
+                </span>
+            </td>
+
+
+            <!-- FARE -->
+            <td>
+                <span class="fare">
+
+                    ₹{{ "%.2f"|format(schedule.fare|float) }}
+
+                </span>
+            </td>
+
+
+            <!-- STATUS -->
+            <td>
+
+                {% if schedule.status == 'ACTIVE' %}
+
+                    <span class="badge active">
+                        ACTIVE
+                    </span>
+
+                {% elif schedule.status == 'INACTIVE' %}
+
+                    <span class="badge inactive">
+                        INACTIVE
+                    </span>
+
+                {% else %}
+
+                    <span class="badge completed">
+                        {{ schedule.status }}
+                    </span>
+
+                {% endif %}
+
+            </td>
+
+
+            <!-- ACTION -->
+            <td class="action-cell">
+
+                <a
+                    href="{{ url_for(
+                        'admin.edit_schedule',
+                        schedule_id=schedule.schedule_id
+                    ) }}"
+                    class="edit-btn"
+                    title="Edit Schedule"
+                >
+
+                    <span class="edit-icon">
+                        ✏️
+                    </span>
+
+                    <span>
+                        Edit
+                    </span>
+
+                </a>
+
+            </td>
+
+        </tr>
+
+    {% else %}
+
+        <tr>
+
+            <td colspan="9" class="empty-table-cell">
+
+                No schedules found.
+
+            </td>
+
+        </tr>
+
+    {% endfor %}
+
+</tbody>
+                        </table>
+
+                    </div>
+
+
+                {% else %}
+
+
+                    <!-- EMPTY STATE -->
+
+                    <div class="empty-state">
+
+                        <div class="empty-icon">
+                            🕐
+                        </div>
+
+                        <h3>
+                            No Schedules Found
+                        </h3>
+
+                        <p>
+                            There are currently no bus schedules
+                            available in the system.
+                        </p>
+
+                    </div>
+
+
+                {% endif %}
+
+
+            </div>
+
+
+            <!-- FOOTER -->
+
+            <footer class="footer">
+
+                © 2026 Online Bus Reservation System
+                &nbsp;•&nbsp;
+                Admin Panel
+
+            </footer>
+
+
+        </section>
+
+    </main>
+
+</div>
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const searchInput =
+        document.getElementById("scheduleSearch");
+
+    const statusFilter =
+        document.getElementById("statusFilter");
+
+    const dateFilter =
+        document.getElementById("dateFilter");
+
+    const clearSearch =
+        document.getElementById("clearSearch");
+
+    const resetFilters =
+        document.getElementById("resetFilters");
+
+    const noSearchResults =
+        document.getElementById("noSearchResults");
+
+    const rows =
+        document.querySelectorAll(".schedule-row");
+
+
+    /* =====================================================
+       FILTER FUNCTION
+    ===================================================== */
+
+    function filterSchedules() {
+
+        const searchText =
+            searchInput.value
+                .trim()
+                .toLowerCase();
+
+
+        const selectedStatus =
+            statusFilter.value
+                .trim()
+                .toUpperCase();
+
+
+        const selectedDate =
+            dateFilter.value;
+
+
+        let visibleCount = 0;
+
+
+        rows.forEach(function (row) {
+
+            const rowSearch =
+                (row.dataset.search || "")
+                    .toLowerCase();
+
+
+            const rowStatus =
+                (row.dataset.status || "")
+                    .trim()
+                    .toUpperCase();
+
+
+            const rowDate =
+                (row.dataset.date || "")
+                    .substring(0, 10);
+
+
+            /* SEARCH */
+
+            const matchesSearch =
+                searchText === "" ||
+                rowSearch.includes(searchText);
+
+
+            /* STATUS */
+
+            const matchesStatus =
+                selectedStatus === "ALL" ||
+                rowStatus === selectedStatus;
+
+
+            /* DATE */
+
+            const matchesDate =
+                selectedDate === "" ||
+                rowDate === selectedDate;
+
+
+            /* FINAL */
+
+            if (
+                matchesSearch &&
+                matchesStatus &&
+                matchesDate
+            ) {
+
+                row.style.display = "";
+
+                visibleCount++;
+
+            } else {
+
+                row.style.display = "none";
+
+            }
+
+        });
+
+
+        /* NO RESULT */
+
+        if (
+            visibleCount === 0 &&
+            rows.length > 0
+        ) {
+
+            noSearchResults.style.display =
+                "block";
+
+        } else {
+
+            noSearchResults.style.display =
+                "none";
+
+        }
+
+
+        /* CLEAR BUTTON */
+
+        if (searchText !== "") {
+
+            clearSearch.style.display =
+                "block";
+
+        } else {
+
+            clearSearch.style.display =
+                "none";
+
+        }
+
+    }
+
+
+    /* =====================================================
+       SEARCH WHILE TYPING
+    ===================================================== */
+
+    searchInput.addEventListener(
+        "input",
+        filterSchedules
+    );
+
+
+    /* =====================================================
+       STATUS FILTER
+    ===================================================== */
+
+    statusFilter.addEventListener(
+        "change",
+        filterSchedules
+    );
+
+
+    /* =====================================================
+       DATE FILTER
+    ===================================================== */
+
+    dateFilter.addEventListener(
+        "change",
+        filterSchedules
+    );
+
+
+    /* =====================================================
+       CLEAR SEARCH
+    ===================================================== */
+
+    clearSearch.addEventListener(
+        "click",
+        function () {
+
+            searchInput.value = "";
+
+            filterSchedules();
+
+            searchInput.focus();
+
+        }
+    );
+
+
+    /* =====================================================
+       RESET ALL
+    ===================================================== */
+
+    resetFilters.addEventListener(
+        "click",
+        function () {
+
+            searchInput.value = "";
+
+            statusFilter.value = "ALL";
+
+            dateFilter.value = "";
+
+            filterSchedules();
+
+        }
+    );
+
+
+    /* =====================================================
+       INITIAL
+    ===================================================== */
+
+    filterSchedules();
+
+});
+
+</script>
+
+</body>
+
+</html>

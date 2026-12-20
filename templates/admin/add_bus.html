@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add Bus | BusReserve Admin</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f4f7fb;
+            color: #26364d;
+        }
+
+        .main {
+            min-height: 100vh;
+        }
+
+        .topbar {
+            height: 72px;
+            background: white;
+            border-bottom: 1px solid #e5eaf1;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 35px;
+        }
+
+        .topbar h1 {
+            color: #102b56;
+            font-size: 21px;
+        }
+
+        .admin {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+        }
+
+        .avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: #eaf2ff;
+            color: #1557a6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .content {
+            max-width: 850px;
+            margin: auto;
+            padding: 35px 20px;
+        }
+
+        .breadcrumb {
+            font-size: 12px;
+            color: #8793a5;
+            margin-bottom: 20px;
+        }
+
+        .breadcrumb a {
+            color: #1557a6;
+            text-decoration: none;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #e3e9f1;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(20,45,80,0.07);
+        }
+
+        .card-header {
+            margin-bottom: 25px;
+        }
+
+        .card-header h2 {
+            color: #102b56;
+            font-size: 24px;
+        }
+
+        .card-header p {
+            color: #7b8798;
+            font-size: 13px;
+            margin-top: 6px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #344d6c;
+            margin-bottom: 8px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 12px 13px;
+            border: 1px solid #d8e0eb;
+            border-radius: 9px;
+            outline: none;
+            font-size: 13px;
+            background: white;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #2878d7;
+            box-shadow: 0 0 0 3px rgba(40,120,215,0.08);
+        }
+
+        .hint {
+            margin-top: 6px;
+            font-size: 11px;
+            color: #8a96a8;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 30px;
+            border-top: 1px solid #edf0f5;
+            padding-top: 22px;
+        }
+
+        .btn {
+            padding: 11px 20px;
+            border-radius: 9px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .cancel {
+            background: #f1f4f8;
+            color: #53657c;
+        }
+
+        .save {
+            background: #f28c28;
+            color: white;
+        }
+
+        .save:hover {
+            background: #dc7415;
+        }
+
+        .flash {
+            padding: 12px 15px;
+            border-radius: 9px;
+            margin-bottom: 20px;
+            font-size: 13px;
+        }
+
+        .flash.error {
+            background: #fff0f0;
+            color: #b42323;
+            border: 1px solid #ffd0d0;
+        }
+
+        .flash.success {
+            background: #eaf8ef;
+            color: #187a43;
+            border: 1px solid #c8ecd6;
+        }
+
+        @media(max-width:650px) {
+
+            .topbar {
+                padding: 0 15px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full {
+                grid-column: auto;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="main">
+
+    <header class="topbar">
+
+        <h1>Add New Bus</h1>
+
+        <div class="admin">
+
+            <div>
+                <strong>Administrator</strong><br>
+                <small>Admin Panel</small>
+            </div>
+
+            <div class="avatar">A</div>
+
+        </div>
+
+    </header>
+
+
+    <main class="content">
+
+        <div class="breadcrumb">
+            <a href="{{ url_for('admin.dashboard') }}">Dashboard</a>
+            &nbsp; / &nbsp;
+            <a href="{{ url_for('admin.buses') }}">Buses</a>
+            &nbsp; / &nbsp;
+            Add Bus
+        </div>
+
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+
+            {% if messages %}
+
+                {% for category, message in messages %}
+
+                    <div class="flash {{ category }}">
+                        {{ message }}
+                    </div>
+
+                {% endfor %}
+
+            {% endif %}
+
+        {% endwith %}
+
+
+        <div class="card">
+
+            <div class="card-header">
+
+                <h2>🚌 Add New Bus</h2>
+
+                <p>
+                    Enter the bus details to add a new bus to the system.
+                </p>
+
+            </div>
+
+
+            <form method="POST">
+
+                <div class="form-grid">
+
+                    <div class="form-group full">
+
+                        <label>Bus Name</label>
+
+                        <input
+                            type="text"
+                            name="bus_name"
+                            value="{{ bus_name or '' }}"
+                            placeholder="Example: Maharashtra Express"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>Bus Number</label>
+
+                        <input
+                            type="text"
+                            name="bus_number"
+                            value="{{ bus_number or '' }}"
+                            placeholder="Example: MH12AB1234"
+                            maxlength="20"
+                            required
+                        >
+
+                        <span class="hint">
+                            Enter unique vehicle registration number.
+                        </span>
+
+                    </div>
+
+
+                    <div class="form-group">
+                        <label>Bus Type</label>
+
+                        <select name="bus_type" required>
+
+                            <option value="">
+                                Select Bus Type
+                            </option>
+
+                            <option value="AC Seater"
+                                {% if bus_type == "AC Seater" %}selected{% endif %}>
+                                AC Seater
+                            </option>
+
+                            <option value="AC Sleeper"
+                                {% if bus_type == "AC Sleeper" %}selected{% endif %}>
+                                AC Sleeper
+                            </option>
+
+                            <option value="Non-AC Seater"
+                                {% if bus_type == "Non-AC Seater" %}selected{% endif %}>
+                                Non-AC Seater
+                            </option>
+
+                            <option value="Non-AC Sleeper"
+                                {% if bus_type == "Non-AC Sleeper" %}selected{% endif %}>
+                                Non-AC Sleeper
+                            </option>
+
+                            <option value="Volvo"
+                                {% if bus_type == "Volvo" %}selected{% endif %}>
+                                Volvo
+                            </option>
+
+                        </select>
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>Total Seats</label>
+
+                        <input
+                            type="number"
+                            name="total_seats"
+                            value="{{ total_seats or '' }}"
+                            min="1"
+                            max="100"
+                            placeholder="Example: 40"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+                        <label>Status</label>
+
+                        <select name="status">
+
+                            <option value="ACTIVE"
+                                {% if status != "INACTIVE" %}selected{% endif %}>
+                                Active
+                            </option>
+
+                            <option value="INACTIVE"
+                                {% if status == "INACTIVE" %}selected{% endif %}>
+                                Inactive
+                            </option>
+
+                        </select>
+                    </div>
+
+                </div>
+
+
+                <div class="actions">
+
+                    <a
+                        href="{{ url_for('admin.buses') }}"
+                        class="btn cancel">
+                        Cancel
+                    </a>
+
+                    <button
+                        type="submit"
+                        class="btn save">
+                        ✓ Save Bus
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

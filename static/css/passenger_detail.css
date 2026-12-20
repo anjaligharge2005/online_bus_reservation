@@ -1,0 +1,615 @@
+
+/* =========================================================
+   PASSENGER DETAILS PAGE
+   Premium Ivory + Champagne Gold Theme
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+    --page-bg: #F8F6F0;
+    --white: #FFFFFF;
+    --ivory: #FBFAF7;
+    --beige: #F5F0E5;
+
+    --gold: #B18B43;
+    --gold-light: #D7B66A;
+    --gold-dark: #8E6C2F;
+
+    --text: #292929;
+    --muted: #77736B;
+    --border: #E8E0D1;
+
+    --shadow: 0 12px 35px rgba(55, 42, 20, 0.08);
+    --shadow-hover: 0 18px 45px rgba(55, 42, 20, 0.13);
+
+    --radius: 18px;
+}
+
+/* ================= GLOBAL ================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+
+    background:
+        radial-gradient(circle at 10% 5%, rgba(215, 182, 106, 0.13), transparent 28%),
+        radial-gradient(circle at 90% 90%, rgba(177, 139, 67, 0.09), transparent 30%),
+        var(--page-bg);
+
+    padding: 45px 20px 65px;
+}
+
+/* ================= MAIN CONTAINER ================= */
+
+.passenger-page {
+    width: 100%;
+    max-width: 1050px;
+    margin: auto;
+    animation: pageReveal 0.7s ease both;
+}
+
+/* ================= JOURNEY CARD ================= */
+
+.journey-card {
+    position: relative;
+    overflow: hidden;
+    padding: 32px 35px;
+    margin-bottom: 28px;
+
+    background: linear-gradient(
+        125deg,
+        #14243B 0%,
+        #254568 58%,
+        #345879 100%
+    );
+
+    color: var(--white);
+    border-radius: 22px;
+    box-shadow: 0 18px 42px rgba(20, 36, 59, 0.19);
+}
+
+.journey-card::before {
+    content: "";
+    position: absolute;
+    width: 270px;
+    height: 270px;
+    right: -75px;
+    top: -155px;
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 25px rgba(255,255,255,0.025),
+        0 0 0 55px rgba(255,255,255,0.02);
+}
+
+.journey-card::after {
+    content: "";
+    position: absolute;
+    width: 160px;
+    height: 160px;
+    right: 100px;
+    bottom: -125px;
+    background: rgba(215, 182, 106, 0.13);
+    border-radius: 50%;
+    filter: blur(3px);
+}
+
+.journey-card h2 {
+    position: relative;
+    z-index: 1;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(27px, 4vw, 35px);
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    margin-bottom: 12px;
+}
+
+.journey-route {
+    position: relative;
+    z-index: 1;
+    display: inline-block;
+    color: #F0D79F;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-bottom: 27px;
+}
+
+.journey-info {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 13px;
+}
+
+.info-box {
+    padding: 16px 17px;
+    min-width: 0;
+
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 13px;
+
+    color: #FFFFFF;
+    font-size: 14px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+
+    backdrop-filter: blur(8px);
+    transition: 0.3s ease;
+}
+
+.info-box:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-4px);
+    border-color: rgba(215, 182, 106, 0.55);
+}
+
+.info-box strong {
+    display: inline-block;
+    color: #E8C77E;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+}
+
+/* ================= PASSENGER CARD ================= */
+
+.passenger-card {
+    position: relative;
+    background: var(--white);
+    padding: 29px 32px 32px;
+    margin-bottom: 22px;
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    animation: cardReveal 0.6s ease both;
+}
+
+.passenger-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-hover);
+}
+
+.passenger-card h3 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+
+    color: var(--text);
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 600;
+
+    padding-bottom: 18px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+}
+
+.passenger-card h3::before {
+    content: "";
+    display: inline-block;
+    width: 5px;
+    height: 25px;
+    margin-right: 7px;
+    background: linear-gradient(
+        180deg,
+        var(--gold-light),
+        var(--gold-dark)
+    );
+    border-radius: 5px;
+}
+
+.seat-title {
+    color: var(--gold-dark);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    background: #F8F2E6;
+    padding: 6px 12px;
+    border-radius: 30px;
+}
+
+/* ================= FORM GRID ================= */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 23px 25px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.form-group label {
+    color: #48443D;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    height: 51px;
+    padding: 0 16px;
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+
+    background: #FDFCF9;
+    border: 1px solid #E5DDCF;
+    border-radius: 11px;
+    outline: none;
+
+    transition: border-color 0.25s ease,
+                box-shadow 0.25s ease,
+                background 0.25s ease;
+}
+
+.form-group input::placeholder {
+    color: #AAA49A;
+}
+
+.form-group input:hover,
+.form-group select:hover {
+    border-color: #CDB47D;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    background: #FFFFFF;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 4px rgba(177, 139, 67, 0.12);
+}
+
+.form-group select {
+    cursor: pointer;
+}
+
+.form-group input:valid:not(:placeholder-shown) {
+    border-color: #B9D5BD;
+}
+
+/* ================= BOOKING SUMMARY ================= */
+
+.summary-card {
+    position: relative;
+    overflow: hidden;
+
+    background: linear-gradient(135deg, #FFFFFF, #FBF8F0);
+    border: 1px solid #E5D8BC;
+    border-radius: var(--radius);
+
+    padding: 28px 32px;
+    margin-top: 30px;
+    margin-bottom: 24px;
+
+    box-shadow: var(--shadow);
+}
+
+.summary-card::after {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    right: -90px;
+    top: -100px;
+    border: 1px solid rgba(177, 139, 67, 0.15);
+    border-radius: 50%;
+    box-shadow: 0 0 0 20px rgba(177, 139, 67, 0.035);
+    pointer-events: none;
+}
+
+.summary-card h3 {
+    position: relative;
+    z-index: 1;
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    font-weight: 600;
+    margin-bottom: 22px;
+    color: var(--text);
+}
+
+.summary-row {
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+
+    padding: 14px 0;
+    border-bottom: 1px solid #EEE8DC;
+
+    font-size: 14px;
+}
+
+.summary-row span {
+    color: var(--muted);
+    font-weight: 500;
+}
+
+.summary-row strong {
+    color: #34312B;
+    font-weight: 700;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.total-row {
+    border-bottom: none;
+    margin-top: 7px;
+    padding: 19px 18px;
+
+    background: linear-gradient(90deg, #F4EBD9, #FBF7EF);
+    border: 1px solid #E9D8B7;
+    border-radius: 12px;
+}
+
+.total-row span {
+    color: #5B4827;
+    font-weight: 800;
+    font-size: 15px;
+}
+
+.total-row strong {
+    color: var(--gold-dark);
+    font-size: 23px;
+    font-weight: 800;
+}
+
+/* ================= CONTINUE BUTTON ================= */
+
+.continue-btn {
+    position: relative;
+    overflow: hidden;
+
+    display: block;
+    width: 100%;
+    min-height: 57px;
+    padding: 16px 24px;
+
+    border: none;
+    border-radius: 12px;
+
+    background: linear-gradient(
+        110deg,
+        #A47B35,
+        #C5A052,
+        #9A7332
+    );
+    background-size: 200% auto;
+
+    color: #FFFFFF;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+
+    cursor: pointer;
+    box-shadow: 0 9px 22px rgba(142, 108, 47, 0.24);
+
+    transition: background-position 0.4s ease,
+                transform 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+.continue-btn::after {
+    content: " →";
+    display: inline-block;
+    font-size: 19px;
+    margin-left: 8px;
+    transition: transform 0.25s ease;
+}
+
+.continue-btn:hover {
+    background-position: right center;
+    transform: translateY(-3px);
+    box-shadow: 0 13px 27px rgba(142, 108, 47, 0.32);
+}
+
+.continue-btn:hover::after {
+    transform: translateX(5px);
+}
+
+.continue-btn:active {
+    transform: translateY(0);
+}
+
+.continue-btn:focus-visible {
+    outline: 3px solid rgba(177, 139, 67, 0.35);
+    outline-offset: 4px;
+}
+
+/* ================= ANIMATIONS ================= */
+
+@keyframes pageReveal {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes cardReveal {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ================= TABLET ================= */
+
+@media (max-width: 800px) {
+    body {
+        padding: 30px 17px 45px;
+    }
+
+    .journey-card {
+        padding: 27px;
+    }
+
+    .journey-info {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .passenger-card {
+        padding: 25px;
+    }
+
+    .summary-card {
+        padding: 25px;
+    }
+}
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 560px) {
+    body {
+        padding: 18px 12px 35px;
+    }
+
+    .journey-card {
+        padding: 24px 19px;
+        border-radius: 17px;
+        margin-bottom: 20px;
+    }
+
+    .journey-card h2 {
+        font-size: 27px;
+    }
+
+    .journey-route {
+        font-size: 15px;
+        margin-bottom: 20px;
+    }
+
+    .journey-info {
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+    }
+
+    .info-box {
+        padding: 12px;
+        font-size: 12px;
+    }
+
+    .info-box strong {
+        font-size: 10px;
+    }
+
+    .passenger-card {
+        padding: 22px 17px;
+        border-radius: 15px;
+        margin-bottom: 17px;
+    }
+
+    .passenger-card h3 {
+        font-size: 19px;
+        margin-bottom: 20px;
+    }
+
+    .seat-title {
+        font-size: 12px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .form-group input,
+    .form-group select {
+        height: 49px;
+    }
+
+    .summary-card {
+        padding: 23px 17px;
+        margin-top: 22px;
+    }
+
+    .summary-card h3 {
+        font-size: 21px;
+    }
+
+    .summary-row {
+        font-size: 13px;
+    }
+
+    .total-row {
+        padding: 16px 12px;
+    }
+
+    .total-row span {
+        font-size: 13px;
+    }
+
+    .total-row strong {
+        font-size: 19px;
+    }
+
+    .continue-btn {
+        min-height: 54px;
+        font-size: 13px;
+        padding: 15px 12px;
+    }
+}
+
+/* ================= SMALL MOBILE ================= */
+
+@media (max-width: 360px) {
+    .journey-info {
+        grid-template-columns: 1fr;
+    }
+
+    .summary-row {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .summary-row strong {
+        text-align: left;
+    }
+}
+
+/* ================= REDUCED MOTION ================= */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
