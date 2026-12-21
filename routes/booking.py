@@ -1,3 +1,4 @@
+import os
 from datetime import datetime, timedelta, time
 from flask import Blueprint, render_template, request, redirect, url_for, flash, session, current_app
 from database.db import get_db_connection
@@ -1289,30 +1290,38 @@ Regards,
 Online Bus Reservation Team
 """
 
-        # Send email to customer
-        if customer_email:
+       
+        # ==================================================
+        # SEND CUSTOMER AND PARTNER EMAILS
+        # ==================================================
+
+        if os.getenv("EMAIL_NOTIFICATIONS_ENABLED", "false").lower() == "true":
+
+            # Send email to customer
+            if customer_email:
+                try:
+                    message = Message(
+                        subject=f"Booking Confirmed - PNR {pnr}",
+                        recipients=[customer_email],
+                        body=email_body
+                    )
+
+                    mail.send(message)
+
+                    current_app.logger.info(
+                        "Customer booking email sent."
+                    )
+
+                except Exception:
+                    current_app.logger.exception(
+                        "Customer booking email failed."
+                    )
+
+            # Send notification emails to partners
             try:
-                message = Message(
-                    subject=f"Booking Confirmed - PNR {pnr}",
-                    recipients=[customer_email],
-                    body=email_body
-                )
-                mail.send(message)
-
-                current_app.logger.info(
-                    "Customer booking email sent."
-                )
-
-            except Exception:
-                current_app.logger.exception(
-                    "Customer booking email failed."
-                )
-
-        # Send separate notification emails to all partners
-        try:
-            send_partner_notifications(
-                subject=f"New Bus Booking - PNR {pnr}",
-                body=f"""
+                send_partner_notifications(
+                    subject=f"New Bus Booking - PNR {pnr}",
+                    body=f"""
 A new booking has been confirmed.
 
 Booking ID: {booking_id}
@@ -1330,38 +1339,28 @@ Total Amount: Rs. {total_amount:.2f}
 Payment Method: {payment_method}
 Payment Status: SUCCESS
 """
+                )
+
+            except Exception:
+                current_app.logger.exception(
+                    "Partner notification failed."
+                )
+
+        else:
+            current_app.logger.info(
+                "Email notifications disabled."
             )
 
-        except Exception:
-            current_app.logger.exception(
-                "Partner notification failed."
-            )
-        print(
-            "================================"
-        )
+        # ==================================================
+        # BOOKING SUCCESS LOG
+        # ==================================================
 
-        print(
-            "BOOKING SUCCESS"
-        )
-
-        print(
-            "Booking ID:",
-            booking_id
-        )
-
-        print(
-            "PNR:",
-            pnr
-        )
-
-        print(
-            "Payment:",
-            payment_method
-        )
-
-        print(
-            "================================"
-        )
+        print("================================")
+        print("BOOKING SUCCESS")
+        print("Booking ID:", booking_id)
+        print("PNR:", pnr)
+        print("Payment:", payment_method)
+        print("================================")
 
         # ==================================================
         # GO TO BOOKING SUCCESS PAGE
@@ -1398,6 +1397,7 @@ Payment Status: SUCCESS
 
         cursor.close()
         conn.close()
+
 
 # ============================================================
 # BOOKING SUCCESS
@@ -1894,11 +1894,11 @@ def cancel_booking(booking_id):
             charge_percent = 10
             refund_percent = 90
 
-        elif hours_remaining > 24:
+        elif hours_remaining >= 24:
             charge_percent = 25
             refund_percent = 75
 
-        elif hours_remaining > 12:
+        elif hours_remaining >= 12:
             charge_percent = 50
             refund_percent = 50
 
@@ -2000,54 +2000,64 @@ def cancel_booking(booking_id):
 
         conn.commit()
 
+       
         # ==========================================
         # SEND CANCELLATION EMAIL TO PARTNERS
         # ==========================================
 
-        try:
+        if os.getenv("EMAIL_NOTIFICATIONS_ENABLED", "false").lower() == "true":
 
-            subject = (
-                f"GoJourney - Booking Cancelled | "
-                f"PNR: {booking['pnr']}"
+            try:
+                subject = (
+                    f"GoJourney - Booking Cancelled | "
+                    f"PNR: {booking['pnr']}"
+                )
+
+                body = f"""
+                GOJOURNEY - BOOKING CANCELLATION NOTIFICATION
+
+                A customer has cancelled a bus booking.
+
+                Booking ID: {booking['booking_id']}
+                PNR: {booking['pnr']}
+
+                Customer Name: {booking['full_name']}
+                Customer Email: {booking['email']}
+
+                Bus Name: {booking['bus_name']}
+                Bus Number: {booking['bus_number']}
+
+                Route: {booking['source']} to {booking['destination']}
+
+                Travel Date: {booking['travel_date']}
+                Departure Time: {booking['departure_time']}
+
+                Original Amount: Rs. {total_amount:.2f}
+                Cancellation Charge: Rs. {cancellation_charge:.2f}
+                Refund Amount: Rs. {refund_amount:.2f}
+
+                Cancellation Status: CANCELLED
+                Refund Status: PROCESSED
+
+                GoJourney Online Bus Reservation System
+                """
+
+                send_partner_notifications(subject, body)
+
+            except Exception:
+                current_app.logger.exception(
+                    "Cancellation notification failed for booking %s",
+                    booking_id
+                )
+
+        else:
+            current_app.logger.info(
+                "Cancellation email notifications disabled."
             )
 
-            body = f"""
-            GOJOURNEY - BOOKING CANCELLATION NOTIFICATION
-
-            A customer has cancelled a bus booking.
-
-            Booking ID: {booking['booking_id']}
-            PNR: {booking['pnr']}
-
-            Customer Name: {booking['full_name']}
-            Customer Email: {booking['email']}
-
-            Bus Name: {booking['bus_name']}
-            Bus Number: {booking['bus_number']}
-
-            Route: {booking['source']} to {booking['destination']}
-
-            Travel Date: {booking['travel_date']}
-            Departure Time: {booking['departure_time']}
-
-            Original Amount: Rs. {total_amount:.2f}
-            Cancellation Charge: Rs. {cancellation_charge:.2f}
-            Refund Amount: Rs. {refund_amount:.2f}
-
-            Cancellation Status: CANCELLED
-            Refund Status: PROCESSED
-
-            GoJourney Online Bus Reservation System
-            """
-
-            send_partner_notifications(subject, body)
-
-        except Exception:
-
-            current_app.logger.exception(
-                "Cancellation notification failed for booking %s",
-                booking_id
-            )
+        # ==========================================
+        # CANCELLATION SUCCESS MESSAGE
+        # ==========================================
 
         print("================================")
         print("BOOKING CANCELLED SUCCESSFULLY")
@@ -2070,6 +2080,10 @@ def cancel_booking(booking_id):
             )
         )
 
+    # ==========================================
+    # ERROR HANDLING
+    # ==========================================
+
     except Exception as e:
 
         if conn:
@@ -2089,6 +2103,10 @@ def cancel_booking(booking_id):
             url_for("booking.my_bookings")
         )
 
+    # ==========================================
+    # CLOSE DATABASE CONNECTION
+    # ==========================================
+
     finally:
 
         if cursor:
@@ -2096,6 +2114,7 @@ def cancel_booking(booking_id):
 
         if conn:
             conn.close()
+
 
 @booking_bp.route("/refund-preview/<int:booking_id>")
 def refund_preview(booking_id):
