@@ -23,6 +23,7 @@ def require_login():
 # ============================================================
 
 @user_bp.route("/dashboard")
+
 def dashboard():
 
     if not require_login():
@@ -35,10 +36,7 @@ def dashboard():
 
     try:
 
-        # ----------------------------------------------------
-        # GET USER INFORMATION
-        # ----------------------------------------------------
-
+        # USER INFORMATION
         cursor.execute(
             """
             SELECT
@@ -61,11 +59,7 @@ def dashboard():
             flash("User account was not found.", "error")
             return redirect(url_for("auth.login"))
 
-
-        # ----------------------------------------------------
         # TOTAL BOOKINGS
-        # ----------------------------------------------------
-
         cursor.execute(
             """
             SELECT COUNT(*) AS total_bookings
@@ -77,11 +71,7 @@ def dashboard():
 
         total_bookings = cursor.fetchone()["total_bookings"]
 
-
-        # ----------------------------------------------------
         # ACTIVE BOOKINGS
-        # ----------------------------------------------------
-
         cursor.execute(
             """
             SELECT COUNT(*) AS active_bookings
@@ -94,11 +84,7 @@ def dashboard():
 
         active_bookings = cursor.fetchone()["active_bookings"]
 
-
-        # ----------------------------------------------------
         # CANCELLED BOOKINGS
-        # ----------------------------------------------------
-
         cursor.execute(
             """
             SELECT COUNT(*) AS cancelled_bookings
@@ -111,18 +97,14 @@ def dashboard():
 
         cancelled_bookings = cursor.fetchone()["cancelled_bookings"]
 
-
-        # ----------------------------------------------------
-        # RECENT BOOKINGS + JOURNEY STATUS
-        # ----------------------------------------------------
-
+        # RECENT BOOKINGS - ONLY 5
         cursor.execute(
             """
             SELECT
                 b.booking_id,
                 b.pnr,
                 b.total_amount,
-                b.status,
+                UPPER(b.status) AS status,
                 b.booked_at,
 
                 s.travel_date,
@@ -158,10 +140,37 @@ def dashboard():
 
         recent_bookings = cursor.fetchall()
 
+        # COMPLETE BOOKING HISTORY FOR ANALYTICS
+        cursor.execute(
+            """
+            SELECT
+                CONCAT(r.source, ' → ', r.destination) AS route,
 
-        # ----------------------------------------------------
-        # RENDER USER DASHBOARD
-        # ----------------------------------------------------
+                DATE_FORMAT(
+                    s.travel_date,
+                    '%Y-%m-%d'
+                ) AS travelDate,
+
+                CAST(b.total_amount AS DOUBLE) AS amount,
+
+                UPPER(b.status) AS status
+
+            FROM bookings b
+
+            JOIN schedules s
+                ON b.schedule_id = s.schedule_id
+
+            JOIN routes r
+                ON s.route_id = r.route_id
+
+            WHERE b.user_id = %s
+
+            ORDER BY s.travel_date ASC
+            """,
+            (user_id,)
+        )
+
+        analytics_bookings = cursor.fetchall()
 
         return render_template(
             "dashboard.html",
@@ -169,7 +178,8 @@ def dashboard():
             total_bookings=total_bookings,
             active_bookings=active_bookings,
             cancelled_bookings=cancelled_bookings,
-            recent_bookings=recent_bookings
+            recent_bookings=recent_bookings,
+            analytics_bookings=analytics_bookings
         )
 
     finally:

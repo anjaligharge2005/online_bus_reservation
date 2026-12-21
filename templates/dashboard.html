@@ -549,7 +549,11 @@
 
 </main>
 
+<!-- ALL BOOKING DATA FOR ANALYTICS -->
 
+<script id="analytics-data" type="application/json">
+    {{ analytics_bookings | tojson }}
+</script>
 
 <!-- ========================================================
      BOOKING ANALYTICS JAVASCRIPT
@@ -558,7 +562,10 @@
 <script>
 
 document.addEventListener("DOMContentLoaded", function () {
-
+    if (typeof Chart === "undefined") {
+    console.error("Chart.js failed to load.");
+    return;
+}
 
     /* =====================================================
        COLORS
@@ -574,70 +581,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     /* =====================================================
-       READ RECENT BOOKINGS TABLE
-    ===================================================== */
+   READ ALL BOOKINGS FROM DATABASE
+===================================================== */
 
-    const table = document.querySelector(".booking-table");
+const analyticsDataElement = document.getElementById("analytics-data");
 
-    const rows = table
-        ? Array.from(table.querySelectorAll("tbody tr"))
-        : [];
-
-
-    const bookings = rows.map(row => {
-
-        const cells = row.querySelectorAll("td");
-
-        if (cells.length < 8) {
-            return null;
-        }
-
-
-        // Route
-
-        const route = cells[2].innerText
-            .replace(/\s+/g, " ")
-            .trim();
-
-
-        // Travel date
-
-        const travelDate = cells[3].innerText.trim();
-
-
-        // Amount
-
-        const amountText = cells[5].innerText
-            .replace(/[₹,\s]/g, "");
-
-        const amount = parseFloat(amountText) || 0;
-
-
-        // Booking status
-
-        const status = cells[6].innerText
-            .trim()
-            .toUpperCase();
-
-
-        // Journey status
-
-        const journeyStatus = cells[7].innerText
-            .trim()
-            .toUpperCase();
-
-
-        return {
-
-            route,
-            travelDate,
-            amount,
-            status,
-            journeyStatus
-
-        };
-
-    }).filter(Boolean);
+const bookings = analyticsDataElement
+    ? JSON.parse(analyticsDataElement.textContent || "[]")
+    : [];
 
 
 
